@@ -12,6 +12,7 @@
 
 | ファイル | 日 | 内容 |
 |---|---|---|
+| **[batch-12-02.md](batch-12-02.md)** | **12/1(火)〜12/2(水)** | **01〜04 のうち 12/2 までの分（タスク1〜10・14〜15）を Kiro の autopilot で一気に進める一括プロンプト** |
 | [00-setup.md](00-setup.md) | 12/1(火) | Kiro、クレジット申請、Git/GitHub（申請と GitHub は済み） |
 | [01-spec-review.md](01-spec-review.md) | 12/1(火) | steering と spec を Kiro にレビューさせて確定する（**60分で打ち切り**） |
 | [02-core.md](02-core.md) | 12/1(火)〜12/2(水) | タスク1〜8：monorepo と core（タスク6は後回し） |

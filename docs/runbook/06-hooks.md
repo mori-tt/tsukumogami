@@ -8,27 +8,30 @@ Kiroの **Hooks** パネルで「+」を押し、自然言語の入力欄に下�
 
 | # | 作るタイミング | トリガー | 対象 |
 |---|---|---|---|
-| H1 | タスク1の後 | File Save | `packages/core/src/**/*.ts` |
+| H1 | タスク1の後 | File Save（コマンド型） | `packages/core/src/**/*.ts` |
 | H5 | タスク1の後 | Post Task Execution | spec のタスク |
-| H6 | タスク1の後 | Agent Stop | — |
+| H6 | タスク1の後 | Agent Stop（コマンド型） | — |
 | H2 | タスク2の後 | File Save | `packages/core/src/domain/taxonomy.ts` |
 | H8 | タスク10の後 | Session Start | — |
 | H7 | タスク12-1の後（MCP接続後） | Pre Tool Use | MCP ツール `tsukumogami_exorcise` |
 | H3 | タスク12の後 | File Save | `**/*.{ts,tsx}` |
-| H4 | タスク14の後 | File Save | `apps/web/components/**/*.tsx` |
+| H4 | 12/2の一括実行が終わってから（実行中に作ると、保存のたびにレビューが会話に割り込む） | File Save | `apps/web/components/**/*.tsx` |
+
+- **コマンド型**（H1・H6）はシェルコマンドを実行するだけなので、エージェントのクレジットを使わず、作業中の会話にも割り込まない。保存のたびに動く hook はこちらにする
+- **エージェント型**（それ以外）は会話にプロンプトが差し込まれる。発火回数が少ないものだけにする
 
 ---
 
-## H1 — Core test guardian
+## H1 — Core test guardian（コマンド型）
 
 ```text
-When a TypeScript file under packages/core/src/ is saved, run only the tests related to that module: the matching *.test.ts and *.property.test.ts files next to it (use `pnpm --filter @tsukumogami/core exec vitest run <files>`). If there are no matching test files, say so and suggest which tests are missing. If a test fails, explain the failure in two or three sentences, including any fast-check counterexample, but do not modify any files. Keep the response short.
+Create a File Save hook named "Core test guardian" with a command action, not an agent prompt. It matches saved files under packages/core/src/ that end in .ts. Command: `pnpm --filter @tsukumogami/core exec vitest run --changed --passWithNoTests`. This runs only the tests affected by uncommitted changes, so it is fast and uses no agent credits. Check the current Kiro hook file schema before writing .kiro/hooks/core-test-guardian.json.
 ```
 
-## H6 — Quality gate on agent stop
+## H6 — Quality gate on agent stop（コマンド型）
 
 ```text
-When the agent finishes a task, run `pnpm typecheck` and `pnpm lint` from the repository root. If both pass, reply with a single line "Quality gate passed." If either fails, list each error with file:line and a one-line suggested fix. Do not modify files automatically.
+Create an Agent Stop hook named "Quality gate" with a command action, not an agent prompt. Command: `pnpm -s typecheck && pnpm -s lint`. Check the current Kiro hook file schema before writing .kiro/hooks/quality-gate.json.
 ```
 
 ## H2 — Bestiary sync
