@@ -473,7 +473,7 @@ Demo data: `public/demo/index.json` = `[{ owner, repo, curseLevel, hauntIndex, t
 **Validates: Requirement 5.1**
 
 ### Property 6: Haunt index and curse level are consistent
-*For any* list of integer scores in [0, 100], `hauntIndex` is in [0, 100], is at least the rounded mean of all scores, and never exceeds the maximum score (0 for an empty list); and `curseLevel` is monotonic in the index.
+*For any* list of integer scores in [0, 100], `hauntIndex` is in [0, 100], equals the rounded mean of the top 20 scores (all of them when there are fewer than 20), equals 0 for an empty list, and never exceeds the maximum score; and `curseLevel` is monotonic in the index.
 **Validates: Requirements 5.2, 5.3**
 
 ### Property 7: Ranking is a deterministic total order

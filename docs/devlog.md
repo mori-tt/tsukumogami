@@ -38,6 +38,26 @@
 ### 困ったこと・判断したこと
 -
 
+## 2026-12-02
+
+### やったこと
+- タスク: A0 spec 事前確認
+
+### Kiroの使い方
+- IDE / CLI:
+- spec（Kiroのレビューで指摘された点・改訂した点）: Property 6 の「at least the rounded mean of all scores」が「top-20 の mean」と矛盾するように読めるため、design.md の Property 6 を「equals the rounded mean of the top 20 scores」に修正した
+- steering:
+- hooks:
+- MCP:
+- PBT（反例: 入力 → 原因 → 修正）:
+- spec と vibe coding の比較:
+
+### 困ったこと・判断したこと
+-
+
+### スクリーンショット
+-
+
 ## 2026-12-01
 
 ### やったこと
