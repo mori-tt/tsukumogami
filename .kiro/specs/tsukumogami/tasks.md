@@ -44,11 +44,11 @@ Tasks are numbered by component; **the execution order follows the schedule belo
     - **Property 16: Omen points exactly at the next evolution**
     - **Validates: Requirement 4.5**
 
-- [ ] 3. Core: marker detection and path filtering
-  - [ ] 3.1 Implement `domain/paths.ts` (`isScannablePath`) and `domain/markers.ts` (`findMarkers`) as specified in the design
+- [x] 3. Core: marker detection and path filtering
+  - [x] 3.1 Implement `domain/paths.ts` (`isScannablePath`) and `domain/markers.ts` (`findMarkers`) as specified in the design
     - Unit tests for every comment token, tags, `issueRef`, trailing `*/` and `-->`, URLs before comments
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6_
-  - [ ] 3.2 Write property tests for marker detection
+  - [x] 3.2 Write property tests for marker detection
     - **Property 1: Marker detection finds well-formed markers**
     - **Property 2: Non-markers are never detected**
     - **Validates: Requirements 1.1, 1.2, 1.3, 1.4, 1.5**
