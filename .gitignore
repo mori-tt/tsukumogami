@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.next/
+.vercel/
+coverage/
+.turbo/
+.env*
+!.env.example
+haunting.json
+.DS_Store
