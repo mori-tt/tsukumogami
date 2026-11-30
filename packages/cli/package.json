@@ -1,0 +1,27 @@
+{
+  "name": "@tsukumogami/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "tsukumogami": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsup",
+    "start": "tsx src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tsukumogami/core": "workspace:*",
+    "commander": "^12.1.0",
+    "p-limit": "^6.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "fast-check": "^3.23.2",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "vitest": "^2.1.8"
+  }
+}

@@ -8,3 +8,4 @@ coverage/
 !.env.example
 haunting.json
 .DS_Store
+*.tsbuildinfo

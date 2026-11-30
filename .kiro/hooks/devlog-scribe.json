@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Devlog scribe",
+      "trigger": "PostTaskExec",
+      "description": "After a spec task finishes, appends a factual entry to docs/devlog.md",
+      "action": {
+        "type": "agent",
+        "prompt": "After a spec task in .kiro/specs/tsukumogami/tasks.md finishes, append a factual entry to docs/devlog.md under the heading for today's date (create \"## YYYY-MM-DD\" with the template sections if it does not exist yet). Write in Japanese, as 3 to 6 short bullet points under \"### やったこと\" and \"### Kiroの使い方\": the task number and title, the files created or changed (from `git status --porcelain`), the verification commands that were run and whether they passed, any fast-check counterexample (input → cause → fix), and any question the agent had to ask because the spec was unclear. Only record facts visible in this session or in git; never invent results. Do not edit any other file."
+      }
+    }
+  ]
+}

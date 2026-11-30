@@ -16,7 +16,7 @@ Tasks are numbered by component; **the execution order follows the schedule belo
 
 ## P0
 
-- [ ] 1. Set up the monorepo
+- [x] 1. Set up the monorepo
   - Create a pnpm workspace with `apps/web`, `packages/core`, `packages/cli`, `scripts/`
   - Shared `tsconfig.base.json` (strict, ESM), Vitest + fast-check in core and cli, ESLint
   - Root scripts: `dev`, `build`, `test`, `typecheck`, `lint`, `demo:generate`

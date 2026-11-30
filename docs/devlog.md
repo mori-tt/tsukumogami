@@ -41,19 +41,29 @@
 ## 2026-12-02
 
 ### やったこと
-- タスク: A0 spec 事前確認
+- タスク A0: spec 事前確認 — Property 6 の「at least the rounded mean」文言が top-20 mean と乖離するため修正
+- タスク 1: pnpm monorepo セットアップ完了
+  - 作成: `pnpm-workspace.yaml`, `tsconfig.base.json`, `package.json`, `eslint.config.js`, `.npmrc`
+  - `packages/core` (@tsukumogami/core): zod, vitest, fast-check。src/index.ts は空 export
+  - `packages/cli` (@tsukumogami/cli): commander, p-limit, tsup, @types/node。shebang バナー付き
+  - `apps/web` (@tsukumogami/web): package.json + tsconfig.json のみ（Next.js 本体はタスク14）
+  - `scripts/generate-demo-data.ts`: プレースホルダー（タスク13で実装）
+  - `LICENSE` (MIT, T Mori), `README.md` (見出しのみ), `.gitignore` に `*.tsbuildinfo` 追記
+  - esbuild の onlyBuiltDependencies を pnpm-workspace.yaml に設定して `pnpm install` 通過
+  - 確認: `pnpm install && pnpm typecheck && pnpm test && pnpm lint` 全部 ✓
 
 ### Kiroの使い方
-- IDE / CLI:
-- spec（Kiroのレビューで指摘された点・改訂した点）: Property 6 の「at least the rounded mean of all scores」が「top-20 の mean」と矛盾するように読めるため、design.md の Property 6 を「equals the rounded mean of the top 20 scores」に修正した
-- steering:
-- hooks:
+- IDE / CLI: Kiro CLI で自走実装
+- spec（Kiroのレビューで指摘された点・改訂した点）: Property 6 の文言を修正（top-20 mean を明記）
+- steering: 適用（tech, structure, product）
+- hooks: H1 (Core test guardian), H5 (Devlog scribe), H6 (Quality gate) を作成・動作確認
 - MCP:
-- PBT（反例: 入力 → 原因 → 修正）:
+- PBT（反例: 入力 → 原因 → 修正）: なし（タスク1はロジックなし）
 - spec と vibe coding の比較:
 
 ### 困ったこと・判断したこと
--
+- esbuild の ignoredBuilds エラー: `.modules.yaml` を直接編集して解消。`pnpm-workspace.yaml` に `onlyBuiltDependencies: [esbuild]` を追加して再発防止
+- `pnpm typecheck` は `apps/web` を除外（tsconfig のみ存在、Next.js 未インストール）: `--filter @tsukumogami/core && --filter @tsukumogami/cli` に変更
 
 ### スクリーンショット
 -

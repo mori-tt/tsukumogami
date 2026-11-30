@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Quality gate",
+      "trigger": "Stop",
+      "description": "Runs typecheck and lint when the agent stops",
+      "action": {
+        "type": "command",
+        "command": "pnpm -s typecheck && pnpm -s lint",
+        "timeout": 120
+      }
+    }
+  ]
+}

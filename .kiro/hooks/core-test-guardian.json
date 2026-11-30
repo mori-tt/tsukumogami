@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Core test guardian",
+      "trigger": "PostFileSave",
+      "description": "Runs affected core tests on every save of a core source file",
+      "matcher": "packages/core/src/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "pnpm --filter @tsukumogami/core exec vitest run --changed --passWithNoTests",
+        "timeout": 60
+      }
+    }
+  ]
+}
