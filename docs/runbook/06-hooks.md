@@ -1,19 +1,21 @@
 # 06. Agent Hooks の作成文
 
-Kiroパネルの **Agent Hooks** で「+」を押し、自然言語の入力欄に下の ```` ```text ```` を貼ります。Kiroが hook の設定（`.kiro/hooks/` 配下のファイル）を生成するので、トリガーと対象ファイルが表の内容と合っているか確認して保存します。
+Kiroの **Hooks** パネルで「+」を押し、自然言語の入力欄に下の ```` ```text ```` を貼ります（チャットで「次の内容で hook を作って」と頼んでもよい）。Kiroが `.kiro/hooks/<id>.json` を生成するので、トリガーと対象ファイルが表の内容と合っているか確認して保存します。
 
 - hook の中身は審査員が読むので**英語**で書いてあります
-- トリガー名はKiroのバージョンによって違うことがあります。近いものを選んでください
-- 作ったら一度わざと発火させて動くことを確認し、devlog に「何を自動化し、何が良くなったか」を書きます
+- 2026年版のトリガー名（File Save / Agent Stop / Post Task Execution / Pre Tool Use / Session Start）で表を書いています。IDE では Manual トリガーは legacy 扱いなので使いません
+- 作ったら一度わざと発火させて動くことを確認し、devlog に「何を自動化し、何が良くなったか」を書きます（H5 を作った後は H5 が事実の部分を自動で追記します）
 
 | # | 作るタイミング | トリガー | 対象 |
 |---|---|---|---|
-| H1 | タスク1の後 | ファイル保存 | `packages/core/src/**/*.ts` |
-| H6 | タスク1の後 | エージェント停止時（Agent Stop） | — |
-| H2 | タスク2の後 | ファイル保存 | `packages/core/src/domain/taxonomy.ts` |
-| H5 | タスク13の後 | 手動 | — |
-| H4 | タスク14の後 | ファイル保存 | `apps/web/components/**/*.tsx` |
-| H3 | タスク12の後 | ファイル保存 | `**/*.{ts,tsx}` |
+| H1 | タスク1の後 | File Save | `packages/core/src/**/*.ts` |
+| H5 | タスク1の後 | Post Task Execution | spec のタスク |
+| H6 | タスク1の後 | Agent Stop | — |
+| H2 | タスク2の後 | File Save | `packages/core/src/domain/taxonomy.ts` |
+| H8 | タスク10の後 | Session Start | — |
+| H7 | タスク12-1の後（MCP接続後） | Pre Tool Use | MCP ツール `tsukumogami_exorcise` |
+| H3 | タスク12の後 | File Save | `**/*.{ts,tsx}` |
+| H4 | タスク14の後 | File Save | `apps/web/components/**/*.tsx` |
 
 ---
 
@@ -35,10 +37,22 @@ When the agent finishes a task, run `pnpm typecheck` and `pnpm lint` from the re
 When packages/core/src/domain/taxonomy.ts is saved, check that everything derived from it is still consistent: the bestiary table in README.md, the "Taxonomy content" tables in .kiro/specs/tsukumogami/design.md, and any species, stage, or curse level names used in apps/web (they must be read from taxonomy, never hard-coded). Report every mismatch. Update README.md and design.md to match taxonomy.ts, but only report problems found in apps/web without editing them.
 ```
 
-## H5 — Regenerate demo data
+## H5 — Devlog scribe (Post Task Execution)
 
 ```text
-Manual hook. Run `pnpm demo:generate`. When it finishes, validate every JSON file in apps/web/public/demo/ against HauntingReportSchema from @tsukumogami/core, then summarize each repository in one line: owner/repo, curse level, haunt index, total yokai, purified count from the diff. Report any validation errors with the JSON path.
+After a spec task in .kiro/specs/tsukumogami/tasks.md finishes, append a factual entry to docs/devlog.md under the heading for today's date (create "## YYYY-MM-DD" with the template sections if it does not exist yet). Write in Japanese, as 3 to 6 short bullet points under "### やったこと" and "### Kiroの使い方": the task number and title, the files created or changed (from `git status --porcelain`), the verification commands that were run and whether they passed, any fast-check counterexample (input → cause → fix), and any question the agent had to ask because the spec was unclear. Only record facts visible in this session or in git; never invent results. Do not edit any other file.
+```
+
+## H7 — Ritual check before an exorcism (Pre Tool Use)
+
+```text
+Before the MCP tool tsukumogami_exorcise runs, check the working tree with `git status --porcelain`. If it is clean, reply with one line: "The ritual may begin." If it is not clean, list the changed files and ask the developer to commit or stash them first, so that each exorcism is a single focused commit and the purification diff stays readable. Do not modify any files.
+```
+
+## H8 — Omen at session start (Session Start)
+
+```text
+At the start of a session, if packages/cli/dist/index.js exists, run `node packages/cli/dist/index.js scan . --no-deps --format json` and reply with one line in this format: "Omen: <curse level kanji> <curse level> (haunt index N) — K yokai will evolve within 30 days." using summary.curseLevel, summary.hauntIndex, and the number of yokai whose next stage is at most 30 days away according to options.thresholds. If the CLI is not built yet, reply "Omen: the CLI is not built yet." Do not write haunting.json to the repository; use --out with a path in the system temp directory.
 ```
 
 ## H4 — Accessibility and calm-mode reviewer

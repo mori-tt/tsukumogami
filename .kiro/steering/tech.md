@@ -66,6 +66,7 @@ inclusion: always
 - Fonts: OFL-licensed Google Fonts via `next/font/google` only.
 - Yokai art: original SVGs in `apps/web/public/yokai/`. Public-domain historical prints are allowed only with source URL and license recorded in `apps/web/public/CREDITS.md`.
 - Textures are generated (SVG `feTurbulence`, CSS gradients), not downloaded.
+- Sounds are synthesized at runtime with the Web Audio API; no audio files are committed.
 - No copyrighted music, no third-party trademarks in UI or video.
 - Never commit secrets. `GITHUB_TOKEN` is read from env only (P1 live scan).
 - `.kiro/` must never be added to `.gitignore`.

@@ -40,6 +40,25 @@ Each stage must be distinguishable without color and without motion.
 | `oyokai` | 1.4× | species + thick ink outline + open eyes | 大妖怪 Ō-yōkai | float + glow pulse |
 | `tatarigami` | 1.8× | species + shimenawa rope + red aura ring | 祟り神 Tatarigami | aura pulse + slight tremble |
 
+## Signature moments
+
+Every spooky effect must encode data. If an effect does not, remove it.
+
+| Moment | Data | Rules |
+|---|---|---|
+| Hyakumonogatari candle gauge | Haunt index = extinguished candles (of 100) | 10 × 10 grid in one SVG; lit candles use `lantern`, extinguished ones are `sumi` stubs with a thin smoke curl. Always paired with the number and curse level text. `role="meter"`. |
+| Dark mansion + lantern glow | Room darkness = summed score | The glow is a soft warm radial gradient that follows the pointer or the focused room. Decorative only: it never hides or darkens content. Off in calm mode and on touch devices. |
+| Scroll unroll + 封 seal | Opening a yokai; copying its ofuda | Scroll unrolls horizontally (≤ 400 ms). On copy, a vermilion (`shu`) 封 hanko stamps onto the ofuda (scale 1.3 → 1, ≤ 180 ms) together with the `aria-live` text. |
+| Ascension + candle relight | `diff.purified`, `diff.previousHauntIndex` | Purified yokai rise and fade with paper petals (≤ 2.5 s). Candles relight left to right as one continuous fade (≤ 1.5 s), never blinking. |
+
+Ink look: the shared `#sumi` SVG filter (turbulence + displacement) roughens strokes like brush ink; skip it below 24 px.
+
+## Sound
+
+- Off by default; header toggle (`aria-pressed`), persisted in `localStorage`.
+- Synthesized with the Web Audio API only (a short *rin* bell); no audio files, no music.
+- Plays only for seal and purification, never on page load.
+
 ## Motion
 
 - `motion` for enter/exit, room zoom, scroll unroll, and purification (ascension: rise + fade + petals of paper).
@@ -64,3 +83,4 @@ Each stage must be distinguishable without color and without motion.
 
 - Playful folklore, short sentences. Blame the yokai, never the person ("A lantern someone meant to light later", never "Bob forgot this").
 - Always pair spooky wording with plain wording on the same screen, e.g. "Tatarigami · older than 1 year", "Haunting for 412 days".
+- Omens are short and concrete: "Becomes a Tatarigami 12 days after this scan", "7 yokai will evolve within 30 days".

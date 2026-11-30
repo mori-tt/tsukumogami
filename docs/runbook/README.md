@@ -12,15 +12,28 @@
 
 | ファイル | 日 | 内容 |
 |---|---|---|
-| [00-setup.md](00-setup.md) | 11/29(日) | Kiro、クレジット申請、Git/GitHub |
-| [01-spec-review.md](01-spec-review.md) | 11/29(日) | steering と spec を Kiro にレビューさせて確定する |
-| [02-core.md](02-core.md) | 11/29〜11/30(月) | タスク1〜8：monorepo と core |
-| [03-cli-mcp.md](03-cli-mcp.md) | 12/1(火) | タスク9〜12：CLI と MCP サーバー、Kiroへの接続 |
-| [04-web.md](04-web.md) | 12/2(水)〜12/3(木) | タスク13〜19：デモデータ、Web、デプロイ |
-| [05-p1-stretch.md](05-p1-stretch.md) | 12/3(木)夜 | タスク20〜23（**カットライン判定に通った場合だけ**） |
+| [00-setup.md](00-setup.md) | 12/1(火) | Kiro、クレジット申請、Git/GitHub（申請と GitHub は済み） |
+| [01-spec-review.md](01-spec-review.md) | 12/1(火) | steering と spec を Kiro にレビューさせて確定する（**60分で打ち切り**） |
+| [02-core.md](02-core.md) | 12/1(火)〜12/2(水) | タスク1〜8：monorepo と core（タスク6は後回し） |
+| [03-cli-mcp.md](03-cli-mcp.md) | 12/2(水)〜12/3(木) | タスク9〜12：CLI と MCP サーバー、Kiroへの接続 |
+| [04-web.md](04-web.md) | 12/2(水)〜12/4(金) | タスク13〜19：デモデータ、Web、デプロイ（**レーンBとして並列で進める**） |
+| [05-p1-stretch.md](05-p1-stretch.md) | 12/4(金) | P0-late のタスク25・24・6（デプロイ後に時間があれば）。P1は今回やらない |
 | [06-hooks.md](06-hooks.md) | 随時 | Agent Hooks の作成文（作るタイミングは各ファイルに記載） |
-| [07-submission.md](07-submission.md) | 12/4(金) | 最終チェック、動画台本、Devpost提出文、ブログ、SNS |
+| [07-submission.md](07-submission.md) | 12/4(金) 18:00〜 | 最終チェック、動画台本、Devpost提出文、ブログ、SNS |
 | [troubleshooting.md](troubleshooting.md) | 随時 | 詰まったときに貼るプロンプト |
+
+日ごとの細かい順番とゲート、削る順番（Cut ladder）は `.kiro/specs/tsukumogami/tasks.md` の冒頭にあります。
+
+## 2つのレーンで並列に進める
+
+| レーン | 触る場所 | チャット |
+|---|---|---|
+| A | `packages/`、ルート、`scripts/` | 1つ目のチャット |
+| B | `apps/web/` だけ | 2つ目のチャット（レーンAと同時に動かす） |
+
+- 依存パッケージの追加（`pnpm add`）は片方ずつ。もう片方が終わるのを待ってから実行する
+- それぞれタスクが終わるたびにコミットする。コミットするのは人間（自分）
+- レーンBのタスク15.2以降は、レーンAのタスク5（レポートのスキーマ）がコミットされてから始める
 
 ## 進め方のルール
 

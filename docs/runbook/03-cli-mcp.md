@@ -1,4 +1,4 @@
-# 03. CLI と MCP サーバー（タスク9〜12、12/1）
+# 03. CLI と MCP サーバー（タスク9〜12、12/2〜12/3）
 
 新しいチャットを開いたら、まず [README.md](README.md) の「最初に貼る」を貼る。
 
@@ -31,11 +31,11 @@ git add -A && git commit -m "feat(cli): add local git repo source" && git push
 tasks.md のタスク 10（10.1〜10.3）を実行してください。補足:
 - commander で "tsukumogami scan [path]" と "tsukumogami mcp"（mcp はタスク11で実装。今は未実装メッセージでよい）
 - オプションと終了コードは requirements 8 と design.md の CLI の節どおり。--fail-on の値は wisp|yokai|oyokai|tatarigami を zod で検証
-- registry は core の npm-registry アダプター。--no-deps なら null を渡す
+- registry はまだ無い（タスク6は後回し）ので常に null を渡す。--no-deps オプション自体は今作っておく
 - now は new Date() をコマンド層で1回だけ作って渡す
 - --previous のファイルが読めないときは警告を出して続行
 - .tsukumogami.json があれば読み込んで options.config に渡す
-- format/text.ts は design.md のサマリー例の見た目に合わせる。色は使ってもよいが、NO_COLOR 環境変数があれば無色にする
+- format/text.ts は design.md のサマリー例の見た目に合わせる。curse level の行の下に予兆の行 "N yokai will evolve within 30 days"（core の countEvolvingWithin）を出す。色は使ってもよいが、NO_COLOR 環境変数があれば無色にする
 - tool.version は package.json の version
 確認コマンド:
   pnpm --filter @tsukumogami/cli build
@@ -57,12 +57,14 @@ node packages/cli/dist/index.js scan . --no-deps --fail-on wisp; echo "exit=$?" 
 git add -A && git commit -m "feat(cli): add scan command and terminal summary" && git push
 ```
 
+➡ ここで [06-hooks.md](06-hooks.md) の **H8**（セッション開始時の予兆）を作る。
+
 ---
 
 ## タスク11：MCP サーバー
 
 ```text
-tasks.md のタスク 11（11.1〜11.3）を実行してください。補足:
+tasks.md のタスク 11（11.1〜11.4）を実行してください。補足:
 - @modelcontextprotocol/sdk の McpServer と StdioServerTransport を使う。SDK の現行バージョンの API（registerTool など）を node_modules 内の型定義で確認してから書くこと
 - 4つのツールの入力は design.md の MCP server の表どおり（zod）。path は省略時 process.cwd()、git の toplevel に解決する
 - 各ツールの返り値: content に短い Markdown（人間が読む要約）＋ structuredContent に JSON
@@ -72,6 +74,7 @@ tasks.md のタスク 11（11.1〜11.3）を実行してください。補足:
 - 未知の id は isError: true で "No yokai with id X. Run tsukumogami_scan with refresh: true — it may already be purified." を返す
 - console.log 禁止（stdout は MCP 専用）。ログは console.error
 - 11.3: SDK の InMemoryTransport（または同等のもの）でクライアントとサーバーをつないで、4ツールと異常系をテスト。テスト用リポジトリはタスク9のヘルパーを再利用
+- 11.4: キャッシュのキーが変わって再スキャンしたとき、前のレポートと diffReports して、tsukumogami_scan の Markdown の先頭に design.md の例どおりの成仏ブロック（"✨ N yokai purified since the last scan (haunt index A → B):" と一覧、"N new yokai summoned."）を出す。structuredContent.sinceLastScan にも入れる。list と inspect の各妖怪に omen を付ける。テスト: 一時リポジトリで scan → マーカーを1つ消してコミット → scan(refresh) → 成仏ブロックにその妖怪が出る
 確認コマンド: pnpm --filter @tsukumogami/cli test && pnpm --filter @tsukumogami/cli build
 ```
 
@@ -117,6 +120,8 @@ git add -A && git commit -m "feat(cli): add MCP server with scan/list/inspect/ex
 - Kiroの MCP パネルで `tsukumogami` が接続済み（緑）になり、ツールが4つ見えればOK
 - つながらない場合は [troubleshooting.md](troubleshooting.md) の「MCPがつながらない」へ
 
+➡ つながったら、12-2 の前に [06-hooks.md](06-hooks.md) の **H7**（お祓い前の確認）を作る。お祓いの直前に hook が発火する様子も録画に入れるため。
+
 ### 12-2. Kiro で使ってみる
 
 1つずつ貼って、結果を確認します。
@@ -132,6 +137,10 @@ tsukumogami の MCP ツールで、このリポジトリにどんな妖怪がい
 ```text
 その妖怪を tsukumogami_exorcise で取得したお札（ofuda）に従ってお祓いして。変更は最小限にして、終わったら tsukumogami_scan を refresh: true で実行して消えたか確認して。
 ```
+
+refresh 後の返答に **「✨ 1 yokai purified since the last scan」** が出れば成功。**この会話は動画の山場なので、うまくいった時点で画面録画を撮っておく**（12/4 にまとめて撮ると時間が足りない）。録画は `Cmd + Shift + 5`。
+
+**録画用の注意**：このリポジトリは作ったばかりなので、自分自身をスキャンすると妖怪はすべて「人魂（30日未満）」になり、祟り神が出ない。動作確認はこのリポジトリでよいが、**録画は古い TODO があるリポジトリ**（タスク13で選ぶデモ用リポジトリを自分のアカウントに fork したもの、または自分の古いリポジトリ）を Kiro で開いて撮る。その場合は MCP 設定をユーザー設定 `~/.kiro/settings/mcp.json` に絶対パスで登録する（[04-web.md](04-web.md) のタスク19の手順を参照）。
 
 ### 12-3. ツールの使い勝手を Kiro に改善させる（タスク12の本題）
 

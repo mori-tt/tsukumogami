@@ -37,9 +37,9 @@ pnpm install --frozen-lockfile && pnpm test && pnpm build
 |---|---|---|
 | 0:00–0:15 | 黒背景に「付喪神」→ 大量の grep 結果 → お化け屋敷にフェード | "In Japanese folklore, objects neglected long enough gain a spirit. They're called tsukumogami. Your codebase has them too." |
 | 0:15–0:30 | grep の一覧をスクロール | "Every team has TODOs, hacks, and outdated dependencies that nobody owns. A grep list is easy to ignore. A curse god living in your API folder is not." |
-| 0:30–1:15 | Web：デモリポジトリ → ゲージ → 暗い部屋 → 祟り神 → 巻物 → お札コピー → calm mode | "This is a real open-source repository, scanned by Tsukumogami. Each directory is a room; the darker the room, the more haunted it is. TODOs become paper lanterns, FIXMEs broken umbrellas, hacks a chimera, and outdated dependencies walking sandals. They evolve with age: a harmless wisp at first, a tatarigami — a curse god — after one year. Open one and you get its scroll: where it lives, when it was summoned, and an ofuda, a ready-made fix prompt. Calm mode removes the motion but keeps every stage readable." |
-| 1:15–2:05 | Kiro：「Which yokai haunt this repo?」→ inspect → exorcise → 修正 → 再スキャン → Webで成仏アニメーション | "Tsukumogami also ships an MCP server, so Kiro can see the yokai too. Kiro finds the worst one, reads its ofuda, and fixes it. Rescan — and the yokai ascends." |
-| 2:05–2:45 | `.kiro/` の steering → spec → tasks → PBT の反例 → hook の発火 | "I built it with Kiro's spec-driven workflow. Steering docs hold the product, tech, and design rules. The spec has {N} requirements and 15 correctness properties, each one a property-based test — they caught {PBTで見つかったバグ}. Hooks run the right tests on save, review accessibility, and, using our own MCP server, warn me whenever I add a TODO without an issue." |
+| 0:30–1:10 | Web：デモリポジトリ → **蝋燭が消えていく** → 暗い部屋（灯りが追う）→ 祟り神 → 巻物 → 予兆 → お札コピーで**封の朱印** → calm mode | "This is a real open-source repository, scanned by Tsukumogami. In the Edo ghost-story game, a candle is blown out after every tale. Here, every candle that's out is one point of haunting. Each directory is a room; the darker the room, the more haunted it is. TODOs become paper lanterns, FIXMEs broken umbrellas, hacks a chimera. They evolve with age: a harmless wisp at first, a tatarigami — a curse god — after one year, and each scroll tells you how many days are left before the next evolution. Copy the ofuda — a ready-made fix prompt — and it's sealed. Calm mode removes the motion but keeps every stage readable." |
+| 1:10–2:05 | Kiro：「Which yokai haunt this repo?」→ inspect → H7 の確認 → exorcise → 修正 → refresh で**会話に「1 yokai purified」** → Webで**成仏と蝋燭の再点灯** | "Tsukumogami also ships an MCP server, so Kiro can see the yokai too. Kiro finds the worst one, reads its ofuda, and fixes it. Rescan — Kiro reports the purification right in the conversation — and on the web, the yokai ascends and the candles light up again." |
+| 2:05–2:45 | `.kiro/` の steering → spec → tasks → PBT の反例 → hook の発火 → Kiro が絵をスクショで直した前後 →（作れたら）power | "I built it with Kiro's spec-driven workflow. Steering docs hold the product, tech, and design rules. The spec has {N} requirements and 16 correctness properties, each one a property-based test — they caught {PBTで見つかったバグ}. Hooks run the right tests on save, write my devlog after every task, and, using our own MCP server, warn me whenever I add a TODO without an issue. Kiro even reviewed its own yokai drawings through browser screenshots. {power を作った場合: And it all ships as a Kiro power you can install in one click.}" |
 | 2:45–3:00 | ロゴとURL | "Tsukumogami. Your neglected code comes back to haunt you. Try it at {URL}." |
 
 `{ }` は実際の内容に置き換えます。事実でないことは言わないでください。
@@ -52,12 +52,14 @@ pnpm install --frozen-lockfile && pnpm test && pnpm build
 
 ```text
 docs/devlog.md、.kiro/ の中身（steering, specs, hooks, settings）、git log --oneline を読んで、Devpost に提出する「How Kiro was used」を英語で下書きしてください。条件:
-- 見出しは次の順: Kiro IDE / CLI, Spec-driven development, Steering docs, Agent hooks, MCP, Property-based testing, Custom agents, Kiro powers
+- 見出しは次の順: Kiro IDE / CLI, Spec-driven development, Steering docs, Agent hooks, MCP, Property-based testing, Parallel sessions, Custom agents, Kiro powers
+- Agent hooks の節は .kiro/hooks/ の各ファイルについて、トリガー（File Save / Agent Stop / Post Task Execution / Pre Tool Use / Session Start）と効果を1行ずつ
+- MCP の節には、自作MCPをKiroに接続してお祓い〜成仏を会話の中で完結させたことと、ブラウザ操作のMCPで妖怪の絵を自己レビューしたこと（docs/devlog-images/ のラウンド数）を入れる
 - 各見出しで「何をしたか」「それで何が良くなったか」「具体例（ファイル名、hook 名、反例の内容）」を書く
 - devlog と git log で確認できない事実は書かず、その箇所に [要確認] と書く
 - 使っていない機能の見出しは "Not used — <理由を一文>" と書く
 - Spec-driven development の節に、vibe coding と比べてどうだったかを入れる
-- 最後に正直な制作経緯を一段落: 初期の steering/spec ドラフトは Claude Code で作成し、Kiro でレビュー・改訂したうえで、実装は Kiro で行った（devlog の記録と食い違う場合は devlog を優先）
+- 最後に正直な制作経緯を一段落: 初期の steering/spec と計画のドラフトは外部のAIツールで作成し、Kiro でレビュー・改訂したうえで、実装は Kiro で行った（devlog の記録と食い違う場合は devlog を優先）
 - 全体で 600〜900 words
 出力は docs/submission/how-kiro-was-used.md に保存してください。
 ```
@@ -89,8 +91,10 @@ README.md と docs/devlog.md を元に、Devpost の「About the project」を�
 Elevator pitch（200文字以内）：
 
 ```text
-Your neglected code comes back to haunt you. Tsukumogami turns old TODOs, hacks, and outdated dependencies into Japanese yokai that evolve with age — and lets Kiro exorcise them through MCP.
+Your neglected code comes back to haunt you. Tsukumogami turns old TODOs and hacks into Japanese yokai that evolve with age — and lets Kiro exorcise them through MCP.
 ```
+
+（タスク6で依存パッケージの検出まで作れた場合は "old TODOs, hacks, and outdated dependencies" に戻す）
 
 ---
 
@@ -121,7 +125,7 @@ docs/devlog.md と docs/submission/how-kiro-was-used.md を元に、Zenn 向け�
 X 用（280字以内）：
 
 ```text
-#KiroweenHackathon26 My favorite thing about Kiro: specs with correctness properties. I wrote 15 invariants before any code, and property-based tests caught {bug} on day one. I now design invariants first and let the agent build against them. 👻 {URL}
+#KiroweenHackathon26 My favorite thing about Kiro: specs with correctness properties. I wrote 16 invariants before any code, and property-based tests caught {bug} on day one. I now design invariants first and let the agent build against them. 👻 {URL}
 ```
 
 LinkedIn 用（長文）：
@@ -131,7 +135,7 @@ LinkedIn 用（長文）：
 
 I built Tsukumogami for Kiroween 2026: it turns neglected TODOs, hacks, and outdated dependencies into Japanese yokai that evolve the longer you ignore them.
 
-My favorite thing about Kiro: spec-driven development with correctness properties. Before writing any code, the spec defined 15 properties (e.g. "a yokai's ID never changes when unrelated lines are edited"). Kiro turned each into a property-based test, and they caught {bug} that my example-based tests missed.
+My favorite thing about Kiro: spec-driven development with correctness properties. Before writing any code, the spec defined 16 properties (e.g. "a yokai's ID never changes when unrelated lines are edited"). Kiro turned each into a property-based test, and they caught {bug} that my example-based tests missed.
 
 How it changed my approach: I used to start with code and add tests later. Now I start with invariants, and let the agent implement against them. Hooks keep the loop tight — and our own MCP server lets Kiro see the yokai in the repo it is building.
 

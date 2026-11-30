@@ -1,4 +1,6 @@
-# 02. monorepo と core（タスク1〜8、11/29〜11/30）
+# 02. monorepo と core（タスク1〜8、12/1〜12/2）
+
+タスク6（依存パッケージ）は **P0-late** なので、ここでは飛ばす（デプロイ後に [05-p1-stretch.md](05-p1-stretch.md) から実行）。
 
 新しいチャットを開いたら、まず [README.md](README.md) の「最初に貼る」を貼る。
 
@@ -33,19 +35,20 @@ LICENSE の著作者名を自分の名前（またはハンドル名）に書き
 git add -A && git commit -m "chore: set up pnpm monorepo" && git push
 ```
 
-➡ ここで [06-hooks.md](06-hooks.md) の **H1** と **H6** を作る。
+➡ ここで [06-hooks.md](06-hooks.md) の **H1**・**H5**・**H6** を作る。
 
 ---
 
 ## タスク2：taxonomy・stage・score
 
 ```text
-tasks.md のタスク 2（2.1〜2.5）を実行してください。補足:
+tasks.md のタスク 2（2.1〜2.6）を実行してください。補足:
 - taxonomy.ts の文言（romaji, kanji, lore, label, 閾値, 重み, curse level）は design.md の「Taxonomy content」の表をそのまま使う
 - 型（Kind, Stage, CurseLevel, SpeciesId）は taxonomy の as const 配列から導出する
 - ステージの plain wording（"30–179 days old" など）は閾値から生成する関数にする
 - ユニットテストに境界値を入れる: 年齢 0, 29, 30, 179, 180, 364, 365 日。スコアは todo の 0日→0、30日→20、hack の 365日を手計算した値
-- プロパティテストは Property 3, 4, 5, 6, 7 をそれぞれ1テスト、テスト名は "property N: ..."、numRuns 200以上
+- 2.6: omen(age, thresholds) は「age より大きい最小の閾値 − age」、最終段階なら null。countEvolvingWithin(ages, thresholds, days) は omen が days 以下の件数。omen の境界値テスト: 29日→1、30日→150、364日→1、365日→null
+- プロパティテストは Property 3, 4, 5, 6, 7, 16 をそれぞれ1テスト、テスト名は "property N: ..."、numRuns 200以上
 - domain/ は純粋関数のみ（Date.now 禁止。now は引数で受け取る）
 確認コマンド: pnpm --filter @tsukumogami/core test && pnpm typecheck
 ```
@@ -100,7 +103,7 @@ git add -A && git commit -m "feat(core): detect marker comments and filter paths
 tasks.md のタスク 4（4.1〜4.3）を実行してください。補足:
 - hash.ts は FNV-1a 64bit を BigInt で実装（ブラウザでも動くこと。node:crypto は使わない）。16桁の16進を返す
 - assignIds: ID = hash64Hex(kind + "\0" + path + "\0" + normalizedText + "\0" + occurrenceIndex) の先頭12桁。同じ (kind, path, normalizedText) が複数あるときは、出現順に occurrenceIndex 0,1,2...。万一ハッシュが衝突したら "-2", "-3" を付ける
-- diffReports(prevYokai, currYokai, prevScannedAt) は design.md の diff 型を返す
+- diffReports(prev: { yokai, scannedAt, hauntIndex }, currYokai) は design.md の diff 型（previousHauntIndex を含む）を返す
 - Property 8, 9, 10 を実装。Property 8 は「マーカーを含まない行の挿入・削除」をジェネレーターで作り、findMarkers → assignIds の結果のIDの集合が変わらないことを確認する
 確認コマンド: pnpm --filter @tsukumogami/core test
 ```
@@ -116,7 +119,7 @@ git add -A && git commit -m "feat(core): add stable yokai identity and report di
 
 ```text
 tasks.md のタスク 5（5.1〜5.3）を実行してください。補足:
-- report/schema.ts に design.md の Data Models を zod で定義し、型は z.infer で export する。schemaVersion は z.literal(1)
+- report/schema.ts に design.md の Data Models を zod で定義し、型は z.infer で export する。schemaVersion は z.literal(1)。diff.previousHauntIndex（0..100の整数）を忘れない
 - Yokai.id は /^[0-9a-f]{12}(-\d+)?$/、ageDays と score は整数、score は 0..100
 - test/arbitraries.ts に fast-check の arbitraryYokai() と arbitraryReport() を作る（スキーマを満たす値だけを生成）
 - buildRoomTree(files, yokai): ルートは path ""、name はリポジトリ名を引数で受け取る。children は name 順。fileCount はサブツリー内のファイル数
@@ -132,7 +135,7 @@ git add -A && git commit -m "feat(core): add report schema, room tree, and summa
 
 ---
 
-## タスク6：依存パッケージ
+## タスク6：依存パッケージ（**今は飛ばす**。P0-late。デプロイ後に時間があれば実行）
 
 ```text
 tasks.md のタスク 6（6.1〜6.3）を実行してください。補足:
@@ -141,7 +144,10 @@ tasks.md のタスク 6（6.1〜6.3）を実行してください。補足:
 - Property 14 のジェネレーター: ランダムなメジャー/マイナー/パッチのバージョン一覧と公開日時（昇順）を作り、latest はその中の最大の安定版にする。範囲は "^x.y.z", "~x.y.z", "x.y.z", ">=x.y.z" と、不正な範囲 "workspace:*", "file:../a", "github:o/r" を混ぜる
 - adapters/npm-registry.ts: GET https://registry.npmjs.org/<encodeURIComponent(name)>（スコープ付きは "@scope%2Fname"）。dist-tags.latest と time を PackageTimeline に変換。AbortSignal.timeout(10000)。同じ名前は Map でキャッシュ
 - テストではネットワークに出ない。test/fixtures/ に小さな手書きの JSON（2パッケージ分）を置き、fetch を差し替えてテストする
-確認コマンド: pnpm --filter @tsukumogami/core test
+- scanRepository に依存の走査を追加（registry が null でなければ実行）。package.json の依存の行番号は、ファイル中で最初に "<name>": が現れる行
+- 7.3 の結合テストに FakeRegistry のケース（古い依存、registry 失敗で警告 REGISTRY_FAILED）を追加
+- CLI の scan で --no-deps がなければ npm-registry アダプターを渡すようにする
+確認コマンド: pnpm test && pnpm typecheck
 ```
 
 ```bash
@@ -158,11 +164,11 @@ tasks.md のタスク 7（7.1〜7.3）を実行してください。補足:
 - buildOfuda は design.md の Ofuda template どおり。lang は拡張子から決める（ts, tsx, js, jsx, py, rb, go, rs, java, kt, swift, css, html, md, yaml, json、それ以外は空）。依存パッケージ用の ritual は別テンプレート
 - ofuda のスナップショットテストを marker 用と dependency 用に1つずつ
 - scanRepository は design.md の Scan pipeline の順序と並列数（読み込み16、blame 8、registry 8）。p-limit は core の依存に入れてよい
+- タスク6はまだ実装しない。registry が null のときは依存の走査を丸ごと飛ばす（後でタスク6を足してもパイプラインを変えなくて済む形にする）
 - context は marker 行の前後3行（ファイル端では短くなる）
-- package.json の依存の行番号は、ファイル中で最初に "<name>": が現れる行
 - .tsukumogami.json は options.config として生の値を受け取り、zod で検証。不正なら警告 CONFIG_INVALID
 - 警告コードは design.md の Error Handling 表の名前を使う
-- 7.3 の結合テスト: FakeRepoSource（ファイル内容と blame 結果をメモリで持つ）と FakeRegistry を作り、マーカー・未コミット行・古い依存・registry 失敗・壊れた previous report・501件以上で truncated、を1つのテストファイルで確認
+- 7.3 の結合テスト: FakeRepoSource（ファイル内容と blame 結果をメモリで持つ）を作り、マーカー・未コミット行・壊れた previous report・正しい previous report（diff.previousHauntIndex が入ること）・501件以上で truncated、を1つのテストファイルで確認。FakeRegistry のケースはタスク6で追加する
 確認コマンド: pnpm --filter @tsukumogami/core test && pnpm typecheck
 ```
 

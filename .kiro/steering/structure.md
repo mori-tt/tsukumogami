@@ -48,7 +48,12 @@ inclusion: always
 ├── scripts/
 │   ├── demo-repos.json            # repos + previous refs for demo data
 │   └── generate-demo-data.ts
-├── docs/                          # human notes (Japanese): kiro-playbook.md, runbook/, devlog.md
+├── power/                         # P0-late: Kiro power (Agent Plugins format)
+│   ├── plugin.json
+│   ├── mcp.json
+│   └── skills/exorcise/SKILL.md
+├── .github/workflows/curse-gate.yml  # CI: fail on tatarigami
+├── docs/                          # human notes (Japanese): kiro-playbook.md, runbook/, devlog.md, devlog-images/
 ├── LICENSE
 └── README.md
 ```

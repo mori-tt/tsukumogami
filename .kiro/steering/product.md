@@ -15,7 +15,7 @@ Tagline: **"Your neglected code comes back to haunt you."**
 ## Hackathon context
 
 - Kiroween 2026, category: **Costume Contest** (a haunting UI whose spooky design enhances the app's function).
-- Submission deadline: 2026-12-04 14:00 PT. Solo developer, ~5 days. Scope every decision accordingly.
+- Submission deadline: 2026-12-04 14:00 PT (2026-12-05 07:00 JST). Solo developer, ~4 days. Scope every decision accordingly; the schedule and cut ladder live at the top of `.kiro/specs/tsukumogami/tasks.md`.
 - Judging: Potential Impact, Technological Implementation (depth of Kiro usage), Design, Innovation, Presentation (3-minute video).
 
 ## Problem
@@ -36,6 +36,8 @@ The horror is functional, not decoration:
 - **Kind → species.** Each kind of debt has its own yokai, so the type is recognizable at a glance.
 - **Location → haunted mansion.** Directories are rooms; the darkest rooms need attention first.
 - **Fixing → exorcism.** Every yokai carries an *ofuda* (charm): a ready-to-use fix prompt. When the debt disappears in a later scan, the yokai is *purified* with an animation.
+- **Urgency → omen.** Each yokai shows how many days remain until it evolves ("Becomes a Tatarigami in 12 days"), so the next thing to fix is obvious.
+- **Repository health → Hyakumonogatari candles.** In the Edo ghost-story game, one of 100 candles is blown out after each tale. Here the haunt index is the number of candles already out; exorcisms relight them.
 
 ## Product principles
 
@@ -50,20 +52,23 @@ The horror is functional, not decoration:
 
 | Surface | Purpose | Priority |
 |---|---|---|
-| `packages/core` | Detection, classification, scoring, identity, diff, ofuda, report schema | P0 |
+| `packages/core` | Detection, classification, scoring, identity, diff, omen, ofuda, report schema | P0 |
 | CLI `tsukumogami scan` | Scan a local git repo → `haunting.json` + terminal summary | P0 |
-| MCP server `tsukumogami mcp` | Let Kiro / agents scan, list, inspect, and exorcise yokai | P0 |
-| Web app | Landing, haunted mansion, yokai scroll, list view, bestiary, report upload | P0 |
+| MCP server `tsukumogami mcp` | Let Kiro / agents scan, list, inspect, and exorcise yokai; reports purification between scans | P0 |
+| Web app | Landing, candle gauge, haunted mansion, yokai scroll + ofuda seal, list view, bestiary, report upload | P0 |
+| CI curse gate | GitHub Actions workflow with `--fail-on tatarigami` | P0 |
+| Outdated npm dependencies (Bake-zōri) | Registry lookups | P0-late |
+| npm package + Kiro power | `npx` install; one-click Kiro power with an exorcism skill | P0-late |
 | Web live scan of public GitHub repos | "Paste a URL" experience | P1 |
 | Hyakki Yagyō timeline | Night parade of yokai ordered by age | P1 |
 | Stale branches (Funayūrei) | Abandoned branches as ghost ships | P1 |
 
 ## Demo story (must work end-to-end for the video)
 
-1. Open the web app → pick a pre-scanned OSS repo → the haunted mansion appears.
-2. Click the darkest room → find a tatarigami (a TODO older than a year) → open its scroll → copy the ofuda.
-3. In Kiro, ask "Which yokai haunt this repo?" → the MCP server returns the worst ones → Kiro exorcises one.
-4. Rescan with `--previous` and upload the report → the web app shows the yokai being purified.
+1. Open the web app → pick a pre-scanned OSS repo → the candle gauge shows how many of the 100 candles are out → the haunted mansion appears.
+2. Click the darkest room → find a tatarigami (a TODO older than a year) → open its scroll → copy the ofuda (the 封 seal stamps).
+3. In Kiro, ask "Which yokai haunt this repo?" → the MCP server returns the worst ones → Kiro exorcises one → the refreshed scan reports "1 yokai purified" inside the conversation.
+4. Rescan with `--previous` and upload the report → the web app shows the yokai ascending and the candles relighting.
 
 ## Out of scope
 

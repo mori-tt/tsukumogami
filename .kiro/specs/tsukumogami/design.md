@@ -17,6 +17,10 @@ Key design decisions:
 | Ports & adapters around a pure core | The same `scanRepository` runs on local git (CLI/MCP) and on GitHub APIs (P1 web) and is easy to property-test. |
 | IDs from content, not line numbers | Yokai survive unrelated edits, so purification diffs are meaningful. |
 | Stage from age only; score from age + kind | Stages stay predictable and explainable; the score adds nuance for ranking. |
+| Omen (days until the next stage) is derived, not stored | Computed from `ageDays` and `options.thresholds` by one pure core function, so CLI, MCP, and web always agree and the schema stays small. |
+| Every spooky effect maps to data | Candles = haunt index, room darkness = summed score, sprite size/shape = stage, ascension = diff. Nothing is decoration only (Costume Contest: "spooky design that enhances function"). |
+| Purification is visible inside Kiro, not only on the web | The MCP cache diffs consecutive scans, so the exorcism loop closes in the agent conversation itself. |
+| Ship as npm package + Kiro power | One-step adoption for terminal, CI, and Kiro users; also the clearest proof of "would someone actually use this?". |
 
 ## Architecture
 
@@ -125,14 +129,14 @@ export function scanRepository(
 | `taxonomy.ts` | `KINDS`, `STAGES`, `SPECIES`, `DEFAULT_THRESHOLDS`, `KIND_WEIGHTS`, `CURSE_LEVELS`, `speciesForKind(kind)` | Single source of truth incl. romaji, kanji, lore, labels. |
 | `paths.ts` | `isScannablePath(path)` | Skip rules from Req 1.6 (path-based part). |
 | `markers.ts` | `findMarkers(content): MarkerHit[]` | Line-based regex; see below. |
-| `stage.ts` | `ageInDays(originIso \| null, now)`, `stageForAge(age, thresholds)`, `parseThresholds(raw)` | Age clamped at ≥ 0. |
+| `stage.ts` | `ageInDays(originIso \| null, now)`, `stageForAge(age, thresholds)`, `parseThresholds(raw)`, `omen(age, thresholds): number \| null`, `countEvolvingWithin(ages, thresholds, days)` | Age clamped at ≥ 0. `omen` = smallest threshold `> age` minus `age`; `null` at the final stage. |
 | `score.ts` | `kindWeight(kind, majorsBehind?)`, `hauntScore(...)`, `hauntIndex(scores)`, `curseLevel(index)` | Formula from Req 5. |
 | `rank.ts` | `compareYokai(a, b)`, `rankYokai(list)` | Score desc → age desc → id asc. |
 | `hash.ts` | `hash64Hex(input): string` | FNV-1a 64-bit via `BigInt`, 16 hex chars; works in Node and browsers. |
 | `identity.ts` | `normalizeText(s)`, `assignIds(drafts)` | ID = first 12 hex of hash of `kind \0 path \0 normalized \0 occurrence`; on collision append `-2`, `-3`… |
 | `dependencies.ts` | `evaluateDependency(name, range, timeline, now)` | Returns finding or `null`. |
 | `rooms.ts` | `roomOf(path)`, `buildRoomTree(files, yokai)` | Room = dirname; root = `""`. |
-| `diff.ts` | `diffReports(prevYokai, currYokai, prevScannedAt)` | Set operations on IDs. |
+| `diff.ts` | `diffReports(prev: { yokai, scannedAt, hauntIndex }, currYokai)` | Set operations on IDs; copies `scannedAt` / `hauntIndex` into `previousScannedAt` / `previousHauntIndex`. |
 | `summary.ts` | `summarize(allYokai)` | Counts by stage/kind, index, level. |
 | `ofuda.ts` | `buildOfuda(yokai, repo): { title, body }` | Template below. |
 
@@ -264,11 +268,21 @@ Built with `@modelcontextprotocol/sdk` (`McpServer` + `StdioServerTransport`). I
 | Tool | Input | Output |
 |---|---|---|
 | `tsukumogami_scan` | `{ path?: string, includeDependencies?: boolean = true, refresh?: boolean = false }` | summary + top 10 yokai (id, stage, species, location, age, score, text) |
-| `tsukumogami_list` | `{ path?, minStage?: Stage, kind?: Kind, room?: string, limit?: 1..100 = 20 }` | filtered, ranked yokai |
-| `tsukumogami_inspect` | `{ path?, id: string }` | full yokai + current file content ±10 lines |
+| `tsukumogami_list` | `{ path?, minStage?: Stage, kind?: Kind, room?: string, limit?: 1..100 = 20 }` | filtered, ranked yokai, each with `omen` |
+| `tsukumogami_inspect` | `{ path?, id: string }` | full yokai + `omen` + current file content ±10 lines |
 | `tsukumogami_exorcise` | `{ path?, id: string }` | ofuda `{ title, body }` |
 
 `cache.ts`: `Map<repoRoot, { key: string; report: HauntingReport }>` where `key = headSha + ':' + hash64Hex(git status --porcelain)`. Tools other than `scan` trigger a scan if no cached report exists. Unknown ID → tool error: "No yokai with id X. Run tsukumogami_scan with refresh: true — it may already be purified."
+
+When a scan replaces a cached report whose key differs, the server runs `diffReports({ yokai, scannedAt, hauntIndex } of the previous report, current.yokai)` and prepends a purification block to the `tsukumogami_scan` output (also in `structuredContent.sinceLastScan`):
+
+```
+✨ 1 yokai purified since the last scan (haunt index 64 → 61):
+  - Nue 鵺 · src/server/queue.ts:88 · "HACK: bypass retry for now" (811 days)
+1 new yokai summoned.
+```
+
+This closes the exorcism loop inside the Kiro conversation (scan → exorcise → fix → scan) without leaving the editor.
 
 Kiro registration (workspace `.kiro/settings/mcp.json`) is described in `docs/kiro-playbook.md`.
 
@@ -284,21 +298,37 @@ Kiro registration (workspace `.kiro/settings/mcp.json`) is described in `docs/ki
 | `/bestiary` | static | `taxonomy.ts` |
 | `/api/scan` (P1) | Node runtime route handler, `maxDuration` 60 s | GitHub tarball + GraphQL |
 
+#### Experience design — signature moments
+
+The video and the first 30 seconds of a judge's visit are built around four moments. Each one is a data visualization first and an effect second.
+
+| # | Moment | What the data means | Effect (calm mode) |
+|---|---|---|---|
+| 1 | **Hyakumonogatari candles** (百物語) | In the Edo ghost-story game, a candle is blown out after each of 100 tales; when the last goes out, a spirit appears. Here, *haunt index = candles extinguished*. | Extinguished candles leave a thin smoke curl; lit ones flicker gently (static). |
+| 2 | **The dark mansion** | Room darkness = summed score; sprite size and shape = stage. A warm lantern glow follows the pointer / focused room. | Glow off; rooms fully readable. |
+| 3 | **Scroll and seal** | Opening a yokai unrolls its emaki scroll; copying the ofuda stamps a vermilion 封 seal — the fix prompt is "sealed" and ready to hand to an agent. | 150 ms fade; seal appears without motion. |
+| 4 | **Ascension and relighting** | Purified yokai rise and fade with paper petals, and the gauge relights candles from `diff.previousHauntIndex` to the current index. | Static "成仏 Purified" badges; gauge drawn in its final state. |
+
+Optional sound (off by default): Web Audio synthesized *rin* bell on seal and purification; no audio files.
+
 #### Components
 
 | Component | Responsibility |
 |---|---|
 | `ReportView` | Owns view state: `view` (mansion/list/parade), `roomPath`, `selectedId`, list sort. Validates the report with the core schema before rendering. |
-| `CurseGauge`, `StageCounts` | Headline: curse level (kanji + English + plain wording), haunt index, counts per stage. |
+| `CandleGauge` | 100 candles in a 10 × 10 grid (one SVG, `aria-hidden`), `hauntIndex` of them extinguished, plus curse level (kanji + English + plain line) and "Haunt index 64 / 100". Wrapper is `role="meter"` with `aria-valuenow/min/max` and `aria-valuetext` "Haunt index 64 of 100, Cursed". With a diff, animates from `previousHauntIndex` to `hauntIndex` once (≤ 1.5 s continuous fade). A compact 1-row variant is used on landing cards. |
+| `StageCounts` | Counts per stage (kanji + English + small sprite), plus the omen line "N yokai will evolve within 30 days" from `countEvolvingWithin`. |
 | `MansionMap` | `d3-hierarchy` `treemap().tile(treemapSquarify).paddingTop(28).paddingInner(6)` over the current room's subtree, depth 2. Room fill darkness = `scoreSum / maxScoreSum`. |
+| `LanternGlow` | `pointer-events: none` overlay on the mansion; `radial-gradient` positioned by CSS variables updated on `pointermove` (throttled with `requestAnimationFrame`) or on room focus. Disabled in calm mode and for `(pointer: coarse)`. Never darkens content. |
 | `Room` | Button with name, file count, yokai count; renders up to 12 `YokaiSprite`s and a "+N" badge. |
 | `YokaiSprite` | `<button>` wrapping the species SVG; stage → scale, outline, aura; idle animation off in calm mode; `aria-label` per web-design steering. |
-| `YokaiScroll` | Dialog panel with unroll animation; details, highlighted context, origin commit link, lore, `Ofuda`. |
-| `Ofuda` | Shows `buildOfuda` output, copy button (Clipboard API + "Sealed! Copied." toast), GitHub issue link `https://github.com/{o}/{r}/issues/new?title=…&body=…` (body truncated to 6,000 chars). |
+| `YokaiScroll` | Dialog panel with unroll animation; details, highlighted context, origin commit link, lore, omen in plain words, `Ofuda`. |
+| `Ofuda` | Shows `buildOfuda` output, copy button (Clipboard API) that stamps the 封 `SealStamp` and announces "Sealed. Copied to clipboard." via `aria-live`, GitHub issue link `https://github.com/{o}/{r}/issues/new?title=…&body=…` (body truncated to 6,000 chars). |
 | `YokaiList` | Sortable table (score, age, kind, path); rows are buttons opening `YokaiScroll`; filter by room. |
-| `PurificationBanner` | When `diff` exists: "N yokai purified since {date}", ascension animation for purified sprites. |
+| `PurificationBanner` | When `diff` exists: "N yokai purified since {date}", ascension animation for purified sprites, triggers the `CandleGauge` relight. |
 | `FileDrop` | File picker + drag-and-drop → `JSON.parse` → `HauntingReportSchema.safeParse` → error message or `sessionStorage` + navigate to `/report`. |
 | `CalmModeProvider` | Context + `useCalmMode()`; init from `localStorage` else `matchMedia('(prefers-reduced-motion: reduce)')`; sets `data-calm` on `<html>` so CSS can disable keyframes. |
+| `SoundProvider` (P0-polish, cut first) | Context + `useSound()`; `localStorage` "tsukumogami:sound", default off; lazily creates one `AudioContext` on the first user gesture; `playBell()` = 3 sine partials with exponential decay. |
 | `HyakkiYagyo` (P1) | Horizontal parade ordered by `origin.authoredAt`, year markers, auto-scroll unless calm. |
 
 #### Sprite placement (`lib/placement.ts`, pure)
@@ -308,6 +338,10 @@ Kiro registration (workspace `.kiro/settings/mcp.json`) is described in `docs/ki
 #### Yokai art
 
 Six original SVGs in `public/yokai/`: `hitodama.svg` (wisp, all kinds), `chochin-obake.svg`, `kasa-obake.svg`, `nue.svg`, `bake-zori.svg`, `funayurei.svg`. Monochrome sumi line art using `currentColor` so stage styling (outline, aura, tint) is applied with CSS. Stage overlays (`shimenawa`, aura ring, eyes-open variant) are separate SVG layers composed in `YokaiSprite`.
+
+Ink look: one shared inline SVG filter `#sumi` (`feTurbulence` baseFrequency ≈ 0.04 + `feDisplacementMap` scale ≈ 2) gives every stroke a slightly bled brush edge; applied via CSS `filter: url(#sumi)` and dropped at sizes below 24 px.
+
+Art review loop: the agent renders `/dev/sprites` (all species × stages at 32 px and 128 px, on `night` and `washi`) and inspects screenshots through a browser-automation MCP server, then revises the SVGs until each silhouette is recognizable at 32 px. Each revision round is recorded in the devlog.
 
 ### Live scan (P1, `GitHubSource` in `packages/core/src/adapters/github.ts`)
 
@@ -325,6 +359,23 @@ Six original SVGs in `public/yokai/`: `hitodama.svg` (wisp, all kinds), `chochin
 | `@tsukumogami/core` | Source-only internal package: `"exports": { ".": "./src/index.ts" }`, no build step. Consumers compile it. |
 | `@tsukumogami/cli` | Built with `tsup` (ESM, `target: node22`, `noExternal: ['@tsukumogami/core']`, shebang banner) to `dist/index.js`; `bin: { "tsukumogami": "dist/index.js" }`. Dev: `tsx src/index.ts` (`start` script). |
 | `@tsukumogami/web` | Next.js with `transpilePackages: ['@tsukumogami/core']`. Vercel project root: `apps/web`. |
+
+### Distribution (P0-late, Requirement 18)
+
+- **npm**: the bundled CLI is published as one package (name decided at publish time: `@tsukumogami/cli` if the npm org can be created, otherwise `tsukumogami-cli`; the unscoped `tsukumogami` is taken). Runtime dependencies that cannot be bundled stay in `dependencies`; `files: ["dist"]`.
+- **Kiro power** in `power/` (Agent Plugins format):
+
+```
+power/
+├── plugin.json      # name "tsukumogami", keywords: tech debt, todo, fixme, hack, yokai, exorcise, haunted
+├── mcp.json         # { "mcpServers": { "tsukumogami": { "type": "stdio", "command": "npx", "args": ["-y", "<package>", "mcp"] } } }
+└── skills/
+    └── exorcise/
+        └── SKILL.md # ritual: scan → pick by score/omen → inspect → exorcise → minimal fix + tests → scan refresh → report purification
+```
+
+  Installable from the GitHub repository URL; tested locally with "Import power from a folder".
+- **CI**: `.github/workflows/curse-gate.yml` builds the CLI and runs `scan . --no-deps --fail-on tatarigami` on every push; the same snippet is documented in the README.
 
 TypeScript: `module: "ESNext"`, `moduleResolution: "Bundler"`, `target: "ES2022"`, extension-less relative imports. Vitest runs TS directly.
 
@@ -384,6 +435,7 @@ interface HauntingReport {
   truncated: boolean;
   diff: {
     previousScannedAt: string;
+    previousHauntIndex: number;       // integer 0..100
     purified: Yokai[];
     summonedIds: string[];
     persistedCount: number;
@@ -460,6 +512,10 @@ Demo data: `public/demo/index.json` = `[{ owner, repo, curseLevel, hauntIndex, t
 *For any* ID, index, and room rectangle larger than the sprite, `spritePosition` returns the same point on repeated calls and the sprite box lies inside the rectangle.
 **Validates: Requirement 12.3**
 
+### Property 16: Omen points exactly at the next evolution
+*For any* valid thresholds and age `a`: if `omen(a)` is `null` then `stageForAge(a)` is the final stage; otherwise `d = omen(a) ≥ 1`, `stageForAge(a + d − 1) = stageForAge(a)`, and `stageIndex(stageForAge(a + d)) = stageIndex(stageForAge(a)) + 1`.
+**Validates: Requirement 4.5**
+
 ## Error Handling
 
 | Situation | Behavior |
@@ -478,7 +534,7 @@ Demo data: `public/demo/index.json` = `[{ owner, repo, curseLevel, hauntIndex, t
 ## Testing Strategy
 
 - **Unit tests (Vitest)** for every domain module, using examples in the requirements (e.g. `TODO(#123): retry`, thresholds at 29/30/179/180/364/365 days).
-- **Property tests (fast-check, ≥ 200 runs)** for Properties 1–15, file names `*.property.test.ts`, test titles `property N: …`.
+- **Property tests (fast-check, ≥ 200 runs)** for Properties 1–16, file names `*.property.test.ts`, test titles `property N: …`.
 - **Scanner integration test** with an in-memory `FakeRepoSource` and `FakeRegistry`.
 - **Git adapter integration tests** create temp repos via `git init`, commit files with fixed `GIT_AUTHOR_DATE` / `GIT_COMMITTER_DATE`, then check blame dates, uncommitted lines (age 0), and `ls-files` filtering.
 - **MCP tests** use the SDK's in-memory client/server transport pair to call each tool, including the error paths.

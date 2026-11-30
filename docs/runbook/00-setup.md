@@ -1,6 +1,8 @@
-# 00. 準備（11/29）
+# 00. 準備（12/1）
 
-## 1. Kiroクレジットを申請する（最優先）
+> 12/1 時点で「1. クレジット申請」と「4. Git と GitHub」は完了済み（https://github.com/mori-tt/tsukumogami）。残りは 2・3・5・6。
+
+## 1. Kiroクレジットを申請する（済み）
 
 - Devpost の Kiroween ページ → **Resources** タブ → Credit Request Form
 - 必要なもの：Kiro のユーザーID（または AWS アカウントID）、プロジェクト概要
@@ -18,6 +20,7 @@ Tsukumogami turns neglected technical debt (TODO/FIXME/HACK comments and outdate
 3. Kiroの設定
    - **Autopilot**（自律モード）をON：速度優先。チェックポイントで自分が確認する
    - モデルは既定のままでよい
+4. クレジットが届くまでは Kiro Free（月50クレジット）で進める。spec レビューとタスク1くらいまでは足りる見込み。使用量は Kiro の使用状況の画面で確認する
 
 ## 3. ツールを確認する
 
@@ -81,6 +84,6 @@ kiro .
 
 `docs/devlog.md` を開き、今日の日付の欄に次を書きます。
 - Kiroのバージョン、使ったアプリ（IDE / CLI）
-- 「spec と steering の初期ドラフトは Claude Code で作成し、Kiro でレビュー・改訂する」
+- 「spec と steering の初期ドラフトは外部のAIツールで作成し、Kiro でレビュー・改訂する」
 
 次は [01-spec-review.md](01-spec-review.md)。

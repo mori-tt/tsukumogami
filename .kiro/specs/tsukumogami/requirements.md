@@ -4,7 +4,7 @@
 
 Tsukumogami scans a code repository for neglected technical debt — TODO / FIXME / HACK / XXX comments and outdated npm dependencies — and represents each item as a yokai. The yokai's species reflects the kind of debt; its evolution stage reflects how long the debt has been neglected. Results are produced as a versioned JSON report (`haunting.json`) by a CLI, exposed to AI agents through an MCP server, and visualized by a web app as a haunted mansion whose rooms are the repository's directories. Every yokai provides an *ofuda*: a fix prompt for exorcising it. Rescanning with a previous report reveals which yokai were purified.
 
-Priorities: Requirements 1–14 are **P0** (must ship). Requirements 15–17 are **P1** (stretch; cut first if behind schedule).
+Priorities: Requirements 1, 2, and 4–14 are **P0** (must ship). Requirements 3 and 18 are **P0-late**: built only after the P0 web app is deployed (task 19), cut first if behind schedule. Requirements 15–17 are **P1** (stretch; not planned for this submission).
 
 ## Glossary
 
@@ -22,6 +22,8 @@ Priorities: Requirements 1–14 are **P0** (must ship). Requirements 15–17 are
 - **Room**: a directory of the repository, shown as a room of the haunted mansion.
 - **Haunting Report**: the versioned JSON output (`haunting.json`).
 - **Ofuda**: a generated, copyable fix prompt for one Yokai.
+- **Omen**: the number of whole days until a Yokai reaches its next Stage (`null` for a Tatarigami).
+- **Candle Gauge**: the *Hyakumonogatari* (百物語) visualization of the Haunt Index: 100 candles, one extinguished per index point.
 - **Purified Yokai**: a Yokai present in a previous report and absent from the current one.
 - **CLI**: the `tsukumogami` command in `@tsukumogami/cli`.
 - **MCP Server**: the stdio MCP server started by `tsukumogami mcp`.
@@ -78,6 +80,7 @@ Priorities: Requirements 1–14 are **P0** (must ship). Requirements 15–17 are
 2. THE Scanner SHALL assign stage by Age using default thresholds: `wisp` when Age < 30, `yokai` when 30 ≤ Age < 180, `oyokai` when 180 ≤ Age < 365, `tatarigami` when Age ≥ 365.
 3. WHERE a `.tsukumogami.json` file at the repository root defines `thresholds` that are positive and strictly increasing, THE Scanner SHALL use them; otherwise THE Scanner SHALL use the defaults and add a warning.
 4. THE Scanner SHALL ensure that a greater Age never yields an earlier stage.
+5. THE system SHALL provide a pure function in core that returns the Omen for a given Age and thresholds: the smallest threshold greater than the Age minus the Age, or `null` when the Age is already at the final stage.
 
 ### Requirement 5: Score urgency
 
@@ -100,6 +103,7 @@ Priorities: Requirements 1–14 are **P0** (must ship). Requirements 15–17 are
 2. THE Scanner SHALL guarantee that IDs are unique within a report.
 3. WHEN a previous Haunting Report is supplied, THE Scanner SHALL include a diff containing the purified Yokai (full objects from the previous report), the IDs of newly summoned Yokai, and the count of persisting Yokai.
 4. IF the previous report fails schema validation or has a different `schemaVersion`, THEN THE Scanner SHALL ignore it and add a warning.
+5. WHEN a diff is produced, THE diff SHALL also contain the previous report's Haunt Index, so that consumers can show how much the curse has lifted.
 
 ### Requirement 7: Haunting Report
 
@@ -140,6 +144,8 @@ Priorities: Requirements 1–14 are **P0** (must ship). Requirements 15–17 are
 6. THE MCP Server SHALL keep the latest scan per repository in memory, keyed by head SHA and a hash of `git status --porcelain`, and reuse it while the key is unchanged and `refresh` is not set.
 7. IF a tool receives invalid arguments or an unknown Yokai ID, THEN THE MCP Server SHALL return a tool error with an actionable message and keep running.
 8. THE MCP Server SHALL write nothing to stdout except MCP protocol messages; logs go to stderr.
+9. WHEN `tsukumogami_scan` produces a new report for a repository that already has a cached report with a different key, THE MCP Server SHALL report the Yokai purified and the number summoned since that cached report.
+10. `tsukumogami_list` and `tsukumogami_inspect` SHALL include each Yokai's Omen.
 
 ### Requirement 10: Ofuda (fix prompt)
 
@@ -172,6 +178,8 @@ Priorities: Requirements 1–14 are **P0** (must ship). Requirements 15–17 are
 2. WHEN the user selects a room, THE Web App SHALL zoom into it and show breadcrumbs that navigate back.
 3. THE Web App SHALL place Yokai sprites inside their room at positions derived deterministically from their IDs, showing at most 12 per room (highest ranked) plus a "+N" badge that opens the List view filtered to that room.
 4. THE Web App SHALL show the Curse Level gauge and counts by stage above the mansion.
+5. THE Curse Level gauge SHALL be a Candle Gauge in which as many of the 100 candles as the Haunt Index are extinguished, exposed to assistive technology as a `meter` whose text states the Haunt Index and Curse Level.
+6. WHILE calm mode is off and the pointer is a fine pointer, THE mansion SHALL show a lantern glow that follows the pointer or the focused room; the glow SHALL be decorative only and never hide content.
 
 ### Requirement 13: Web — yokai scroll and purification
 
@@ -182,6 +190,9 @@ Priorities: Requirements 1–14 are **P0** (must ship). Requirements 15–17 are
 1. WHEN the user activates a Yokai sprite or list row, THE Web App SHALL open a scroll panel showing species (romaji + kanji), stage label, Age in plain words, location, code context with the marker line highlighted, origin commit (linked when the repository URL is on GitHub), and the species lore.
 2. THE scroll panel SHALL show the Ofuda with a copy button that confirms success.
 3. WHEN the report contains a diff with purified Yokai, THE Web App SHALL show a purification banner with the count and play an ascension animation for those Yokai (a static badge in calm mode).
+4. WHEN the Ofuda is copied, THE Web App SHALL stamp a vermilion seal (封) on the Ofuda and announce the result through an `aria-live` region.
+5. THE scroll panel SHALL show the Omen in plain words (e.g. "Becomes a Tatarigami 12 days after this scan") unless the Yokai is a Tatarigami.
+6. WHEN the report contains a diff, THE Candle Gauge SHALL relight candles from the previous Haunt Index to the current one as one continuous fade without blinking (rendered directly in its final state in calm mode).
 
 ### Requirement 14: Web — accessibility, calm mode, bestiary
 
@@ -193,6 +204,7 @@ Priorities: Requirements 1–14 are **P0** (must ship). Requirements 15–17 are
 2. THE Web App SHALL provide a calm mode toggle that defaults to the user's `prefers-reduced-motion` setting, persists in `localStorage`, and removes looping motion, flicker, and shake.
 3. THE Web App SHALL convey stage through size, shape, and text label, never by color alone.
 4. THE Web App SHALL provide `/bestiary`, generated from the taxonomy, listing every species × stage with art, the stage thresholds, and the scoring formula in plain language.
+5. WHERE the user turns sound on (off by default, persisted in `localStorage`), THE Web App SHALL play short sounds synthesized with the Web Audio API (no recorded audio files) for sealing and purification.
 
 ### Requirement 15 (P1): Live scan of public GitHub repositories
 
@@ -223,3 +235,13 @@ Priorities: Requirements 1–14 are **P0** (must ship). Requirements 15–17 are
 
 1. WHEN scanning a local repository, THE Scanner SHALL create a `stale-branch` Debt Item for each local or remote branch that is not merged into the default branch and whose last commit is older than 30 days.
 2. THE Scanner SHALL set the Age of a stale branch to the days since its last commit and its room to `""`.
+
+### Requirement 18 (P0-late): Distribution
+
+**User Story:** As a developer, I want to adopt Tsukumogami in one step from my terminal, my CI, and Kiro, so that trying it costs nothing.
+
+#### Acceptance Criteria
+
+1. THE CLI SHALL be publishable to npm as a single bundled package that runs with `npx <package> scan` and `npx <package> mcp`.
+2. THE repository SHALL contain a Kiro power in the Agent Plugins format (`plugin.json`, `mcp.json`, `skills/`) that starts the MCP Server through `npx` and includes an exorcism skill describing the ritual: scan → inspect → exorcise → fix → rescan.
+3. THE README SHALL include a GitHub Actions workflow that fails the build with `--fail-on tatarigami`, and THE repository SHALL run that workflow on itself.
