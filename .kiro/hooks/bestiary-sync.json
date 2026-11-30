@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Bestiary sync",
+      "trigger": "PostFileSave",
+      "description": "When taxonomy.ts is saved, verify bestiary consistency across README, design.md, and apps/web",
+      "matcher": "packages/core/src/domain/taxonomy\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "When packages/core/src/domain/taxonomy.ts is saved, check that everything derived from it is still consistent: the bestiary table in README.md, the \"Taxonomy content\" tables in .kiro/specs/tsukumogami/design.md, and any species, stage, or curse level names used in apps/web (they must be read from taxonomy, never hard-coded). Report every mismatch. Update README.md and design.md to match taxonomy.ts, but only report problems found in apps/web without editing them."
+      }
+    }
+  ]
+}

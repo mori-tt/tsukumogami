@@ -23,24 +23,24 @@ Tasks are numbered by component; **the execution order follows the schedule belo
   - Add MIT `LICENSE`, `README.md` skeleton, `.gitignore` (must NOT ignore `.kiro/`)
   - _Requirements: 7.2_
 
-- [ ] 2. Core: taxonomy, stage, and score
-  - [ ] 2.1 Implement `domain/taxonomy.ts`
+- [x] 2. Core: taxonomy, stage, and score
+  - [x] 2.1 Implement `domain/taxonomy.ts`
     - Kinds, species (id, romaji, kanji, lore), stages (id, kanji, label, plain description), default thresholds, kind weights, curse levels (id, kanji, label, lower bound)
     - _Requirements: 4.1, 4.2, 5.1, 5.3_
-  - [ ] 2.2 Implement `domain/stage.ts`: `ageInDays`, `stageForAge`, `parseThresholds`
+  - [x] 2.2 Implement `domain/stage.ts`: `ageInDays`, `stageForAge`, `parseThresholds`
     - _Requirements: 2.2, 2.3, 2.4, 4.2, 4.3, 4.4_
-  - [ ] 2.3 Write property tests for stage and age
+  - [x] 2.3 Write property tests for stage and age
     - **Property 3: Stage is monotonic in age and respects thresholds**
     - **Property 4: Age is never negative**
     - **Validates: Requirements 2.2, 2.3, 4.2, 4.3, 4.4**
-  - [ ] 2.4 Implement `domain/score.ts` (`kindWeight`, `hauntScore`, `hauntIndex`, `curseLevel`) and `domain/rank.ts`
+  - [x] 2.4 Implement `domain/score.ts` (`kindWeight`, `hauntScore`, `hauntIndex`, `curseLevel`) and `domain/rank.ts`
     - _Requirements: 5.1, 5.2, 5.3, 5.4_
-  - [ ] 2.5 Write property tests for scoring and ranking
+  - [x] 2.5 Write property tests for scoring and ranking
     - **Property 5: Score is bounded and monotonic**
     - **Property 6: Haunt index and curse level are consistent**
     - **Property 7: Ranking is a deterministic total order**
     - **Validates: Requirements 5.1, 5.2, 5.3, 5.4**
-  - [ ] 2.6 Implement `omen` and `countEvolvingWithin` in `domain/stage.ts` with unit tests at 29/30/179/180/364/365 days, and the property test
+  - [x] 2.6 Implement `omen` and `countEvolvingWithin` in `domain/stage.ts` with unit tests at 29/30/179/180/364/365 days, and the property test
     - **Property 16: Omen points exactly at the next evolution**
     - **Validates: Requirement 4.5**
 
