@@ -94,10 +94,10 @@ Tasks are numbered by component; **the execution order follows the schedule belo
 
 - [x] 8. Checkpoint — run `pnpm test` and `pnpm typecheck`; all core tests and properties pass. Ask the user before continuing if anything is ambiguous.
 
-- [ ] 9. CLI: local git source
-  - [ ] 9.1 Implement `adapters/local-git.ts` (`LocalGitSource`) with `execFile`, porcelain blame parsing, remote URL normalization, default branch detection
+- [x] 9. CLI: local git source
+  - [x] 9.1 Implement `adapters/local-git.ts` (`LocalGitSource`) with `execFile`, porcelain blame parsing, remote URL normalization, default branch detection
     - _Requirements: 1.6, 1.7, 2.1, 2.2_
-  - [ ] 9.2 Write integration tests with temporary git repos and fixed commit dates
+  - [x] 9.2 Write integration tests with temporary git repos and fixed commit dates
     - _Requirements: 1.7, 2.1, 2.2_
 
 - [ ] 10. CLI: `scan` command
