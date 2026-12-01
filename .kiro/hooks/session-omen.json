@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Omen at session start",
+      "trigger": "SessionStart",
+      "description": "At session start, runs the CLI and shows the current omen",
+      "action": {
+        "type": "agent",
+        "prompt": "At the start of a session, if packages/cli/dist/index.js exists, run `node packages/cli/dist/index.js scan . --no-deps --format json --out /tmp/tsukumogami-omen.json` and reply with one line in this format: \"Omen: <curse level kanji> <curse level> (haunt index N) — K yokai will evolve within 30 days.\" using summary.curseLevel, summary.hauntIndex, and the number of yokai whose next stage is at most 30 days away according to options.thresholds. If the CLI is not built yet, reply \"Omen: the CLI is not built yet.\" Do not write haunting.json to the repository."
+      }
+    }
+  ]
+}

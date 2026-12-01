@@ -100,12 +100,12 @@ Tasks are numbered by component; **the execution order follows the schedule belo
   - [x] 9.2 Write integration tests with temporary git repos and fixed commit dates
     - _Requirements: 1.7, 2.1, 2.2_
 
-- [ ] 10. CLI: `scan` command
-  - [ ] 10.1 Implement `index.ts` (commander) and `commands/scan.ts` with all flags and exit codes
+- [x] 10. CLI: `scan` command
+  - [x] 10.1 Implement `index.ts` (commander) and `commands/scan.ts` with all flags and exit codes
     - _Requirements: 8.1, 8.3, 8.4, 8.5, 8.6_
-  - [ ] 10.2 Implement `format/text.ts` terminal summary (stage kanji, top 5 yokai, curse level, omen line "N yokai will evolve within 30 days")
+  - [x] 10.2 Implement `format/text.ts` terminal summary (stage kanji, top 5 yokai, curse level, omen line "N yokai will evolve within 30 days")
     - _Requirements: 4.5, 8.2_
-  - [ ] 10.3 Run the CLI against this repository and commit nothing it generates (add `haunting.json` to `.gitignore`)
+  - [x] 10.3 Run the CLI against this repository and commit nothing it generates (add `haunting.json` to `.gitignore`)
     - _Requirements: 8.1_
 
 - [ ] 11. CLI: MCP server
