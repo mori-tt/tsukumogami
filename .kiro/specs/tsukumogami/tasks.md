@@ -53,12 +53,12 @@ Tasks are numbered by component; **the execution order follows the schedule belo
     - **Property 2: Non-markers are never detected**
     - **Validates: Requirements 1.1, 1.2, 1.3, 1.4, 1.5**
 
-- [ ] 4. Core: identity and diff
-  - [ ] 4.1 Implement `domain/hash.ts` (FNV-1a 64-bit, browser-safe) and `domain/identity.ts` (`normalizeText`, `assignIds`)
+- [x] 4. Core: identity and diff
+  - [x] 4.1 Implement `domain/hash.ts` (FNV-1a 64-bit, browser-safe) and `domain/identity.ts` (`normalizeText`, `assignIds`)
     - _Requirements: 6.1, 6.2_
-  - [ ] 4.2 Implement `domain/diff.ts` (`diffReports`, including `previousHauntIndex`)
+  - [x] 4.2 Implement `domain/diff.ts` (`diffReports`, including `previousHauntIndex`)
     - _Requirements: 6.3, 6.5_
-  - [ ] 4.3 Write property tests for identity and diff
+  - [x] 4.3 Write property tests for identity and diff
     - **Property 8: IDs survive unrelated edits**
     - **Property 9: IDs are unique**
     - **Property 10: Diff partitions previous and current**
