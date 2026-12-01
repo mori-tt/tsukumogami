@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* ── Design tokens ── */
+@theme inline {
+  /* Color palette — Night Parade */
+  --color-night:   #0b1026;
+  --color-night-2: #141a3a;
+  --color-washi:   #efe6d2;
+  --color-sumi:    #1b1b1b;
+  --color-shu:     #d9411e;
+  --color-lantern: #f2a33a;
+  --color-spirit:  #9fe3ff;
+  --color-curse:   #b3122e;
+
+  /* Typography */
+  --font-heading: var(--font-shippori), "Hiragino Mincho ProN", serif;
+  --font-body:    var(--font-zen-kaku), "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-mono:    var(--font-jetbrains), "Courier New", monospace;
+}
+
+/* ── Base ── */
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  background-color: #0b1026; /* night */
+  color: #efe6d2; /* washi — good contrast on night */
+  font-family: var(--font-body);
+}
+
+/* ── Washi texture utility ── */
+.bg-washi-texture {
+  background-color: #efe6d2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='washi'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeBlend in='SourceGraphic' mode='multiply' result='blend'/%3E%3CfeComposite in='blend' in2='SourceGraphic' operator='in'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23washi)' opacity='0.08'/%3E%3C/svg%3E");
+}
+
+/* ── Focus ring ── */
+*:focus-visible {
+  outline: 2px solid #f2a33a; /* lantern */
+  outline-offset: 2px;
+}
+
+/* ── Calm mode: stop all animations ── */
+[data-calm="true"] *,
+[data-calm="true"] *::before,
+[data-calm="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 150ms !important;
+}
