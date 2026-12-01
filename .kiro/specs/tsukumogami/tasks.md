@@ -64,12 +64,12 @@ Tasks are numbered by component; **the execution order follows the schedule belo
     - **Property 10: Diff partitions previous and current**
     - **Validates: Requirements 6.1, 6.2, 6.3**
 
-- [ ] 5. Core: report schema, rooms, and summary
-  - [ ] 5.1 Implement `report/schema.ts` (zod) with inferred types and an `arbitraryReport()` fast-check generator in test utilities
+- [x] 5. Core: report schema, rooms, and summary
+  - [x] 5.1 Implement `report/schema.ts` (zod) with inferred types and an `arbitraryReport()` fast-check generator in test utilities
     - _Requirements: 6.5, 7.1, 7.2_
-  - [ ] 5.2 Implement `domain/rooms.ts` (`roomOf`, `buildRoomTree`) and `domain/summary.ts` (`summarize`)
+  - [x] 5.2 Implement `domain/rooms.ts` (`roomOf`, `buildRoomTree`) and `domain/summary.ts` (`summarize`)
     - _Requirements: 5.2, 5.3, 7.1, 7.3, 12.1_
-  - [ ] 5.3 Write property tests for the report
+  - [x] 5.3 Write property tests for the report
     - **Property 11: Report round-trip**
     - **Property 12: Summary and truncation are consistent**
     - **Property 13: Room tree is consistent**
