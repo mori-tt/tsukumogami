@@ -1,26 +1,28 @@
 /**
  * /dev/sprites — development-only page to preview all species × stage combinations.
  * Deleted in task 17.
+ *
+ * Uses <img> tags (not Next/Image) so CSS currentColor works via SVG's stroke="currentColor".
+ * Next.js Image optimization is bypassed intentionally for this dev-only page.
  */
-
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element */
 
 const SPECIES = [
-  { id: "hitodama", label: "Hitodama 人魂", note: "wisp (all kinds)" },
-  { id: "chochin-obake", label: "Chōchin-obake 提灯お化け", note: "TODO" },
-  { id: "kasa-obake", label: "Kasa-obake 唐傘お化け", note: "FIXME" },
-  { id: "nue", label: "Nue 鵺", note: "HACK" },
-  { id: "bake-zori", label: "Bake-zōri 化け草履", note: "Outdated dep" },
-  { id: "funayurei", label: "Funayūrei 船幽霊", note: "Stale branch" },
+  { id: "hitodama",      label: "Hitodama 人魂",            note: "wisp (all kinds)" },
+  { id: "chochin-obake", label: "Chōchin-obake 提灯お化け",  note: "TODO" },
+  { id: "kasa-obake",    label: "Kasa-obake 唐傘お化け",     note: "FIXME" },
+  { id: "nue",           label: "Nue 鵺",                   note: "HACK" },
+  { id: "bake-zori",     label: "Bake-zōri 化け草履",        note: "Outdated dep" },
+  { id: "funayurei",     label: "Funayūrei 船幽霊",          note: "Stale branch" },
 ] as const;
 
-type SpriteId = (typeof SPECIES)[number]["id"];
+type SpeciesId = (typeof SPECIES)[number]["id"];
 
 const STAGES = [
-  { id: "wisp",       kanji: "人魂", label: "Wisp",       scale: 0.6 },
-  { id: "yokai",      kanji: "妖怪", label: "Yōkai",      scale: 1.0 },
-  { id: "oyokai",     kanji: "大妖怪", label: "Ō-yōkai",  scale: 1.4 },
-  { id: "tatarigami", kanji: "祟り神", label: "Tatarigami", scale: 1.8 },
+  { id: "wisp",        kanji: "人魂",   label: "Wisp",       scale: 0.6 },
+  { id: "yokai",       kanji: "妖怪",   label: "Yōkai",      scale: 1.0 },
+  { id: "oyokai",      kanji: "大妖怪", label: "Ō-yōkai",    scale: 1.4 },
+  { id: "tatarigami",  kanji: "祟り神", label: "Tatarigami", scale: 1.8 },
 ] as const;
 
 const BACKGROUNDS = [
@@ -28,101 +30,109 @@ const BACKGROUNDS = [
   { id: "washi", bg: "#efe6d2", text: "#1b1b1b", label: "washi" },
 ] as const;
 
-/** Stroke width by stage (tatarigami and oyokai get thicker ink) */
-function strokeWidth(stageId: string): number {
-  if (stageId === "tatarigami") return 5;
-  if (stageId === "oyokai") return 4.5;
-  return 3.5;
-}
-
-/** For tatarigami: add a glowing drop-shadow */
-function filter(stageId: string, bgId: string): string {
-  if (stageId === "tatarigami") {
-    return bgId === "night"
-      ? "drop-shadow(0 0 6px #b3122e) drop-shadow(0 0 12px #b3122e)"
-      : "drop-shadow(0 0 6px #b3122e)";
-  }
-  if (stageId === "oyokai") {
-    return "drop-shadow(0 0 4px currentColor)";
-  }
-  return "none";
-}
-
-/** aura overlay for tatarigami, shimenawa also for tatarigami */
-function overlayClass(stageId: string): string {
-  if (stageId === "tatarigami") return "absolute inset-0 pointer-events-none";
-  return "hidden";
-}
-
 interface SpriteBoxProps {
-  speciesId: SpriteId;
+  speciesId: SpeciesId;
   stageId: string;
-  bgId: string;
   size: 32 | 128;
   textColor: string;
 }
 
-function SpriteBox({ speciesId, stageId, bgId, size, textColor }: SpriteBoxProps) {
+function SpriteBox({ speciesId, stageId, size, textColor }: SpriteBoxProps) {
   const stage = STAGES.find((s) => s.id === stageId)!;
   const scaledSize = Math.round(size * stage.scale);
-  // Wisp always uses hitodama silhouette regardless of species
   const imgId = stageId === "wisp" ? "hitodama" : speciesId;
-  const sw = strokeWidth(stageId);
+
+  // Only show aura/shimenawa at >=64px to keep 32px readable
+  const showOverlays = stageId === "tatarigami" && scaledSize >= 64;
+
+  // Glow filter — only at >=24px
+  const glowFilter =
+    stageId === "tatarigami" && scaledSize >= 24
+      ? "drop-shadow(0 0 4px #b3122e) drop-shadow(0 0 8px #b3122e60)"
+      : stageId === "oyokai" && scaledSize >= 24
+      ? `drop-shadow(0 0 3px ${textColor})`
+      : "none";
+
+  const boxSize = Math.max(scaledSize, 20);
 
   return (
     <div
-      className="relative flex items-center justify-center rounded"
       style={{
-        width: size + 16,
-        height: size + 16,
+        position: "relative",
+        width: boxSize,
+        height: boxSize,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
         color: textColor,
-        "--yokai-fill": "none",
-      } as React.CSSProperties}
-      title={`${speciesId} · ${stageId} · ${size}px`}
+      }}
     >
+      {/* Aura overlay (behind, only for large tatarigami) */}
+      {showOverlays && (
+        <img
+          src="/yokai/aura.svg"
+          alt=""
+          width={scaledSize}
+          height={scaledSize}
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: scaledSize,
+            height: scaledSize,
+            color: "#b3122e",
+            // SVG uses currentColor — force via filter hue-rotate trick at 0deg keeps red
+            filter: "none",
+            opacity: 0.9,
+          }}
+        />
+      )}
+
       {/* Main sprite */}
-      <div
-        className="relative"
+      <img
+        src={`/yokai/${imgId}.svg`}
+        alt={`${speciesId} at ${stageId}`}
+        width={scaledSize}
+        height={scaledSize}
         style={{
           width: scaledSize,
           height: scaledSize,
-          filter: filter(stageId, bgId),
-          // Apply sumi ink filter only at >=24px
-          ...(scaledSize >= 24 ? { filter: `${filter(stageId, bgId)} url(#sumi)` } : {}),
+          position: "relative",
+          zIndex: 1,
+          filter: glowFilter,
         }}
-      >
-        <Image
-          src={`/yokai/${imgId}.svg`}
-          alt={`${speciesId} ${stageId}`}
+      />
+
+      {/* Shimenawa overlay (front, only for large tatarigami) */}
+      {showOverlays && (
+        <img
+          src="/yokai/shimenawa.svg"
+          alt=""
           width={scaledSize}
           height={scaledSize}
-          style={{ width: scaledSize, height: scaledSize, "--stroke-width": `${sw}` } as React.CSSProperties}
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: scaledSize,
+            height: scaledSize,
+            zIndex: 2,
+            opacity: 0.85,
+          }}
         />
+      )}
 
-        {/* Aura overlay for tatarigami */}
-        {stageId === "tatarigami" && (
-          <>
-            <div className={overlayClass(stageId)} style={{ width: scaledSize, height: scaledSize }}>
-              <Image
-                src="/yokai/aura.svg"
-                alt=""
-                width={scaledSize}
-                height={scaledSize}
-                style={{ width: scaledSize, height: scaledSize, color: "#b3122e", opacity: 0.85 }}
-              />
-            </div>
-            <div className={overlayClass(stageId)} style={{ width: scaledSize, height: scaledSize }}>
-              <Image
-                src="/yokai/shimenawa.svg"
-                alt=""
-                width={scaledSize}
-                height={scaledSize}
-                style={{ width: scaledSize, height: scaledSize, opacity: 0.9 }}
-              />
-            </div>
-          </>
-        )}
-      </div>
+      {/* Tatarigami 32px: show a thin red ring instead of full overlays */}
+      {stageId === "tatarigami" && scaledSize < 64 && (
+        <div
+          style={{
+            position: "absolute",
+            inset: -3,
+            borderRadius: "50%",
+            border: "2px solid #b3122e",
+            zIndex: 2,
+            pointerEvents: "none",
+          }}
+        />
+      )}
     </div>
   );
 }
@@ -141,7 +151,7 @@ export default function SpritesPage() {
         <section key={bg.id} className="mb-12">
           <h2
             className="text-lg font-heading mb-4 px-2 py-1 rounded inline-block"
-            style={{ background: bg.bg, color: bg.text }}
+            style={{ background: bg.bg, color: bg.text, border: `1px solid ${bg.text}40` }}
           >
             Background: {bg.label}
           </h2>
@@ -151,64 +161,65 @@ export default function SpritesPage() {
             style={{ background: bg.bg }}
           >
             {/* Header row */}
-            <div className="flex gap-8 mb-4">
-              <div className="w-48 shrink-0" />
+            <div className="flex items-start mb-6" style={{ gap: "2rem" }}>
+              <div style={{ width: 164, flexShrink: 0 }} />
               {STAGES.map((stage) => (
                 <div
                   key={stage.id}
-                  className="flex flex-col items-center gap-1 w-48 shrink-0"
-                  style={{ color: bg.text }}
+                  className="flex flex-col items-center gap-1"
+                  style={{ width: 200, flexShrink: 0, color: bg.text }}
                 >
-                  <span className="text-xl">{stage.kanji}</span>
-                  <span className="text-xs opacity-70">{stage.label} ×{stage.scale}</span>
+                  <span className="font-heading text-xl">{stage.kanji}</span>
+                  <span className="text-xs" style={{ opacity: 0.6 }}>
+                    {stage.label} ×{stage.scale}
+                  </span>
                 </div>
               ))}
             </div>
 
             {/* Species rows */}
             {SPECIES.map((species) => (
-              <div key={species.id} className="flex gap-8 items-center mb-6">
+              <div key={species.id} className="flex items-center mb-10" style={{ gap: "2rem" }}>
                 {/* Species label */}
                 <div
-                  className="w-48 shrink-0 text-sm"
-                  style={{ color: bg.text, opacity: 0.9 }}
+                  className="text-sm"
+                  style={{ width: 164, flexShrink: 0, color: bg.text }}
                 >
-                  <div className="font-medium">{species.label}</div>
-                  <div style={{ opacity: 0.6, fontSize: "0.75rem" }}>{species.note}</div>
+                  <div className="font-medium leading-tight">{species.label}</div>
+                  <div style={{ opacity: 0.5, fontSize: "0.72rem", marginTop: 2 }}>
+                    {species.note}
+                  </div>
                 </div>
 
-                {/* Stage columns: 32px and 128px */}
+                {/* Stage columns */}
                 {STAGES.map((stage) => (
-                  <div key={stage.id} className="flex gap-4 items-end w-48 shrink-0">
-                    {/* 32px */}
-                    <div className="flex flex-col items-center gap-1">
+                  <div
+                    key={stage.id}
+                    className="flex items-end"
+                    style={{ width: 200, flexShrink: 0, gap: "2rem" }}
+                  >
+                    {/* 32 px */}
+                    <div className="flex flex-col items-center" style={{ gap: 6 }}>
                       <SpriteBox
                         speciesId={species.id}
                         stageId={stage.id}
-                        bgId={bg.id}
                         size={32}
                         textColor={bg.text}
                       />
-                      <span
-                        className="text-xs"
-                        style={{ color: bg.text, opacity: 0.4 }}
-                      >
+                      <span className="text-xs" style={{ color: bg.text, opacity: 0.35 }}>
                         32
                       </span>
                     </div>
-                    {/* 128px */}
-                    <div className="flex flex-col items-center gap-1">
+
+                    {/* 128 px */}
+                    <div className="flex flex-col items-center" style={{ gap: 6 }}>
                       <SpriteBox
                         speciesId={species.id}
                         stageId={stage.id}
-                        bgId={bg.id}
                         size={128}
                         textColor={bg.text}
                       />
-                      <span
-                        className="text-xs"
-                        style={{ color: bg.text, opacity: 0.4 }}
-                      >
+                      <span className="text-xs" style={{ color: bg.text, opacity: 0.35 }}>
                         128
                       </span>
                     </div>
