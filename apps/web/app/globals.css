@@ -42,6 +42,26 @@ body {
   outline-offset: 2px;
 }
 
+/* ── Yokai idle animations ── */
+@keyframes yokai-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+@keyframes yokai-float-slow {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+@keyframes yokai-tremble {
+  0%, 100%  { transform: translate(0, 0) rotate(0deg); }
+  20%        { transform: translate(-1px, -1px) rotate(-0.5deg); }
+  40%        { transform: translate(1px, -2px) rotate(0.5deg); }
+  60%        { transform: translate(-1px, 1px) rotate(-0.3deg); }
+  80%        { transform: translate(1px, 1px) rotate(0.3deg); }
+}
+.animate-yokai-float      { animation: yokai-float 3s ease-in-out infinite; }
+.animate-yokai-float-slow { animation: yokai-float-slow 2.5s ease-in-out infinite; }
+.animate-yokai-tremble    { animation: yokai-tremble 0.8s ease-in-out infinite; }
+
 /* ── Calm mode: stop all animations ── */
 [data-calm="true"] *,
 [data-calm="true"] *::before,
