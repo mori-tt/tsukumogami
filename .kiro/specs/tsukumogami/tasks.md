@@ -84,12 +84,12 @@ Tasks are numbered by component; **the execution order follows the schedule belo
   - [ ] 6.3 Implement `adapters/npm-registry.ts` (`fetch`, 10 s timeout via `AbortSignal.timeout`, in-memory cache) with fixture-based tests, and wire it into the CLI
     - _Requirements: 3.1, 3.5, 3.6, 3.7_
 
-- [ ] 7. Core: ofuda and scan orchestrator
-  - [ ] 7.1 Implement `domain/ofuda.ts` (`buildOfuda`) for marker and dependency yokai, with snapshot tests
+- [x] 7. Core: ofuda and scan orchestrator
+  - [x] 7.1 Implement `domain/ofuda.ts` (`buildOfuda`) for marker and dependency yokai, with snapshot tests
     - _Requirements: 10.1, 10.2_
-  - [ ] 7.2 Implement `ports.ts`, `errors.ts`, and `scan/scan-repository.ts` following the pipeline in the design (concurrency limits, warnings, truncation, context lines, anonymization, previous-report diff, `.tsukumogami.json` thresholds). The registry is optional (`null` skips dependency scanning) so task 6 can be added later without changing the pipeline
+  - [x] 7.2 Implement `ports.ts`, `errors.ts`, and `scan/scan-repository.ts` following the pipeline in the design (concurrency limits, warnings, truncation, context lines, anonymization, previous-report diff, `.tsukumogami.json` thresholds). The registry is optional (`null` skips dependency scanning) so task 6 can be added later without changing the pipeline
     - _Requirements: 1.7, 2.1, 2.2, 3.6, 4.3, 6.3, 6.4, 6.5, 7.1, 7.3, 7.4, 7.5_
-  - [ ] 7.3 Write an integration test with `FakeRepoSource` covering a mixed repo (markers, uncommitted lines, invalid previous report, more than 500 yokai); add the `FakeRegistry` cases (outdated deps, registry failure) in task 6
+  - [x] 7.3 Write an integration test with `FakeRepoSource` covering a mixed repo (markers, uncommitted lines, invalid previous report, more than 500 yokai); add the `FakeRegistry` cases (outdated deps, registry failure) in task 6
     - _Requirements: 2.2, 6.4, 7.1, 7.3_
 
 - [ ] 8. Checkpoint — run `pnpm test` and `pnpm typecheck`; all core tests and properties pass. Ask the user before continuing if anything is ambiguous.
