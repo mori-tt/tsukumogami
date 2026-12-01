@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Sandal sole (oval, slightly tilted) -->
+  <ellipse cx="64" cy="72" rx="38" ry="20" transform="rotate(-8 64 72)" fill="var(--yokai-fill, none)"/>
+  <!-- Sandal thong strap (Y shape) -->
+  <path d="M54 56 Q64 64 74 56"/>
+  <line x1="64" y1="64" x2="64" y2="70"/>
+  <!-- Eyes (on the top surface) -->
+  <circle cx="52" cy="62" r="7"/>
+  <circle cx="52" cy="62" r="3.5" fill="currentColor" stroke="none"/>
+  <circle cx="50" cy="60" r="1.5" fill="white" stroke="none"/>
+  <circle cx="76" cy="58" r="7"/>
+  <circle cx="76" cy="58" r="3.5" fill="currentColor" stroke="none"/>
+  <circle cx="74" cy="56" r="1.5" fill="white" stroke="none"/>
+  <!-- Mouth (bottom of sole edge) -->
+  <path d="M46 80 Q64 88 82 80" stroke-width="3"/>
+  <!-- Thin arms -->
+  <line x1="30" y1="68" x2="20" y2="58"/>
+  <line x1="98" y1="68" x2="108" y2="58"/>
+  <!-- Hands (simple fork) -->
+  <path d="M18 56 L14 52 M18 56 L16 60 M18 56 L22 52" stroke-width="2.5"/>
+  <path d="M110 56 L114 52 M110 56 L112 60 M110 56 L106 52" stroke-width="2.5"/>
+  <!-- Legs -->
+  <line x1="50" y1="90" x2="44" y2="108"/>
+  <line x1="78" y1="90" x2="84" y2="108"/>
+  <!-- Feet -->
+  <path d="M38 110 Q44 106 50 110" stroke-width="3"/>
+  <path d="M80 110 Q86 106 92 110" stroke-width="3"/>
+</svg>

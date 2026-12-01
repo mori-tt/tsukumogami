@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Inner circle (solid) -->
+  <circle cx="64" cy="64" r="52" stroke-width="2.5"/>
+  <!-- Outer circle (dashed) -->
+  <circle cx="64" cy="64" r="60" stroke-width="2" stroke-dasharray="6 5"/>
+</svg>

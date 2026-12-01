@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Top cap/frame -->
+  <line x1="46" y1="22" x2="82" y2="22"/>
+  <line x1="52" y1="18" x2="76" y2="18"/>
+  <!-- Top hang string -->
+  <line x1="64" y1="12" x2="64" y2="18"/>
+  <!-- Lantern ribs (horizontal) -->
+  <path d="M44 36 Q64 30 84 36" stroke-width="2.5"/>
+  <path d="M44 48 Q64 42 84 48" stroke-width="2.5"/>
+  <!-- Split body — upper half -->
+  <path d="M46 22 Q38 44 40 60"/>
+  <path d="M82 22 Q90 44 88 60"/>
+  <!-- The split mouth (body tears open) -->
+  <path d="M40 60 Q42 68 44 72"/>
+  <path d="M88 60 Q86 68 84 72"/>
+  <!-- Torn edges of the split -->
+  <path d="M44 72 Q52 64 56 70 Q60 76 64 68 Q68 76 72 70 Q76 64 84 72"/>
+  <!-- Big tongue hanging down -->
+  <path d="M54 72 Q52 90 56 96 Q60 100 64 100 Q68 100 72 96 Q76 90 74 72" fill="var(--yokai-fill, none)"/>
+  <!-- Large single eye -->
+  <ellipse cx="64" cy="44" rx="10" ry="12"/>
+  <ellipse cx="64" cy="44" rx="5" ry="6" fill="currentColor" stroke="none"/>
+  <circle cx="61" cy="41" r="2" fill="white" stroke="none"/>
+  <!-- Bottom frame -->
+  <line x1="52" y1="108" x2="76" y2="108"/>
+  <line x1="56" y1="112" x2="72" y2="112"/>
+  <line x1="64" y1="112" x2="64" y2="118"/>
+</svg>

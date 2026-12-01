@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Tail flame rising upward -->
+  <path d="M64 50 Q72 38 68 24 Q66 16 62 10 Q58 18 60 28 Q62 38 56 50" fill="var(--yokai-fill, none)" stroke-width="3"/>
+  <!-- Main teardrop body -->
+  <path d="M64 94 C46 94 36 82 36 70 C36 54 46 46 64 46 C82 46 92 54 92 70 C92 82 82 94 64 94Z" fill="var(--yokai-fill, none)"/>
+  <!-- Left eye -->
+  <circle cx="56" cy="68" r="4" fill="currentColor" stroke="none"/>
+  <!-- Right eye -->
+  <circle cx="72" cy="68" r="4" fill="currentColor" stroke="none"/>
+  <!-- Small gleam in left eye -->
+  <circle cx="57.5" cy="66.5" r="1.5" fill="white" stroke="none"/>
+  <!-- Small gleam in right eye -->
+  <circle cx="73.5" cy="66.5" r="1.5" fill="white" stroke="none"/>
+</svg>

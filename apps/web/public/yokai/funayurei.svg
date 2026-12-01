@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Small boat hull -->
+  <path d="M18 94 Q20 102 32 106 Q48 110 80 108 Q100 106 110 100 Q114 94 112 90 L18 94Z" fill="var(--yokai-fill, none)"/>
+  <!-- Boat interior line -->
+  <path d="M24 94 Q64 98 104 94" stroke-width="2"/>
+  <!-- Ghost body (white robe, triangular) -->
+  <path d="M54 92 Q52 76 54 60 Q56 44 64 36 Q72 44 74 60 Q76 76 74 92Z" fill="var(--yokai-fill, none)"/>
+  <!-- Ghost head -->
+  <circle cx="64" cy="30" r="14"/>
+  <!-- Triangular headband (白布) -->
+  <path d="M50 24 L64 16 L78 24" fill="none" stroke-width="3"/>
+  <!-- Ghost face — hollow eyes -->
+  <ellipse cx="58" cy="30" rx="4" ry="5" fill="currentColor" stroke="none"/>
+  <ellipse cx="70" cy="30" rx="4" ry="5" fill="currentColor" stroke="none"/>
+  <!-- Mouth (slight gape) -->
+  <path d="M60 38 Q64 42 68 38"/>
+  <!-- Arms reaching out -->
+  <path d="M54 68 Q42 64 36 70"/>
+  <path d="M74 68 Q86 64 92 70"/>
+  <!-- Ladle (柄杓) in right hand -->
+  <line x1="92" y1="70" x2="106" y2="62"/>
+  <path d="M106 62 Q112 58 114 62 Q116 66 110 68 Q106 70 104 66 Q104 62 106 62Z" fill="none"/>
+  <!-- Ghost wispy bottom -->
+  <path d="M54 92 Q56 100 52 106 M60 92 Q60 102 58 108 M64 92 Q66 102 64 108 M68 92 Q70 102 72 108 M74 92 Q74 100 76 106" stroke-width="2"/>
+</svg>

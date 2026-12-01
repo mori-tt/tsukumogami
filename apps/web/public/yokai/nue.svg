@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Monkey head/face -->
+  <circle cx="64" cy="32" r="18"/>
+  <!-- Monkey face features -->
+  <ellipse cx="58" cy="30" rx="4" ry="4"/>
+  <ellipse cx="70" cy="30" rx="4" ry="4"/>
+  <ellipse cx="58" cy="30" rx="2" ry="2" fill="currentColor" stroke="none"/>
+  <ellipse cx="70" cy="30" rx="2" ry="2" fill="currentColor" stroke="none"/>
+  <ellipse cx="64" cy="37" rx="6" ry="4" stroke-width="2.5"/>
+  <!-- Monkey ears -->
+  <circle cx="46" cy="30" r="6"/>
+  <circle cx="82" cy="30" r="6"/>
+  <!-- Tiger body with stripes -->
+  <path d="M46 50 Q38 56 36 70 Q36 84 44 90 Q52 96 64 96 Q76 96 84 90 Q92 84 92 70 Q90 56 82 50 Q74 44 64 44 Q54 44 46 50Z" fill="var(--yokai-fill, none)"/>
+  <!-- Tiger stripes -->
+  <path d="M46 56 Q42 62 44 68" stroke-width="4"/>
+  <path d="M82 56 Q86 62 84 68" stroke-width="4"/>
+  <path d="M50 76 Q52 82 56 84" stroke-width="3"/>
+  <path d="M78 76 Q76 82 72 84" stroke-width="3"/>
+  <!-- Snake tail -->
+  <path d="M64 96 Q62 104 68 110 Q74 116 70 120 Q66 124 62 120 Q58 116 60 110"/>
+  <!-- Snake tail tongue -->
+  <path d="M60 110 L56 106 M60 110 L58 114" stroke-width="2"/>
+  <!-- Front legs -->
+  <line x1="46" y1="78" x2="34" y2="94"/>
+  <line x1="82" y1="78" x2="94" y2="94"/>
+  <!-- Paws -->
+  <path d="M28 96 Q34 92 40 96" stroke-width="3"/>
+  <path d="M88 96 Q94 92 100 96" stroke-width="3"/>
+</svg>
