@@ -51,6 +51,12 @@
   - `LICENSE` (MIT, T Mori), `README.md` (見出しのみ), `.gitignore` に `*.tsbuildinfo` 追記
   - esbuild の onlyBuiltDependencies を pnpm-workspace.yaml に設定して `pnpm install` 通過
   - 確認: `pnpm install && pnpm typecheck && pnpm test && pnpm lint` 全部 ✓
+- タスク 2: taxonomy, stage, score, ranking 実装。Property 3,4,5,6,7,16 の PBT 全200回 ✓
+- タスク 3: markers, paths 実装。Property 1,2 PBT ✓。ユニットテスト26本
+- タスク 4: hash(FNV-1a 64bit BigInt), identity, diff 実装。Property 8,9,10 PBT ✓
+- タスク 5: zod schema (HauntingReport), rooms, summary, test/arbitraries 実装。Property 11,12,13 PBT ✓
+- タスク 7: ofuda, ports, errors, scanRepository 実装。FakeRepoSource 統合テスト8本 ✓
+- タスク 8: `pnpm test && pnpm typecheck && pnpm lint` 全部 ✓（171テスト）
 
 ### Kiroの使い方
 - IDE / CLI: Kiro CLI で自走実装
@@ -64,6 +70,37 @@
 ### 困ったこと・判断したこと
 - esbuild の ignoredBuilds エラー: `.modules.yaml` を直接編集して解消。`pnpm-workspace.yaml` に `onlyBuiltDependencies: [esbuild]` を追加して再発防止
 - `pnpm typecheck` は `apps/web` を除外（tsconfig のみ存在、Next.js 未インストール）: `--filter @tsukumogami/core && --filter @tsukumogami/cli` に変更
+- `Thresholds` 型を `readonly` にした（`DEFAULT_THRESHOLDS` が `as const` で readonly なため）。spec には記載なかったが型安全のため採用
+- `report/schema.ts` と `taxonomy.ts` / `ports.ts` で `Kind`, `Stage`, `Origin`, `RepoInfo` が重複 → `index.ts` で明示的にどちらを re-export するか指定して解消
+- `packages/core` に `p-limit` を追加（`scan-repository.ts` で必要）: `pnpm --filter @tsukumogami/core add p-limit`
+
+### core の公開 API 一覧（タスク8チェックポイント）
+
+**domain:**
+- taxonomy: `KINDS`, `STAGES`, `SPECIES`, `STAGE_INFO`, `CURSE_LEVELS`, `DEFAULT_THRESHOLDS`, `KIND_WEIGHTS`, `KIND_LABELS`, `speciesForKind`, `stagePlainWording`
+- stage: `ageInDays`, `stageForAge`, `stageIndex`, `parseThresholds`, `omen`, `countEvolvingWithin`
+- score: `kindWeight`, `hauntScore`, `hauntIndex`, `curseLevel`
+- rank: `compareYokai`, `rankYokai`
+- hash: `hash64Hex`
+- identity: `normalizeText`, `assignIds`
+- diff: `diffReports`
+- paths: `isScannablePath`
+- markers: `findMarkers`
+- rooms: `roomOf`, `buildRoomTree`
+- summary: `summarize`
+- ofuda: `buildOfuda`
+
+**report/schema:** `HauntingReportSchema`, `YokaiSchema`, `RoomNodeSchema`, `DiffSchema`, types
+
+**scan:** `scanRepository`
+
+**ports:** `RepoSource`, `PackageRegistry`, `ScanOptions`, `Origin`, `RepoInfo`
+
+**errors:** `TsukumogamiError`
+
+### design.md と実装の食い違い（タスク8）
+- `diff.ts` の `diffReports` 第1引数: design.md は `prev: { yokai, scannedAt, hauntIndex }` → 実装で `DiffInput<T>` として定義。一致している
+- `scan-repository.ts` の `tool.version`: design では `package.json` から読む想定だが、現在は "0.1.0" ハードコード → タスク10（CLI）で `package.json` から読むよう修正予定（実装の問題、spec は正しい）
 
 ### スクリーンショット
 -

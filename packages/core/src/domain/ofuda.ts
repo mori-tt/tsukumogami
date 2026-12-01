@@ -56,7 +56,7 @@ ${fence}
 `;
 }
 
-function markerRitual(yokai: Yokai): string {
+function markerRitual(_yokai: Yokai): string {
   return `Ritual:
 1. Read the surrounding code and decide whether this work is still needed.
 2. If it is needed, implement it with tests. If it is obsolete, delete the marker and explain why in the commit message.
@@ -81,7 +81,7 @@ export interface Ofuda {
  * Builds the ofuda (fix prompt) for a yokai.
  * Pure function; shared by MCP server and web app.
  */
-export function buildOfuda(yokai: Yokai, repo: RepoInfo): Ofuda {
+export function buildOfuda(yokai: Yokai, _repo: RepoInfo): Ofuda {
   const species = SPECIES.find((s) => s.id === yokai.species);
   const speciesRomaji = species?.romaji ?? yokai.species;
   const kindLabel = KIND_LABELS[yokai.kind];

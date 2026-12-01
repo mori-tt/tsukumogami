@@ -92,7 +92,7 @@ Tasks are numbered by component; **the execution order follows the schedule belo
   - [x] 7.3 Write an integration test with `FakeRepoSource` covering a mixed repo (markers, uncommitted lines, invalid previous report, more than 500 yokai); add the `FakeRegistry` cases (outdated deps, registry failure) in task 6
     - _Requirements: 2.2, 6.4, 7.1, 7.3_
 
-- [ ] 8. Checkpoint — run `pnpm test` and `pnpm typecheck`; all core tests and properties pass. Ask the user before continuing if anything is ambiguous.
+- [x] 8. Checkpoint — run `pnpm test` and `pnpm typecheck`; all core tests and properties pass. Ask the user before continuing if anything is ambiguous.
 
 - [ ] 9. CLI: local git source
   - [ ] 9.1 Implement `adapters/local-git.ts` (`LocalGitSource`) with `execFile`, porcelain blame parsing, remote URL normalization, default branch detection

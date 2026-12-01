@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { scanRepository } from "./scan-repository.js";
-import type { RepoSource, Origin, PackageRegistry } from "../ports.js";
+import type { RepoSource, Origin } from "../ports.js";
 import type { RepoInfo } from "../report/schema.js";
 
 // --- FakeRepoSource ---

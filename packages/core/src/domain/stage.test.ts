@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { ageInDays, stageForAge, stageIndex, parseThresholds, omen, countEvolvingWithin } from "./stage.js";
+import { ageInDays, stageForAge, parseThresholds, omen, countEvolvingWithin } from "./stage.js";
 import type { Thresholds } from "./taxonomy.js";
 import { DEFAULT_THRESHOLDS } from "./taxonomy.js";
 

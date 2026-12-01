@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import * as fc from "fast-check";
 import { findMarkers } from "./markers.js";
-import { assignIds, normalizeText } from "./identity.js";
+import { assignIds } from "./identity.js";
 import { diffReports } from "./diff.js";
 import type { DebtDraft } from "./identity.js";
 

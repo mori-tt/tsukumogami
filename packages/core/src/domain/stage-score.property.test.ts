@@ -1,10 +1,10 @@
 import { describe, it, expect } from "vitest";
 import * as fc from "fast-check";
 import { ageInDays, stageForAge, stageIndex, omen } from "./stage.js";
-import { hauntScore, hauntIndex, curseLevel, kindWeight } from "./score.js";
+import { hauntScore, hauntIndex, curseLevel } from "./score.js";
 import { compareYokai, rankYokai } from "./rank.js";
-import type { Kind, Stage, Thresholds } from "./taxonomy.js";
-import { KINDS, STAGES } from "./taxonomy.js";
+import type { Kind, Thresholds } from "./taxonomy.js";
+import { KINDS } from "./taxonomy.js";
 
 // Arbitrary for valid thresholds [t1, t2, t3] where 0 < t1 < t2 < t3
 const arbThresholds: fc.Arbitrary<Thresholds> = fc
