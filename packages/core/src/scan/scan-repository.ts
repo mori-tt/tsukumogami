@@ -18,10 +18,14 @@ import { rankYokai } from "../domain/rank.js";
 import { speciesForKind, DEFAULT_THRESHOLDS } from "../domain/taxonomy.js";
 import { parseThresholds } from "../domain/stage.js";
 import type { Thresholds } from "../domain/taxonomy.js";
+import { evaluateDependency } from "../domain/dependencies.js";
+import * as semver from "semver";
 
 const MAX_YOKAI = 500;
 const READ_CONCURRENCY = 16;
 const BLAME_CONCURRENCY = 8;
+const REGISTRY_CONCURRENCY = 8;
+const MAX_PACKAGES = 150;
 
 // Config schema for .tsukumogami.json
 const ConfigSchema = z.object({
@@ -38,6 +42,9 @@ interface YokaiDraft {
   origin: Origin | null;
   context?: { startLine: number; lines: string[] };
   dependency?: Yokai["dependency"];
+  /** Overrides blame-derived age (dependency age comes from publish times). */
+  ageOverride?: number;
+  majorsBehind?: number;
 }
 
 function extractContext(
@@ -165,6 +172,20 @@ export async function scanRepository(
     }
   }
 
+  // Outdated dependencies (Req 3): every package.json in scannable paths,
+  // deduplicated by package name, capped at MAX_PACKAGES, ≤8 concurrent
+  // registry lookups. Skipped entirely without a registry.
+  if (registry !== null && options.includeDependencies) {
+    const depDrafts = await collectDependencyDrafts(
+      source,
+      scannableFiles,
+      registry,
+      now,
+      warnings,
+    );
+    drafts.push(...depDrafts);
+  }
+
   // Assign IDs
   const ids = assignIds(
     drafts.map((d) => ({ kind: d.kind, file: d.file, text: d.text })),
@@ -172,9 +193,9 @@ export async function scanRepository(
 
   // Build Yokai from drafts
   const allYokai: Yokai[] = drafts.map((draft, i) => {
-    const age = ageInDays(draft.origin?.authoredAt ?? null, now);
+    const age = draft.ageOverride ?? ageInDays(draft.origin?.authoredAt ?? null, now);
     const stage = stageForAge(age, thresholds);
-    const score = hauntScore(age, draft.kind);
+    const score = hauntScore(age, draft.kind, draft.majorsBehind);
     const species = speciesForKind(draft.kind);
 
     const yokai: Yokai = {
@@ -194,6 +215,7 @@ export async function scanRepository(
 
     if (draft.tag !== undefined) yokai.tag = draft.tag;
     if (draft.issueRef !== undefined) yokai.issueRef = draft.issueRef;
+    if (draft.dependency !== undefined) yokai.dependency = draft.dependency;
 
     return yokai;
   });
@@ -233,4 +255,125 @@ export async function scanRepository(
   };
 
   return report;
+}
+
+/**
+ * Outdated-dependency drafts (Requirement 3): parse every package.json in
+ * scannable paths, evaluate each distinct dependency against the registry,
+ * and emit a draft per package that is at least one major behind.
+ */
+async function collectDependencyDrafts(
+  source: RepoSource,
+  scannableFiles: string[],
+  registry: PackageRegistry,
+  now: Date,
+  warnings: Warning[],
+): Promise<YokaiDraft[]> {
+  interface Decl {
+    name: string;
+    range: string;
+    file: string;
+    line: number;
+    fileLines: string[];
+  }
+
+  const packageJsonFiles = scannableFiles.filter(
+    (f) => f === "package.json" || f.endsWith("/package.json"),
+  );
+
+  // Collect declarations, deduplicated by package name (first file wins).
+  const decls = new Map<string, Decl>();
+  for (const file of packageJsonFiles) {
+    const content = await source.readFile(file);
+    if (content === null) continue;
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(content);
+    } catch {
+      continue; // not valid JSON — ignore silently
+    }
+    if (typeof parsed !== "object" || parsed === null) continue;
+    const fileLines = content.split("\n");
+    const pkg = parsed as Record<string, unknown>;
+    for (const section of ["dependencies", "devDependencies"] as const) {
+      const deps = pkg[section];
+      if (typeof deps !== "object" || deps === null) continue;
+      for (const [name, range] of Object.entries(
+        deps as Record<string, unknown>,
+      )) {
+        // Skip invalid ranges silently before any registry traffic (Req 3.4).
+        if (
+          typeof range !== "string" ||
+          decls.has(name) ||
+          semver.validRange(range) === null
+        )
+          continue;
+        decls.set(name, {
+          name,
+          range,
+          file,
+          line: declarationLine(fileLines, name),
+          fileLines,
+        });
+      }
+    }
+  }
+
+  // Cap distinct packages (Req 3.7).
+  const names = [...decls.keys()];
+  if (names.length > MAX_PACKAGES) {
+    warnings.push({
+      code: "DEPS_CAPPED",
+      message: `Dependency scan capped at ${MAX_PACKAGES} packages (${names.length} declared).`,
+    });
+  }
+
+  // Registry lookups, ≤8 concurrent; per-package failure → warning + skip.
+  const registryLimit = pLimit(REGISTRY_CONCURRENCY);
+  const drafts = await Promise.all(
+    names.slice(0, MAX_PACKAGES).map((name) =>
+      registryLimit(async (): Promise<YokaiDraft | null> => {
+        const decl = decls.get(name);
+        if (!decl) return null;
+        let timeline;
+        try {
+          timeline = await registry.getTimeline(name);
+        } catch (err) {
+          warnings.push({
+            code: "REGISTRY_FAILED",
+            message: `Registry lookup failed for ${name}: ${err instanceof Error ? err.message : String(err)}`,
+          });
+          return null;
+        }
+        const finding = evaluateDependency(name, decl.range, timeline, now);
+        if (finding === null) return null;
+        return {
+          kind: "outdated-dependency",
+          file: decl.file,
+          line: decl.line,
+          text: `${finding.name} ${finding.current} → ${finding.latest}`,
+          origin: null,
+          context: extractContext(decl.fileLines, decl.line),
+          dependency: {
+            name: finding.name,
+            current: finding.current,
+            latest: finding.latest,
+            majorsBehind: finding.majorsBehind,
+          },
+          ageOverride: ageInDays(finding.outdatedSince, now),
+          majorsBehind: finding.majorsBehind,
+        };
+      }),
+    ),
+  );
+  return drafts.filter((d): d is YokaiDraft => d !== null);
+}
+
+/** 1-based line of `"name":` inside a package.json, or 1 when not found. */
+function declarationLine(fileLines: string[], name: string): number {
+  const re = new RegExp(
+    `"${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"\\s*:`,
+  );
+  const idx = fileLines.findIndex((l) => re.test(l));
+  return idx >= 0 ? idx + 1 : 1;
 }

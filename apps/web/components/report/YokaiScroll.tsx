@@ -107,7 +107,7 @@ export function YokaiScroll({ report, yokai, onClose }: YokaiScrollProps) {
               <YokaiSprite yokai={yokai} size={64} />
               <div>
                 <h2 className="font-heading text-xl leading-tight">
-                  {sp.romaji} <span className="text-shu">{sp.kanji}</span>
+                  {sp.romaji} <span className="text-curse">{sp.kanji}</span>
                 </h2>
                 <p className="font-body text-sm text-sumi/70">
                   {st.kanji} {st.label} · {yokai.kind.toUpperCase()}
@@ -164,7 +164,7 @@ export function YokaiScroll({ report, yokai, onClose }: YokaiScrollProps) {
                       href={commitUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-xs text-shu underline underline-offset-2"
+                      className="font-mono text-xs text-curse underline underline-offset-2"
                     >
                       {yokai.origin.commitSha.slice(0, 10)}
                     </a>

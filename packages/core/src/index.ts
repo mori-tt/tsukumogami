@@ -38,6 +38,8 @@ export type { YokaiRef, DiffInput, DiffResult } from "./domain/diff.js";
 export { isScannablePath } from "./domain/paths.js";
 export { findMarkers } from "./domain/markers.js";
 export type { MarkerHit } from "./domain/markers.js";
+export { evaluateDependency } from "./domain/dependencies.js";
+export type { DependencyFinding } from "./domain/dependencies.js";
 export { roomOf, buildRoomTree } from "./domain/rooms.js";
 export { summarize } from "./domain/summary.js";
 export type { SummaryInput, Summary } from "./domain/summary.js";

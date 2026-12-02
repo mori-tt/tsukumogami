@@ -138,7 +138,7 @@ export function FileDrop() {
         />
       </div>
       {error && (
-        <p role="alert" className="mt-2 font-body text-sm text-shu">
+        <p role="alert" className="mt-2 font-body text-sm text-shu-bright">
           {error}
         </p>
       )}

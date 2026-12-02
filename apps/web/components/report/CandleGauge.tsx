@@ -205,7 +205,7 @@ export function CandleGauge({
       aria-valuemax={100}
       aria-valuenow={hauntIndex}
       aria-valuetext={ariaText}
-      className="flex items-center gap-5"
+      className="flex flex-wrap items-center gap-x-5 gap-y-3"
     >
       <svg
         viewBox={`0 0 ${10 * cell} ${10 * cell}`}
@@ -224,11 +224,11 @@ export function CandleGauge({
         />
       </svg>
       <div className="min-w-0">
-        <div className="flex items-baseline gap-3">
-          <span className="font-heading text-5xl text-shu" aria-hidden="true">
+        <div className="flex flex-wrap items-baseline gap-x-3">
+          <span className="font-heading text-4xl sm:text-5xl text-shu" aria-hidden="true">
             {level?.kanji}
           </span>
-          <span className="font-heading text-2xl text-washi">
+          <span className="font-heading text-xl sm:text-2xl text-washi">
             {level?.label ?? curseLevel}
           </span>
         </div>

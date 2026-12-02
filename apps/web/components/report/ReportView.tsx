@@ -73,7 +73,7 @@ export function ReportView({ report }: ReportViewProps) {
   if (!valid.success) {
     return (
       <div className="mx-auto max-w-xl p-8 text-center">
-        <p className="font-heading text-xl text-shu">
+        <p className="font-heading text-xl text-shu-bright">
           This scroll is unreadable.
         </p>
         <p className="mt-2 font-body text-sm text-washi/70">

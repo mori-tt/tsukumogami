@@ -247,3 +247,136 @@ describe("scanRepository — path filtering", () => {
     expect(report.yokai[0]?.kind).toBe("hack");
   });
 });
+
+// --- FakeRegistry ---
+
+import type { PackageRegistry, PackageTimeline } from "../ports.js";
+
+class FakeRegistry implements PackageRegistry {
+  constructor(
+    private readonly timelines: Record<string, PackageTimeline | Error>,
+  ) {}
+
+  async getTimeline(name: string): Promise<PackageTimeline> {
+    const t = this.timelines[name];
+    if (t === undefined) throw new Error(`404 for ${name}`);
+    if (t instanceof Error) throw t;
+    return t;
+  }
+}
+
+const SCAN_OPTS = { now: NOW, includeDependencies: true, anonymize: false };
+
+describe("scanRepository — outdated dependencies", () => {
+  const registry = new FakeRegistry({
+    react: {
+      latest: "19.1.0",
+      published: {
+        "17.0.0": "2021-10-20T00:00:00Z",
+        "18.0.0": "2022-03-29T00:00:00Z",
+        "19.0.0": "2024-12-05T00:00:00Z",
+        "19.1.0": "2025-03-28T00:00:00Z",
+      },
+    },
+    lodash: {
+      latest: "4.17.21",
+      published: { "4.17.21": "2021-02-20T00:00:00Z" },
+    },
+  });
+
+  it("flags a dependency ≥1 major behind with its location and info", async () => {
+    const source = makeSource({
+      "package.json": {
+        content: JSON.stringify(
+          { dependencies: { react: "^17.0.0", lodash: "^4.17.0" } },
+          null,
+          2,
+        ),
+      },
+    });
+
+    const report = await scanRepository(source, registry, SCAN_OPTS);
+
+    expect(report.yokai).toHaveLength(1);
+    const y = report.yokai[0]!;
+    expect(y.kind).toBe("outdated-dependency");
+    expect(y.species).toBe("bake-zori");
+    expect(y.file).toBe("package.json");
+    expect(y.dependency).toEqual({
+      name: "react",
+      current: "17.0.0",
+      latest: "19.1.0",
+      majorsBehind: 2,
+    });
+    // age derives from the 18.0.0 publish date (2022-03-29 → ~1344 days)
+    expect(y.ageDays).toBeGreaterThan(1000);
+    expect(y.line).toBeGreaterThan(0);
+  });
+
+  it("skips invalid ranges silently and dedupes names across package.jsons", async () => {
+    const source = makeSource({
+      "package.json": {
+        content: JSON.stringify({
+          dependencies: { react: "^17.0.0", internal: "workspace:*" },
+        }),
+      },
+      "packages/app/package.json": {
+        content: JSON.stringify({ dependencies: { react: "^18.0.0" } }),
+      },
+    });
+
+    const report = await scanRepository(source, registry, SCAN_OPTS);
+
+    // One react yokai (first declaration wins), none for workspace:*
+    expect(report.yokai).toHaveLength(1);
+    expect(report.yokai[0]?.dependency?.name).toBe("react");
+    expect(report.yokai[0]?.file).toBe("package.json");
+    expect(report.warnings).toHaveLength(0);
+  });
+
+  it("warns and continues when a registry lookup fails", async () => {
+    const failing = new FakeRegistry({
+      react: new Error("network unreachable"),
+    });
+    const source = makeSource({
+      "package.json": {
+        content: JSON.stringify({ dependencies: { react: "^17.0.0" } }),
+      },
+    });
+
+    const report = await scanRepository(source, failing, SCAN_OPTS);
+
+    expect(report.yokai).toHaveLength(0);
+    expect(report.warnings.map((w) => w.code)).toContain("REGISTRY_FAILED");
+  });
+
+  it("emits no dependency yokai when includeDependencies is false", async () => {
+    const source = makeSource({
+      "package.json": {
+        content: JSON.stringify({ dependencies: { react: "^17.0.0" } }),
+      },
+    });
+
+    const report = await scanRepository(source, registry, {
+      ...SCAN_OPTS,
+      includeDependencies: false,
+    });
+    expect(report.yokai).toHaveLength(0);
+  });
+
+  it("caps distinct packages at 150 with a warning", async () => {
+    const deps: Record<string, string> = {};
+    for (let i = 0; i < 155; i++) deps[`pkg-${i}`] = "^1.0.0";
+    const source = makeSource({
+      "package.json": { content: JSON.stringify({ dependencies: deps }) },
+    });
+
+    const report = await scanRepository(
+      source,
+      new FakeRegistry({}),
+      SCAN_OPTS,
+    );
+
+    expect(report.warnings.map((w) => w.code)).toContain("DEPS_CAPPED");
+  });
+});

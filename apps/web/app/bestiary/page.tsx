@@ -58,7 +58,7 @@ export default function BestiaryPage() {
             >
               <div className="flex flex-wrap items-baseline gap-x-3">
                 <h3 className="font-heading text-xl text-washi">{sp.romaji}</h3>
-                <span className="font-heading text-xl text-shu">{sp.kanji}</span>
+                <span className="font-heading text-xl text-shu-bright">{sp.kanji}</span>
                 <span className="font-body text-xs uppercase tracking-wide text-washi/50">
                   {KIND_LABELS[sp.kind]}
                 </span>

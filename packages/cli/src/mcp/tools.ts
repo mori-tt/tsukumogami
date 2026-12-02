@@ -275,6 +275,9 @@ export function registerTools(server: McpServer, cache: ReportCache): void {
         `- **omen**: ${omenText}`,
         `- **score**: ${y.score} / 100`,
         `- **text**: ${y.text}`,
+        y.dependency
+          ? `- **dependency**: ${y.dependency.name} ${y.dependency.current} → ${y.dependency.latest} (${y.dependency.majorsBehind} major${y.dependency.majorsBehind === 1 ? "" : "s"} behind)`
+          : null,
         y.tag ? `- **tag**: ${y.tag}` : null,
         y.issueRef !== undefined ? `- **issue**: #${y.issueRef}` : null,
         y.origin

@@ -6,6 +6,7 @@
 import { hash64Hex, scanRepository, diffReports } from "@tsukumogami/core";
 import type { DiffResult, HauntingReport, Yokai } from "@tsukumogami/core";
 import { LocalGitSource } from "../adapters/local-git.js";
+import { NpmRegistry } from "../adapters/npm-registry.js";
 
 export interface ScanOutcome {
   source: LocalGitSource;
@@ -19,6 +20,7 @@ export class ReportCache {
     string,
     { key: string; report: HauntingReport }
   >();
+  private readonly registry = new NpmRegistry();
 
   /**
    * Returns the cached report, or scans when the cache is empty, the repo key
@@ -40,11 +42,16 @@ export class ReportCache {
       return { source, report: cached.report, sinceLastScan: null };
     }
 
-    const report = await scanRepository(source, null, {
-      now: new Date(),
-      includeDependencies: options.includeDependencies ?? true,
-      anonymize: false,
-    });
+    const includeDependencies = options.includeDependencies ?? true;
+    const report = await scanRepository(
+      source,
+      includeDependencies ? this.registry : null,
+      {
+        now: new Date(),
+        includeDependencies,
+        anonymize: false,
+      },
+    );
 
     const sinceLastScan =
       cached && cached.key !== key

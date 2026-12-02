@@ -101,7 +101,7 @@ export function PurificationBanner({ report }: PurificationBannerProps) {
             Haunt index {diff.previousHauntIndex} →{" "}
             {report.summary.hauntIndex}
             {diff.summonedIds.length > 0 && (
-              <span className="text-shu">
+              <span className="text-shu-bright">
                 {" "}
                 · {diff.summonedIds.length} new yokai summoned
               </span>

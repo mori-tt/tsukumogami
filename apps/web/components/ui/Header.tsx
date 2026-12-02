@@ -49,14 +49,14 @@ export function Header() {
       >
         <ToriiIcon />
         <span>Tsukumogami</span>
-        <span className="text-shu text-sm ml-1" aria-hidden="true">付喪神</span>
+        <span className="text-shu text-sm ml-1 hidden sm:inline" aria-hidden="true">付喪神</span>
       </Link>
 
       {/* Nav */}
-      <nav className="flex items-center gap-4">
+      <nav className="flex items-center gap-2 sm:gap-4">
         <Link
           href="/bestiary"
-          className="font-body text-sm text-washi/80 hover:text-lantern transition-colors"
+          className="hidden sm:inline font-body text-sm text-washi/80 hover:text-lantern transition-colors"
         >
           Bestiary
         </Link>

@@ -9,6 +9,7 @@ import {
   TsukumogamiError,
 } from "@tsukumogami/core";
 import { LocalGitSource } from "../adapters/local-git.js";
+import { NpmRegistry } from "../adapters/npm-registry.js";
 import { formatSummary } from "../format/text.js";
 
 const StageSchema = z.enum(["wisp", "yokai", "oyokai", "tatarigami"]);
@@ -102,7 +103,8 @@ export async function runScan(opts: ScanCommandOptions): Promise<void> {
   }
   const version = await getVersion();
 
-  const report = await scanRepository(source, null, {
+  const registry = opts.noDeps ? null : new NpmRegistry();
+  const report = await scanRepository(source, registry, {
     now,
     includeDependencies: !opts.noDeps,
     anonymize: opts.anonymize,

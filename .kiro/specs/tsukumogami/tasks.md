@@ -75,13 +75,13 @@ Tasks are numbered by component; **the execution order follows the schedule belo
     - **Property 13: Room tree is consistent**
     - **Validates: Requirements 5.4, 7.1, 7.2, 7.3, 12.1**
 
-- [ ] 6. Core: dependencies — **P0-late: run only after task 18 is deployed** (until then the scanner runs with `registry: null`)
-  - [ ] 6.1 Implement `domain/dependencies.ts` (`evaluateDependency`) using `semver`
+- [x] 6. Core: dependencies — **P0-late: run only after task 18 is deployed** (until then the scanner runs with `registry: null`)
+  - [x] 6.1 Implement `domain/dependencies.ts` (`evaluateDependency`) using `semver`
     - _Requirements: 3.2, 3.3, 3.4_
-  - [ ] 6.2 Write property test for dependency evaluation
+  - [x] 6.2 Write property test for dependency evaluation
     - **Property 14: Dependency evaluation matches semver**
     - **Validates: Requirements 3.2, 3.3, 3.4**
-  - [ ] 6.3 Implement `adapters/npm-registry.ts` (`fetch`, 10 s timeout via `AbortSignal.timeout`, in-memory cache) with fixture-based tests, and wire it into the CLI
+  - [x] 6.3 Implement `adapters/npm-registry.ts` (`fetch`, 10 s timeout via `AbortSignal.timeout`, in-memory cache) with fixture-based tests, and wire it into the CLI
     - _Requirements: 3.1, 3.5, 3.6, 3.7_
 
 - [x] 7. Core: ofuda and scan orchestrator
@@ -174,7 +174,7 @@ Tasks are numbered by component; **the execution order follows the schedule belo
 - [ ] 18. Deploy and verify
   - [ ] 18.1 Deploy `apps/web` to Vercel; confirm demo routes are statically generated and load in < 2 s
     - _Requirements: 11.2_
-  - [ ] 18.2 Accessibility pass: keyboard-only walkthrough, screen reader labels, contrast check, calm mode on/off, 375 px width
+  - [x] 18.2 Accessibility pass: keyboard-only walkthrough, screen reader labels, contrast check, calm mode on/off, 375 px width
     - _Requirements: 14.1, 14.2, 14.3_
   - [x] 18.3 Add `.github/workflows/curse-gate.yml` (build the CLI, `scan . --no-deps --fail-on tatarigami`) and document it in the README
     - _Requirements: 18.3_

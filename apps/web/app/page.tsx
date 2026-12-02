@@ -164,7 +164,7 @@ export default async function Home() {
               className="rounded-lg border border-night-2 bg-night-2/40 p-5"
             >
               <p className="font-heading text-lg text-lantern">
-                <span className="text-shu">{i + 1}.</span> {s.title}
+                <span className="text-shu-bright">{i + 1}.</span> {s.title}
               </p>
               <p className="mt-2 font-body text-sm text-washi/75">{s.body}</p>
             </li>
@@ -190,7 +190,7 @@ export default async function Home() {
                   {d.owner}/{d.repo}
                 </p>
                 <p className="mt-1 font-body text-sm">
-                  <span className="text-shu text-base font-heading">
+                  <span className="text-shu-bright text-base font-heading">
                     {level?.kanji}
                   </span>{" "}
                   <span className="text-washi/80">{level?.label}</span>
