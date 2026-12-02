@@ -23,7 +23,8 @@
     "tsukumogami": "./dist/index.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "THIRD_PARTY_LICENSES.txt"
   ],
   "engines": {
     "node": ">=22"
