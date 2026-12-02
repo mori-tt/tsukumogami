@@ -7,5 +7,6 @@ coverage/
 .env*
 !.env.example
 haunting.json
+.playwright-mcp/
 .DS_Store
 *.tsbuildinfo

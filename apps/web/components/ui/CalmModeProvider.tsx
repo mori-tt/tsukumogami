@@ -12,26 +12,34 @@ import {
 const STORAGE_KEY = "tsukumogami:calm";
 
 interface CalmModeContextValue {
+  /** Whether calm mode is active. Always false during SSR / before hydration. */
   calm: boolean;
+  /** True once the client has read localStorage. Use to avoid animation flash. */
+  mounted: boolean;
   toggle: () => void;
 }
 
 const CalmModeContext = createContext<CalmModeContextValue>({
   calm: false,
+  mounted: false,
   toggle: () => {},
 });
 
 export function CalmModeProvider({ children }: { children: ReactNode }) {
-  // Start with false (server-rendered value); hydrate on the client.
   const [calm, setCalm] = useState(false);
+  // `mounted` becomes true after the first client-side effect fires.
+  // Components that derive className from `calm` should wait for `mounted`
+  // before rendering animation classes, so SSR and client output agree.
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored !== null) {
-      setCalm(stored === "true");
-    } else {
-      setCalm(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    }
+    const resolved =
+      stored !== null
+        ? stored === "true"
+        : window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setCalm(resolved);
+    setMounted(true);
   }, []);
 
   useEffect(() => {
@@ -47,7 +55,7 @@ export function CalmModeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <CalmModeContext.Provider value={{ calm, toggle }}>
+    <CalmModeContext.Provider value={{ calm, mounted, toggle }}>
       {children}
     </CalmModeContext.Provider>
   );

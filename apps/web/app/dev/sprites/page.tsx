@@ -5,6 +5,7 @@
 
 import { SPECIES, STAGE_INFO, STAGES } from "@tsukumogami/core";
 import type { Yokai, Stage, SpeciesId } from "@tsukumogami/core";
+// YokaiSprite is a Client Component; wrapping in a Server Component page is fine.
 import { YokaiSprite } from "@/components/yokai/YokaiSprite";
 
 /** Build a minimal Yokai object for display purposes */

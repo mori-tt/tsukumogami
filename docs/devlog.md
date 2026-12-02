@@ -135,3 +135,20 @@
 
 ### スクリーンショット
 -
+
+## 2026-12-03
+
+### やったこと
+- Kiro クレジットが未着のため待機中。再開に備えて外部ツール（Devin）で現状検証と手順書を整備
+  - 検証: `pnpm install` / `pnpm test`（core 171 + cli 9 + web 4）/ `pnpm typecheck` / `pnpm lint` / `web build` 全通過
+  - tasks.md: タスク 14・15.x が未チェックだったので実態どおり `[x]` に更新（コミット 1207b9a〜e9a2028 で実装済み）
+  - `.playwright-mcp/` を `.gitignore` に追加
+  - タスク 15.2・15.3 の仕上げ分（SVGR 化・CalmModeProvider の mounted 追加）が未コミットで残っているのを確認 → コミット待ち
+  - デモリポジトリ候補を実測で確定: mochajs/mocha（v12.0.0→HEAD で成仏1件）、jshint/jshint（2.12.0→HEAD で2件）。落選: axios/express（マーカー0）、webpack（72,552ファイル）、koa/jekyll（2〜3件）
+  - `docs/runbook/resume-12-03.md` を作成（再開手順・デモリポジトリ確定値・到着時刻別 Cut プラン）
+
+### Kiroの使い方
+- IDE / CLI: クレジット待ちのため本日は実装作業なし（ドキュメント整備のみ外部ツールで実施）
+
+### 困ったこと・判断したこと
+- クレジット到着が遅れた場合の分岐を手順書に明記（Kiro Free/Pro トライアルでの継続、または MCP 実装のみ別手段＋提出文に正直に記載）

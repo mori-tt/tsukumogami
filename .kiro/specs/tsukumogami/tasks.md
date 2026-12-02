@@ -126,21 +126,21 @@ Tasks are numbered by component; **the execution order follows the schedule belo
   - [ ] 13.2 Generate the data and validate every file against the schema
     - _Requirements: 7.2_
 
-- [ ] 14. Web: foundation
-  - [ ] 14.1 Create the Next.js app (App Router, TypeScript, Tailwind v4), design tokens and fonts from the web-design steering, generated washi/noise texture, `Header`
+- [x] 14. Web: foundation
+  - [x] 14.1 Create the Next.js app (App Router, TypeScript, Tailwind v4), design tokens and fonts from the web-design steering, generated washi/noise texture, `Header`
     - _Requirements: 14.3_
-  - [ ] 14.2 Implement `CalmModeProvider` / `useCalmMode` and `data-calm` CSS switch
+  - [x] 14.2 Implement `CalmModeProvider` / `useCalmMode` and `data-calm` CSS switch
     - _Requirements: 14.2_
 
-- [ ] 15. Web: yokai art and sprite
-  - [ ] 15.1 Create original SVGs: `hitodama`, `chochin-obake`, `kasa-obake`, `nue`, `bake-zori`, `funayurei`, plus stage overlays (eyes-open, shimenawa, aura) and the shared `#sumi` ink filter; add `public/CREDITS.md`
+- [x] 15. Web: yokai art and sprite
+  - [x] 15.1 Create original SVGs: `hitodama`, `chochin-obake`, `kasa-obake`, `nue`, `bake-zori`, `funayurei`, plus stage overlays (eyes-open, shimenawa, aura) and the shared `#sumi` ink filter; add `public/CREDITS.md`
     - _Requirements: 4.1, 14.3_
-  - [ ] 15.2 Implement `YokaiSprite` (stage scale/outline/aura, idle motion, `aria-label`) and `lib/placement.ts`
+  - [x] 15.2 Implement `YokaiSprite` (stage scale/outline/aura, idle motion, `aria-label`) and `lib/placement.ts`
     - _Requirements: 12.3, 14.3_
-  - [ ] 15.3 Write property test for sprite placement
+  - [x] 15.3 Write property test for sprite placement
     - **Property 15: Sprite placement is deterministic and in bounds**
     - **Validates: Requirement 12.3**
-  - [ ] 15.4 Art review loop: open `/dev/sprites` through the browser-automation MCP server, take screenshots at 32 px and 128 px on `night` and `washi`, list what is not recognizable, revise the SVGs, and repeat (at most 3 rounds). Save the before/after screenshots under `docs/devlog-images/`
+  - [x] 15.4 Art review loop: open `/dev/sprites` through the browser-automation MCP server, take screenshots at 32 px and 128 px on `night` and `washi`, list what is not recognizable, revise the SVGs, and repeat (at most 3 rounds). Save the before/after screenshots under `docs/devlog-images/`
     - _Requirements: 4.1, 14.3_
 
 - [ ] 16. Web: report view
