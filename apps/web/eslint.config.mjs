@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored copy of packages/core — linted in its own package, not here.
+    "vendor/**",
   ]),
 ]);
 

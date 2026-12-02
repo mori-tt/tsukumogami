@@ -19,7 +19,9 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "@tsukumogami/core": ["./vendor/core/src/index.ts"],
+      "@tsukumogami/core/*": ["./vendor/core/src/*"]
     }
   },
   "include": [

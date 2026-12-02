@@ -1,17 +1,26 @@
+import { fileURLToPath } from "url";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "export",
   // Emit route/index.html so extensionless URLs resolve on any static host.
   trailingSlash: true,
-  transpilePackages: ["@tsukumogami/core"],
   webpack(config) {
-    // 1. Resolve .js → .ts for source-only packages (e.g. @tsukumogami/core).
+    // 1. Resolve .js → .ts for source-only packages (e.g. the vendored
+    //    @tsukumogami/core sources under vendor/core).
     config.resolve = config.resolve ?? {};
     config.resolve.extensionAlias = {
       ".js": [".ts", ".tsx", ".js"],
       ".mjs": [".mts", ".mjs"],
     };
+
+    // 1b. @tsukumogami/core is vendored, not installed — npm on the deploy
+    //     host can't resolve file:/workspace: deps, so we alias the specifier
+    //     straight to the vendored sources.
+    config.resolve.alias = config.resolve.alias ?? {};
+    config.resolve.alias["@tsukumogami/core"] = fileURLToPath(
+      new URL("./vendor/core/src/index.ts", import.meta.url)
+    );
 
     // 2. Remove Next.js's default SVG → image rule so we can handle SVGs ourselves.
     //    Next.js adds a rule that matches *.svg as a static asset/image; we need
