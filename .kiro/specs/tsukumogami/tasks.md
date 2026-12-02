@@ -143,32 +143,32 @@ Tasks are numbered by component; **the execution order follows the schedule belo
   - [x] 15.4 Art review loop: open `/dev/sprites` through the browser-automation MCP server, take screenshots at 32 px and 128 px on `night` and `washi`, list what is not recognizable, revise the SVGs, and repeat (at most 3 rounds). Save the before/after screenshots under `docs/devlog-images/`
     - _Requirements: 4.1, 14.3_
 
-- [ ] 16. Web: report view
-  - [ ] 16.1 Implement `ReportView`, `CandleGauge` (Hyakumonogatari, `role="meter"`), and `StageCounts` (with the omen line)
+- [x] 16. Web: report view
+  - [x] 16.1 Implement `ReportView`, `CandleGauge` (Hyakumonogatari, `role="meter"`), and `StageCounts` (with the omen line)
     - _Requirements: 4.5, 12.4, 12.5_
-  - [ ] 16.2 Implement `MansionMap`, `Room`, `Breadcrumbs` (d3-hierarchy squarified treemap, depth 2, zoom, "+N" badge)
+  - [x] 16.2 Implement `MansionMap`, `Room`, `Breadcrumbs` (d3-hierarchy squarified treemap, depth 2, zoom, "+N" badge)
     - _Requirements: 12.1, 12.2, 12.3_
-  - [ ] 16.3 Implement `YokaiScroll` dialog (with the omen in plain words) and `Ofuda` (copy with the 封 `SealStamp` and `aria-live` confirmation, GitHub issue link)
+  - [x] 16.3 Implement `YokaiScroll` dialog (with the omen in plain words) and `Ofuda` (copy with the 封 `SealStamp` and `aria-live` confirmation, GitHub issue link)
     - _Requirements: 10.3, 13.1, 13.2, 13.4, 13.5_
-  - [ ] 16.4 Implement `YokaiList` (sortable, keyboard operable, room filter)
+  - [x] 16.4 Implement `YokaiList` (sortable, keyboard operable, room filter)
     - _Requirements: 14.1_
-  - [ ] 16.5 Implement `PurificationBanner`, the ascension animation (static badge in calm mode), and the candle relight from `previousHauntIndex`
+  - [x] 16.5 Implement `PurificationBanner`, the ascension animation (static badge in calm mode), and the candle relight from `previousHauntIndex`
     - _Requirements: 13.3, 13.6_
-  - [ ] 16.6 Implement `LanternGlow` over the mansion (off in calm mode and for coarse pointers)
+  - [x] 16.6 Implement `LanternGlow` over the mansion (off in calm mode and for coarse pointers)
     - _Requirements: 12.6_
 
-- [ ] 17. Web: pages
-  - [ ] 17.1 Landing page `/`: concept line, demo repo cards with a compact candle gauge and curse level, `FileDrop`, CLI and MCP setup snippets
+- [x] 17. Web: pages
+  - [x] 17.1 Landing page `/`: concept line, demo repo cards with a compact candle gauge and curse level, `FileDrop`, CLI and MCP setup snippets
     - _Requirements: 11.1, 11.3, 11.4_
-  - [ ] 17.2 `/r/[owner]/[repo]` with `generateStaticParams` from the demo index
+  - [x] 17.2 `/r/[owner]/[repo]` with `generateStaticParams` from the demo index
     - _Requirements: 11.2_
-  - [ ] 17.3 `/report` reading the uploaded report from `sessionStorage`, with an empty state linking back to upload
+  - [x] 17.3 `/report` reading the uploaded report from `sessionStorage`, with an empty state linking back to upload
     - _Requirements: 11.3, 11.4_
-  - [ ] 17.4 `/bestiary` generated from the taxonomy (species × stage grid, thresholds, scoring in plain language)
+  - [x] 17.4 `/bestiary` generated from the taxonomy (species × stage grid, thresholds, scoring in plain language)
     - _Requirements: 14.4_
-  - [ ] 17.5 Component tests for `FileDrop` validation errors and `YokaiList` sorting
+  - [x] 17.5 Component tests for `FileDrop` validation errors and `YokaiList` sorting
     - _Requirements: 11.4, 14.1_
-  - [ ] 17.6 Implement `SoundProvider` and the header sound toggle (off by default; synthesized bell on seal and purification)
+  - [x] 17.6 Implement `SoundProvider` and the header sound toggle (off by default; synthesized bell on seal and purification)
     - _Requirements: 14.5_
 
 - [ ] 18. Deploy and verify

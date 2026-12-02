@@ -99,18 +99,24 @@ export function MansionMap({
     const current = findRoom(report.rooms, roomPath);
     const pruned = prune(current, DEPTH);
     const root = hierarchy(pruned, (d) => d.children)
-      .sum((d) => Math.max(d.node.fileCount, 1))
+      // Only leaves (pruned nodes) carry weight: fileCount is cumulative, so
+      // letting internal nodes contribute would reserve dead space for them.
+      .sum((d) => (d.children?.length ? 0 : Math.max(d.node.fileCount, 1)))
       .sort((a, b) => (b.value ?? 0) - (a.value ?? 0));
 
     const laidOut = treemap<TreemapDatum>()
       .tile(treemapSquarify)
       .size([size.w, size.h])
-      .paddingTop((d) => (d.depth === 0 ? 0 : 28))
       .paddingInner(6)
-      .paddingOuter(2)(root);
+      .paddingOuter(2)
+      // paddingOuter() also resets paddingTop, so set the label band last.
+      .paddingTop((d) => (d.depth === 0 ? 0 : 28))(root);
 
     // Danger scale: scoreSum relative to the worst visible room.
-    const nodes = laidOut.descendants().filter((d) => d.depth > 0);
+    // A leaf room (no children) renders as itself filling the map.
+    const nodes = laidOut.children?.length
+      ? laidOut.descendants().filter((d) => d.depth > 0)
+      : [laidOut];
     const maxScore = Math.max(1, ...nodes.map((d) => d.data.node.scoreSum));
 
     return nodes.map((d) => ({

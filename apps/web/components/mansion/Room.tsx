@@ -2,7 +2,9 @@
 
 /**
  * Room — one chamber of the mansion: name, file/yokai counts, sprites inside.
- * Darkness encodes summed score; the whole room is a button that zooms in.
+ * Darkness encodes summed score. The room body is a button that zooms in;
+ * sprites and the "+N" badge are sibling buttons layered on top (buttons
+ * cannot nest inside buttons).
  * Task 16.2 — Requirements: 12.1, 12.2
  */
 
@@ -72,11 +74,8 @@ export function Room({
   const name = node.name === "" ? "(root)" : node.name;
 
   return (
-    <button
-      type="button"
-      onClick={() => onEnter(node.path)}
-      aria-label={`Room ${name}: ${totalYokaiCount} yokai in ${totalFileCount} files. Press Enter to enter this room.`}
-      className="absolute text-left overflow-hidden rounded-sm border-solid focus-visible:z-10"
+    <div
+      className="absolute overflow-hidden rounded-sm border-solid"
       style={{
         left: x,
         top: y,
@@ -87,25 +86,28 @@ export function Room({
         borderWidth: 1 + danger * 3,
       }}
     >
-      {/* Room label strip */}
-      <span
-        className="absolute left-0 right-0 top-0 flex items-baseline gap-1.5 truncate px-1.5 font-body text-washi/90"
-        style={{ height: LABEL_H, fontSize: 11, lineHeight: `${LABEL_H}px` }}
+      {/* Room body: enter the room (zoom). Covers the whole rect, under the sprites. */}
+      <button
+        type="button"
+        onClick={() => onEnter(node.path)}
+        aria-label={`Room ${name}: ${totalYokaiCount} yokai in ${totalFileCount} files. Press Enter to enter this room.`}
+        className="absolute inset-0 text-left"
       >
-        <span className="truncate font-medium">{name}</span>
-        <span className="shrink-0 text-washi/50" style={{ fontSize: 10 }}>
-          {totalYokaiCount} yokai · {totalFileCount} files
+        {/* Room label strip */}
+        <span
+          className="absolute left-0 right-0 top-0 flex items-baseline gap-1.5 truncate px-1.5 font-body text-washi/90"
+          style={{ height: LABEL_H, fontSize: 11, lineHeight: `${LABEL_H}px` }}
+        >
+          <span className="truncate font-medium">{name}</span>
+          <span className="shrink-0 text-washi/50" style={{ fontSize: 10 }}>
+            {totalYokaiCount} yokai · {totalFileCount} files
+          </span>
         </span>
-      </span>
+      </button>
 
       {/* Sprites */}
       {sprites.map(({ yokai, pos }) => (
-        <span
-          key={yokai.id}
-          className="absolute"
-          style={{ left: pos.x, top: pos.y }}
-          onClick={(e) => e.stopPropagation()}
-        >
+        <span key={yokai.id} className="absolute" style={{ left: pos.x, top: pos.y }}>
           <span className="relative block">
             <YokaiSprite
               yokai={yokai}
@@ -127,26 +129,18 @@ export function Room({
 
       {/* +N badge: opens the list view filtered to this room */}
       {overflow > 0 && (
-        <span
-          role="button"
-          tabIndex={0}
+        <button
+          type="button"
           onClick={(e) => {
             e.stopPropagation();
             onFilter(node.path);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              e.stopPropagation();
-              onFilter(node.path);
-            }
           }}
           aria-label={`${overflow} more yokai in ${name}. Show them in the list.`}
           className="absolute bottom-1 right-1 rounded bg-night px-1.5 py-0.5 font-body text-xs text-lantern border border-lantern/40 hover:bg-night-2"
         >
           +{overflow}
-        </span>
+        </button>
       )}
-    </button>
+    </div>
   );
 }
