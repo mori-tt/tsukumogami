@@ -171,3 +171,31 @@
 ### 困ったこと・判断したこと
 - SDK のツール結果型は index signature が必要（`ToolResult` に `[key: string]: unknown` を追加）
 - 無効な引数は throw ではなく `isError: true` のツール結果として返る SDK 仕様に合わせてテストを修正
+
+## 2026-12-03 (3)
+
+### やったこと
+- タスク13: デモデータ生成（`tools/generate-demo.ts` + `demo/`）。mochajs/mocha v12.0.0→HEAD（成仏6・祟り神14・祟り度91）、jshint 2.11.0→HEAD、jquery 4.0.0→HEAD の3レポート。隠し `--now` フラグで旧ref基準の日付計算に対応
+- タスク16+17: Web UI 全実装＋Playwright での視覚検証
+  - MansionMap（d3 treemap + zoom + breadcrumb）、Room、LanternGlow、CandleGauge、StageCounts、Ofuda、YokaiList、YokaiScroll（focus trap・Esc・focus restore・`?yokai=`）、PurificationBanner（petal アニメ）、FileDrop、SoundProvider、ランディング/`/r/[owner]/[repo]`/`/report`/`/bestiary`/OG画像
+  - 視覚検証で実バグ3件を修正: (1) `<button>` 内 `<button>` の hydration エラー（Room を絶対配置ボタン＋兄弟スプライト構造に）、(2) treemap が ~63% 幅しか使わない（`fileCount` は累積値なので内部ノードは `.sum` 寄与0に）、(3) `.paddingOuter` が `paddingTop` を上書きする d3 仕様（呼出順入替）
+  - Tailwind v4 が webpack で未コンパイルだった問題を `@tailwindcss/postcss` で解決
+- タスク18.3: `.github/workflows/curse-gate.yml`（CLI build → `scan . --no-deps --fail-on tatarigami`）。自リポは PEACEFUL で exit 0 を実機確認
+- タスク18.2: アクセシビリティパス — 375px オーバーフロー修正（Header・CandleGauge）、コントラスト実測（washi/night 15.16, lantern/night 9.03, spirit/night 13.35 は AAA；shu/night 4.23 → `shu-bright` #e04a24 で 4.64、washi 上の小さい赤は `curse` 5.56 に変更）、キーボード/Esc/フォーカス復帰/calm mode 検証済み
+- タスク19: README 全面執筆（英語）
+- タスク24.1/25: `power/`（Agent Plugins 形式 + MCP + exorcise SKILL）、npm 公開名を `tsukumogami-cli` に確定（`tsukumogami` は取得済みだった）、`npx` 表記へ統一、`pnpm pack` 検証済み
+- タスク6: 依存パッケージ検出を前倒し実装
+  - `domain/dependencies.ts`: `evaluateDependency`（minVersion 基準、major≥1 差、nextMajor の公開日が年齢、無効range/未来公開/パース不能は silently skip）
+  - `adapters/npm-registry.ts`: fetch + `AbortSignal.timeout(10s)` + メモリキャッシュ（失敗もキャッシュ）
+  - scan-repository: package.json 走査・名前 dedupe・150件 cap（DEPS_CAPPED）・≤8並行・失敗は REGISTRY_FAILED warning
+  - CLI scan / MCP cache に registry 配線。実機で本リポ自身をスキャン → 10件検出（@types/node 20→26 で -6 majors 等）・warning 0
+  - Property 14（semver 整合）+ 単体12 + FakeRegistry 統合5 + adapter fixture 6 テスト
+
+### Kiroの使い方
+- IDE / CLI: クレジット未着のため本セッションも外部ツール（Devin）で実施。power/ と MCP サーバーは Kiro から使う道具なので、クレジット到着後に Kiro 側での実演エビデンスを取得する
+
+### 困ったこと・判断したこと
+- `semver.validRange("")` は `*` と同等（minVersion 0.0.0）— 空文字は invalid ではないことに注意
+- `workspace:*` 等の無効 range は registry フェッチ**前**に除外しないと REGISTRY_FAILED warning が出て「silently skip」に違反する → 収集段階で `validRange` フィルタ
+- npm `time` map の `created`/`modified` キーはアダプタで除外（`published` には版のみ）
+- d3 treemap は内部ノード自身の value 分の面積を残す — 累積 `fileCount` をそのまま渡すと死にスペースができる
