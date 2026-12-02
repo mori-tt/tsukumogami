@@ -152,3 +152,22 @@
 
 ### 困ったこと・判断したこと
 - クレジット到着が遅れた場合の分岐を手順書に明記（Kiro Free/Pro トライアルでの継続、または MCP 実装のみ別手段＋提出文に正直に記載）
+
+## 2026-12-03 (2)
+
+### やったこと
+- タスク11: MCP サーバー実装（Devin で実施 — クレジット未着のため）
+  - `mcp/cache.ts`: スキャン結果のキャッシュ（key = HEAD SHA + `git status --porcelain` のハッシュ）。同一キーなら再スキャンをスキップ
+  - `mcp/tools.ts`: `tsukumogami_scan` / `_list` / `_inspect` / `_exorcise` の4ツール。Markdown 表 + structuredContent を返す。re-scan で差分があれば成仏ブロック（"✨ N yokai purified"）を先頭に挿入
+  - `mcp/server.ts` + `commands/mcp.ts`: `McpServer` + `StdioServerTransport` 配線（ログは stderr のみ）
+  - `LocalGitSource` に `root` getter と `statusPorcelain()` を追加
+  - SDK: `@modelcontextprotocol/sdk@1.32.2`（2026-10-23 公開、7日超ルール適合）
+  - テスト: `InMemoryTransport.createLinkedPair()` + `Client` で E2E。成仏テスト（マーカー削除→コミット→refresh再スキャン→purified 表示）を含む 19 テスト全通過
+  - 実機スモーク: `node dist/index.js mcp` に JSON-RPC を流して initialize + scan を確認（本リポジトリで 58 wisps 検出）
+
+### Kiroの使い方
+- IDE / CLI: クレジット未着のため本タスクは外部ツール（Devin）で実施
+
+### 困ったこと・判断したこと
+- SDK のツール結果型は index signature が必要（`ToolResult` に `[key: string]: unknown` を追加）
+- 無効な引数は throw ではなく `isError: true` のツール結果として返る SDK 仕様に合わせてテストを修正

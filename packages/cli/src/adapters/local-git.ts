@@ -53,6 +53,16 @@ export class LocalGitSource implements RepoSource {
     this.repoRoot = repoRoot;
   }
 
+  /** Absolute path of the repository root. */
+  get root(): string {
+    return this.repoRoot;
+  }
+
+  /** `git status --porcelain` output — used by the MCP cache key. */
+  async statusPorcelain(): Promise<string> {
+    return git(["status", "--porcelain"], this.repoRoot);
+  }
+
   /** Creates a LocalGitSource, resolving the git toplevel of the given path. */
   static async create(pathInRepo: string): Promise<LocalGitSource> {
     try {

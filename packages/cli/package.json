@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@tsukumogami/core": "workspace:*",
     "commander": "^12.1.0",
     "p-limit": "^6.2.0",

@@ -108,14 +108,14 @@ Tasks are numbered by component; **the execution order follows the schedule belo
   - [x] 10.3 Run the CLI against this repository and commit nothing it generates (add `haunting.json` to `.gitignore`)
     - _Requirements: 8.1_
 
-- [ ] 11. CLI: MCP server
-  - [ ] 11.1 Implement `mcp/cache.ts` (key = head SHA + status hash) and `mcp/tools.ts` handlers for `tsukumogami_scan`, `tsukumogami_list`, `tsukumogami_inspect`, `tsukumogami_exorcise` with zod inputs
+- [x] 11. CLI: MCP server
+  - [x] 11.1 Implement `mcp/cache.ts` (key = head SHA + status hash) and `mcp/tools.ts` handlers for `tsukumogami_scan`, `tsukumogami_list`, `tsukumogami_inspect`, `tsukumogami_exorcise` with zod inputs
     - _Requirements: 9.2, 9.3, 9.4, 9.5, 9.6, 9.7_
-  - [ ] 11.2 Implement `mcp/server.ts` and `commands/mcp.ts` (stdio, logs to stderr only)
+  - [x] 11.2 Implement `mcp/server.ts` and `commands/mcp.ts` (stdio, logs to stderr only)
     - _Requirements: 9.1, 9.8_
-  - [ ] 11.3 Write MCP tests using the SDK in-memory transport, including invalid args and unknown IDs
+  - [x] 11.3 Write MCP tests using the SDK in-memory transport, including invalid args and unknown IDs
     - _Requirements: 9.1, 9.7_
-  - [ ] 11.4 Report purification since the last cached scan in `tsukumogami_scan` and add `omen` to `tsukumogami_list` / `tsukumogami_inspect`, with a test that removes a marker between two scans
+  - [x] 11.4 Report purification since the last cached scan in `tsukumogami_scan` and add `omen` to `tsukumogami_list` / `tsukumogami_inspect`, with a test that removes a marker between two scans
     - _Requirements: 9.9, 9.10_
 
 - [ ] 12. Checkpoint — build the CLI, register it as a workspace MCP server in Kiro (see `docs/kiro-playbook.md`), and ask Kiro "Which yokai haunt this repo?". Exorcise one yokai and confirm the purification block appears on the refreshed scan. Fix anything that feels awkward in the tool output before continuing. Record this conversation for the video.
