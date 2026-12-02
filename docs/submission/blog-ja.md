@@ -15,7 +15,7 @@ Tsukumogami は技術負債を妖怪に変え、成仏させるツールです�
 
 ## 何を作ったか
 
-- `npx tsukumogami scan .` でローカルリポジトリをスキャン
+- `npx -y tsukumogami-cli scan .` でローカルリポジトリをスキャン
   - TODO/FIXME/HACK マーカー＋ npm 依存の outdated 検出
   - `git blame` とレジストリ公開日から「齢」を計算
 - 齢で進化: 人魂 → 妖怪 → 大妖怪 → 祟り神（threshold は `.tsukumogami.json` で変更可）

@@ -13,7 +13,7 @@ means to exorcise it.
 
 ## What it does
 
-- **Scan any local repo**: `npx tsukumogami scan .` finds TODO/FIXME/HACK
+- **Scan any local repo**: `npx -y tsukumogami-cli scan .` finds TODO/FIXME/HACK
   markers and outdated npm dependencies, ages each one with `git blame`
   (or registry publish dates for dependencies), and emits a Haunting
   Report.
@@ -78,4 +78,5 @@ accessible instead of decorative noise.
 
 P1 scope is already spec'd: live scans of public GitHub repos, a hyakki
 yagyō timeline of yokai over history, stale-branch detection, and
-publishing `tsukumogami-cli` to npm plus the Kiro power to the registry.
+publishing the Kiro power to the Agent Plugins registry
+(`tsukumogami-cli` is already on npm).
