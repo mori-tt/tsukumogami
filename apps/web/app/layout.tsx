@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Shippori_Mincho_B1, Zen_Kaku_Gothic_New, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { CalmModeProvider } from "@/components/ui/CalmModeProvider";
+import { SoundProvider } from "@/components/ui/SoundProvider";
 import { Header } from "@/components/ui/Header";
 
 const shippori = Shippori_Mincho_B1({
@@ -74,8 +75,10 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <SumiFilter />
         <CalmModeProvider>
-          <Header />
-          <main className="flex-1 flex flex-col">{children}</main>
+          <SoundProvider>
+            <Header />
+            <main className="flex-1 flex flex-col">{children}</main>
+          </SoundProvider>
         </CalmModeProvider>
       </body>
     </html>
