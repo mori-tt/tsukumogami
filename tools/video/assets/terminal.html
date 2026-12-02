@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1920px; height: 1080px; background: #0b1026;
+    padding: 70px 90px; font-family: "JetBrains Mono", "SF Mono", Menlo, monospace;
+    overflow: hidden;
+  }
+  .term {
+    background: #0d1230; border: 1px solid #232c5c; border-radius: 14px;
+    height: 100%; padding: 42px 48px; box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+    overflow: hidden; position: relative;
+  }
+  .dots { display: flex; gap: 10px; margin-bottom: 28px; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; }
+  .prompt { color: #9fe3ff; font-size: 30px; line-height: 1.5; white-space: pre; }
+  .cmd { color: #efe6d2; }
+  .line { font-size: 27px; line-height: 1.62; color: #8b93b8; opacity: 0; white-space: pre; }
+  .line .mark { color: #e04a24; font-weight: 700; }
+  .line .file { color: #b8c0e0; }
+  .cursor { display: inline-block; width: 18px; height: 34px; background: #efe6d2; vertical-align: -6px; animation: blink 0.9s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="term">
+  <div class="dots">
+    <div class="dot" style="background:#ff5f57"></div>
+    <div class="dot" style="background:#febc2e"></div>
+    <div class="dot" style="background:#28c840"></div>
+  </div>
+  <div id="out"></div>
+</div>
+<script>
+const CMD = '$ grep -rn "TODO\\|FIXME\\|HACK\\|XXX" lib/ bin/';
+const LINES = [
+  ["lib/nodejs/esm-utils.cjs:17", "TODO", "remove once Node.js fixes the problem."],
+  ["lib/nodejs/worker-core.js:150", "TODO", "figure out exactly what the sad path looks like here."],
+  ["lib/nodejs/buffered-worker-pool.js:66", "TODO", "decide whether we should warn"],
+  ["lib/nodejs/parallel-buffered-runner.js:184", "TODO", "determine if this is the desired behavior…"],
+  ["lib/nodejs/parallel-buffered-runner.js:327", "TODO", "`Runner` should be using a state machine instead."],
+  ["lib/runner.js:629", "TODO", "define and implement use case"],
+  ["lib/utils.cjs:481", "TODO", "Replace with `process.browser`"],
+  ["lib/utils/regexp.js:10", "TODO", "[engine:node@>=24]: Replace with built in RegExp.escape()"],
+  ["bin/mocha.js:143", "XXX", "a previous comment said this would abort the runner…"],
+];
+const out = document.getElementById("out");
+const prompt = document.createElement("div");
+prompt.className = "prompt";
+prompt.innerHTML = '<span class="cmd"></span><span class="cursor"></span>';
+out.appendChild(prompt);
+const cmdSpan = prompt.querySelector(".cmd");
+
+// type the command
+let i = 0;
+const typeTimer = setInterval(() => {
+  cmdSpan.textContent = CMD.slice(0, ++i);
+  if (i >= CMD.length) {
+    clearInterval(typeTimer);
+    prompt.querySelector(".cursor").remove();
+    streamLines();
+  }
+}, 28);
+
+function streamLines() {
+  LINES.forEach(([file, mark, text], idx) => {
+    setTimeout(() => {
+      const el = document.createElement("div");
+      el.className = "line";
+      el.style.opacity = 1;
+      el.innerHTML = `<span class="file">${file}</span>  <span class="mark">${mark}</span>  ${text}`;
+      out.appendChild(el);
+    }, 350 + idx * 320);
+  });
+}
+</script>
+</body>
+</html>

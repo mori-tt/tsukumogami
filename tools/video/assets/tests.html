@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1920px; height: 1080px; background: #0b1026;
+    padding: 70px 90px; font-family: "JetBrains Mono", "SF Mono", Menlo, monospace;
+    overflow: hidden;
+  }
+  .term {
+    background: #0d1230; border: 1px solid #232c5c; border-radius: 14px;
+    height: 100%; padding: 42px 48px; box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+    overflow: hidden;
+  }
+  .dots { display: flex; gap: 10px; margin-bottom: 28px; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; }
+  .line { font-size: 27px; line-height: 1.7; color: #8b93b8; white-space: pre; opacity: 0; }
+  .cmd { color: #9fe3ff; }
+  .pass { color: #28c840; font-weight: 700; }
+  .dim { color: #4a5178; }
+  .prop { color: #efe6d2; }
+  .hl { color: #f2a33a; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="term">
+  <div class="dots">
+    <div class="dot" style="background:#ff5f57"></div>
+    <div class="dot" style="background:#febc2e"></div>
+    <div class="dot" style="background:#28c840"></div>
+  </div>
+  <div id="out"></div>
+</div>
+<script>
+const LINES = [
+  ['<span class="cmd">$ pnpm -r test</span>', 0],
+  ['', 300],
+  ['<span class="prop">packages/core</span>', 500],
+  ['  ✓ property 1: marker detection finds well-formed markers <span class="dim">(200 runs)</span>', 250],
+  ['  ✓ property 8: IDs survive unrelated edits <span class="dim">(200 runs)</span>', 200],
+  ['  ✓ property 10: diff partitions previous and current <span class="dim">(200 runs)</span>', 200],
+  ['  ✓ property 14: dependency evaluation matches semver <span class="dim">(200 runs)</span>', 200],
+  ['  ✓ property 16: omen points exactly at the next evolution <span class="dim">(200 runs)</span>', 200],
+  ['  <span class="pass">Tests  190 passed (190)</span>', 350],
+  ['<span class="prop">packages/cli</span>', 400],
+  ['  ✓ mcp server — scan / list / inspect / exorcise over InMemoryTransport', 200],
+  ['  ✓ purification reported in rescan diff after fix + commit', 200],
+  ['  <span class="pass">Tests  25 passed (25)</span>', 350],
+  ['<span class="prop">apps/web</span>', 400],
+  ['  ✓ property 15: sprite placement is deterministic and in bounds <span class="dim">(200 runs)</span>', 200],
+  ['  <span class="pass">Tests  15 passed (15)</span>', 350],
+  ['', 250],
+  ['<span class="hl">230 tests · 16 property-based invariants · all green</span>', 400],
+];
+const out = document.getElementById("out");
+let t = 400;
+for (const [html, gap] of LINES) {
+  t += gap;
+  const at = t;
+  setTimeout(() => {
+    const el = document.createElement("div");
+    el.className = "line";
+    el.style.opacity = 1;
+    el.innerHTML = html || "&nbsp;";
+    out.appendChild(el);
+  }, at);
+}
+</script>
+</body>
+</html>

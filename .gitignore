@@ -10,3 +10,7 @@ haunting.json
 .playwright-mcp/
 .DS_Store
 *.tsbuildinfo
+
+# video build artifacts
+tools/video/out/
+tools/video/node_modules/

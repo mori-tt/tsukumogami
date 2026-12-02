@@ -1,0 +1,13 @@
+{
+  "name": "tsukumogami-video",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Devpost submission video pipeline: TTS narration + Playwright recording + ffmpeg mux",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.64.0"
+  }
+}

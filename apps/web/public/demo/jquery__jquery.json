@@ -10,7 +10,7 @@
     "headSha": "3a0ae6f4539985d5140a408d2d188b0ea7b2b22d",
     "defaultBranch": "main"
   },
-  "scannedAt": "2026-12-02T17:15:32.979Z",
+  "scannedAt": "2026-12-02T19:41:08.814Z",
   "options": {
     "includeDependencies": true,
     "anonymized": true,
@@ -21,18 +21,18 @@
     ]
   },
   "summary": {
-    "total": 9,
+    "total": 12,
     "byStage": {
       "wisp": 0,
-      "yokai": 0,
-      "oyokai": 0,
-      "tatarigami": 9
+      "yokai": 1,
+      "oyokai": 1,
+      "tatarigami": 10
     },
     "byKind": {
       "todo": 6,
       "fixme": 3,
       "hack": 0,
-      "outdated-dependency": 0,
+      "outdated-dependency": 3,
       "stale-branch": 0
     },
     "hauntIndex": 100,
@@ -42,8 +42,8 @@
     "path": "",
     "name": "jquery/jquery",
     "fileCount": 324,
-    "yokaiCount": 9,
-    "scoreSum": 900,
+    "yokaiCount": 12,
+    "scoreSum": 1196,
     "children": [
       {
         "path": ".github",
@@ -559,7 +559,7 @@
       "kind": "todo",
       "species": "chochin-obake",
       "stage": "tatarigami",
-      "ageDays": 5276,
+      "ageDays": 5277,
       "score": 100,
       "room": "test/unit",
       "file": "test/unit/effects.js",
@@ -587,7 +587,7 @@
       "kind": "todo",
       "species": "chochin-obake",
       "stage": "tatarigami",
-      "ageDays": 4985,
+      "ageDays": 4986,
       "score": 100,
       "room": "src",
       "file": "src/data.js",
@@ -643,7 +643,7 @@
       "kind": "fixme",
       "species": "kasa-obake",
       "stage": "tatarigami",
-      "ageDays": 4228,
+      "ageDays": 4229,
       "score": 100,
       "room": "test/unit",
       "file": "test/unit/effects.js",
@@ -720,6 +720,37 @@
           "\t\t\t\t\t// assert.deepEqual( $el.offset( adjustedOffset ).offset(), adjustedOffset )",
           "\t\t\t\t\t// assert.deepEqual( $new.offset( offset ).offset(), offset )"
         ]
+      }
+    },
+    {
+      "id": "d7066909c29f",
+      "kind": "outdated-dependency",
+      "species": "bake-zori",
+      "stage": "tatarigami",
+      "ageDays": 2081,
+      "score": 100,
+      "room": "",
+      "file": "package.json",
+      "line": 138,
+      "text": "sinon 9.2.4 → 22.1.0",
+      "origin": null,
+      "context": {
+        "startLine": 135,
+        "lines": [
+          "    \"requirejs\": \"2.3.8\",",
+          "    \"rimraf\": \"6.1.4\",",
+          "    \"rollup\": \"4.68.4\",",
+          "    \"sinon\": \"9.2.4\",",
+          "    \"webpack\": \"5.112.2\"",
+          "  },",
+          "  \"allowScripts\": {"
+        ]
+      },
+      "dependency": {
+        "name": "sinon",
+        "current": "9.2.4",
+        "latest": "22.1.0",
+        "majorsBehind": 13
       }
     },
     {
@@ -805,13 +836,168 @@
           "\t\treturn dataPriv.access( elem, name, data );"
         ]
       }
+    },
+    {
+      "id": "97bbb8b39496",
+      "kind": "outdated-dependency",
+      "species": "bake-zori",
+      "stage": "oyokai",
+      "ageDays": 298,
+      "score": 100,
+      "room": "",
+      "file": "package.json",
+      "line": 121,
+      "text": "eslint 9.39.4 → 10.16.0",
+      "origin": null,
+      "context": {
+        "startLine": 118,
+        "lines": [
+          "    \"concurrently\": \"10.0.7\",",
+          "    \"core-js-bundle\": \"3.51.0\",",
+          "    \"cross-env\": \"10.1.0\",",
+          "    \"eslint\": \"9.39.4\",",
+          "    \"eslint-config-jquery\": \"3.0.2\",",
+          "    \"eslint-plugin-import\": \"2.32.0\",",
+          "    \"globals\": \"17.14.0\","
+        ]
+      },
+      "dependency": {
+        "name": "eslint",
+        "current": "9.39.4",
+        "latest": "10.16.0",
+        "majorsBehind": 1
+      }
+    },
+    {
+      "id": "820800aaa8cf",
+      "kind": "outdated-dependency",
+      "species": "bake-zori",
+      "stage": "yokai",
+      "ageDays": 128,
+      "score": 96,
+      "room": "",
+      "file": "package.json",
+      "line": 127,
+      "text": "jsdom 29.1.1 → 31.0.1",
+      "origin": null,
+      "context": {
+        "startLine": 124,
+        "lines": [
+          "    \"globals\": \"17.14.0\",",
+          "    \"husky\": \"9.1.7\",",
+          "    \"jquery-test-runner\": \"0.3.1\",",
+          "    \"jsdom\": \"29.1.1\",",
+          "    \"marked\": \"18.2.1\",",
+          "    \"multiparty\": \"4.3.1\",",
+          "    \"native-promise-only\": \"0.8.1\","
+        ]
+      },
+      "dependency": {
+        "name": "jsdom",
+        "current": "29.1.1",
+        "latest": "31.0.1",
+        "majorsBehind": 2
+      }
     }
   ],
   "truncated": false,
   "diff": {
     "previousScannedAt": "2026-01-18T00:27:20.000Z",
-    "previousHauntIndex": 68,
+    "previousHauntIndex": 66,
     "purified": [
+      {
+        "id": "1e25e4ac145e",
+        "kind": "outdated-dependency",
+        "species": "bake-zori",
+        "stage": "tatarigami",
+        "ageDays": 652,
+        "score": 100,
+        "room": "",
+        "file": "package.json",
+        "line": 121,
+        "text": "eslint 8.57.0 → 10.16.0",
+        "origin": null,
+        "context": {
+          "startLine": 118,
+          "lines": [
+            "    \"concurrently\": \"9.2.1\",",
+            "    \"core-js-bundle\": \"3.46.0\",",
+            "    \"cross-env\": \"10.1.0\",",
+            "    \"eslint\": \"8.57.0\",",
+            "    \"eslint-config-jquery\": \"3.0.2\",",
+            "    \"eslint-plugin-import\": \"2.32.0\",",
+            "    \"globals\": \"16.5.0\","
+          ]
+        },
+        "dependency": {
+          "name": "eslint",
+          "current": "8.57.0",
+          "latest": "10.16.0",
+          "majorsBehind": 2
+        }
+      },
+      {
+        "id": "dec852a1ecc8",
+        "kind": "outdated-dependency",
+        "species": "bake-zori",
+        "stage": "wisp",
+        "ageDays": 16,
+        "score": 19,
+        "room": "",
+        "file": "package.json",
+        "line": 124,
+        "text": "globals 16.5.0 → 17.15.0",
+        "origin": null,
+        "context": {
+          "startLine": 121,
+          "lines": [
+            "    \"eslint\": \"8.57.0\",",
+            "    \"eslint-config-jquery\": \"3.0.2\",",
+            "    \"eslint-plugin-import\": \"2.32.0\",",
+            "    \"globals\": \"16.5.0\",",
+            "    \"husky\": \"9.1.7\",",
+            "    \"jquery-test-runner\": \"0.3.0\",",
+            "    \"jsdom\": \"27.2.0\","
+          ]
+        },
+        "dependency": {
+          "name": "globals",
+          "current": "16.5.0",
+          "latest": "17.15.0",
+          "majorsBehind": 1
+        }
+      },
+      {
+        "id": "98642b277cf0",
+        "kind": "outdated-dependency",
+        "species": "bake-zori",
+        "stage": "wisp",
+        "ageDays": 12,
+        "score": 15,
+        "room": "",
+        "file": "package.json",
+        "line": 110,
+        "text": "@prantlf/jsonlint 16.0.0 → 17.0.1",
+        "origin": null,
+        "context": {
+          "startLine": 107,
+          "lines": [
+            "    \"@babel/cli\": \"7.28.3\",",
+            "    \"@babel/core\": \"7.28.5\",",
+            "    \"@babel/plugin-transform-for-of\": \"7.27.1\",",
+            "    \"@prantlf/jsonlint\": \"16.0.0\",",
+            "    \"@rollup/plugin-commonjs\": \"29.0.0\",",
+            "    \"@rollup/plugin-node-resolve\": \"16.0.3\",",
+            "    \"@swc/core\": \"1.15.2\","
+          ]
+        },
+        "dependency": {
+          "name": "@prantlf/jsonlint",
+          "current": "16.0.0",
+          "latest": "17.0.1",
+          "majorsBehind": 1
+        }
+      },
       {
         "id": "42c074d9931f",
         "kind": "todo",
@@ -925,8 +1111,11 @@
         }
       }
     ],
-    "summonedIds": [],
-    "persistedCount": 9
+    "summonedIds": [
+      "97bbb8b39496",
+      "820800aaa8cf"
+    ],
+    "persistedCount": 10
   },
   "warnings": []
 }

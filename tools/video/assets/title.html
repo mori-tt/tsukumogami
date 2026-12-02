@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1920px; height: 1080px;
+    background: radial-gradient(ellipse at center, #141a3a 0%, #0b1026 70%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    overflow: hidden;
+  }
+  .torii { opacity: 0; animation: fadein 1.6s ease-out 0.3s forwards; }
+  .kanji {
+    font-size: 180px; color: #e04a24; letter-spacing: 24px; margin: 40px 0 24px;
+    opacity: 0; animation: fadein 1.8s ease-out 1.0s forwards;
+    text-shadow: 0 0 60px rgba(224, 74, 36, 0.35);
+  }
+  .romaji {
+    font-size: 64px; color: #efe6d2; letter-spacing: 12px;
+    opacity: 0; animation: fadein 1.8s ease-out 1.8s forwards;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif; font-weight: 300;
+  }
+  .sub {
+    margin-top: 48px; font-size: 34px; color: #efe6d2; opacity: 0;
+    animation: fadein 1.8s ease-out 2.6s forwards;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif; font-weight: 300;
+  }
+  .sub em { color: #f2a33a; font-style: normal; }
+  @keyframes fadein { to { opacity: 1; } }
+  .glow {
+    position: absolute; width: 900px; height: 900px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(242,163,58,0.06) 0%, transparent 60%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+  }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <svg class="torii" width="220" height="220" viewBox="0 0 32 32" fill="none" stroke="#e04a24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="2" y1="7" x2="30" y2="7"/>
+    <line x1="5" y1="12" x2="27" y2="12"/>
+    <line x1="8" y1="12" x2="8" y2="30"/>
+    <line x1="24" y1="12" x2="24" y2="30"/>
+    <line x1="2" y1="7" x2="4" y2="4"/>
+    <line x1="30" y1="7" x2="28" y2="4"/>
+  </svg>
+  <div class="kanji">付喪神</div>
+  <div class="romaji">T S U K U M O G A M I</div>
+  <div class="sub">objects neglected for <em>a hundred years</em> gain a spirit</div>
+</body>
+</html>

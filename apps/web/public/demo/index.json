@@ -3,24 +3,24 @@
     "owner": "mochajs",
     "repo": "mocha",
     "curseLevel": "cursed",
-    "hauntIndex": 91,
-    "total": 17,
-    "scannedAt": "2026-12-02T17:15:23.999Z"
+    "hauntIndex": 99,
+    "total": 28,
+    "scannedAt": "2026-12-02T19:40:57.445Z"
   },
   {
     "owner": "jshint",
     "repo": "jshint",
     "curseLevel": "cursed",
     "hauntIndex": 100,
-    "total": 24,
-    "scannedAt": "2026-12-02T17:15:27.713Z"
+    "total": 36,
+    "scannedAt": "2026-12-02T19:41:02.691Z"
   },
   {
     "owner": "jquery",
     "repo": "jquery",
     "curseLevel": "cursed",
     "hauntIndex": 100,
-    "total": 9,
-    "scannedAt": "2026-12-02T17:15:32.979Z"
+    "total": 12,
+    "scannedAt": "2026-12-02T19:41:08.814Z"
   }
 ]

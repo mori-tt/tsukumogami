@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1920px; height: 1080px;
+    background: radial-gradient(ellipse at center, #141a3a 0%, #0b1026 70%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+    overflow: hidden;
+  }
+  .row { display: flex; align-items: center; gap: 36px; opacity: 0; animation: fadein 1.2s ease-out 0.2s forwards; }
+  .name { font-size: 96px; color: #efe6d2; font-weight: 300; letter-spacing: 6px; font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; }
+  .name span { color: #e04a24; }
+  .tag {
+    margin-top: 32px; font-size: 36px; color: #efe6d2; opacity: 0; font-weight: 300;
+    animation: fadein 1.2s ease-out 1.0s forwards;
+  }
+  .tag em { color: #f2a33a; font-style: normal; }
+  .urls { margin-top: 72px; display: flex; flex-direction: column; gap: 20px; align-items: center; opacity: 0; animation: fadein 1.2s ease-out 1.8s forwards; }
+  .url {
+    font-family: "JetBrains Mono", Menlo, monospace; font-size: 40px; color: #9fe3ff;
+    border: 1px solid #232c5c; border-radius: 10px; padding: 14px 42px; background: #0d1230;
+  }
+  .gh { font-size: 28px; color: #8b93b8; font-family: "JetBrains Mono", Menlo, monospace; }
+  @keyframes fadein { to { opacity: 1; } }
+</style>
+</head>
+<body>
+  <div class="row">
+    <svg width="110" height="110" viewBox="0 0 32 32" fill="none" stroke="#e04a24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="2" y1="7" x2="30" y2="7"/>
+      <line x1="5" y1="12" x2="27" y2="12"/>
+      <line x1="8" y1="12" x2="8" y2="30"/>
+      <line x1="24" y1="12" x2="24" y2="30"/>
+      <line x1="2" y1="7" x2="4" y2="4"/>
+      <line x1="30" y1="7" x2="28" y2="4"/>
+    </svg>
+    <div class="name">Tsukumogami <span>付喪神</span></div>
+  </div>
+  <div class="tag">your neglected code <em>comes back to haunt you</em></div>
+  <div class="urls">
+    <div class="url">tsukumogami.lolipop-now.app</div>
+    <div class="gh">github.com/mori-tt/tsukumogami</div>
+  </div>
+</body>
+</html>
