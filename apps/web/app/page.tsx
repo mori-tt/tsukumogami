@@ -126,20 +126,20 @@ export default async function Home() {
   const demos = await loadDemoIndex();
 
   return (
-    <div className="relative flex-1">
+    <div className="relative flex-1 overflow-x-clip">
       <ToriiSilhouette />
 
       {/* Hero */}
       <section className="relative mx-auto max-w-3xl px-4 pt-16 pb-10 text-center">
         <div className="flex items-end justify-center gap-6">
-          <Lantern className="animate-lantern-sway opacity-70" />
+          <Lantern className="animate-lantern-sway opacity-70 max-sm:hidden" />
           <div>
-            <h1 className="font-heading text-6xl text-washi">Tsukumogami</h1>
+            <h1 className="font-heading text-4xl sm:text-6xl text-washi">Tsukumogami</h1>
             <p className="mt-1 font-heading text-2xl text-shu" aria-hidden="true">
               付喪神
             </p>
           </div>
-          <Lantern className="animate-lantern-sway opacity-70 [animation-delay:1.2s]" />
+          <Lantern className="animate-lantern-sway opacity-70 [animation-delay:1.2s] max-sm:hidden" />
         </div>
         <p className="mt-4 font-heading text-xl text-lantern">
           Your neglected code comes back to haunt you.
