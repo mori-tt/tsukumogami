@@ -4,7 +4,7 @@ export default defineConfig({
   entry: ["src/index.ts"],
   format: ["esm"],
   target: "node22",
-  noExternal: ["@tsukumogami/core", "zod"],
+  noExternal: ["@tsukumogami/core", "zod", "semver", "p-limit"],
   banner: {
     js: "#!/usr/bin/env node",
   },
