@@ -25,6 +25,10 @@ pnpm install --frozen-lockfile && pnpm test && pnpm build
 
 ## 2. デモ動画（3分以内）
 
+> **12/3 更新**: Kiro クレジット未着のため、収録用の現行台本は
+> `docs/submission/video-script.md`（MCP Inspector でお祓い〜成仏を実演する no-Kiro 版）を使う。
+> 下の表は Kiro が使える場合の原本。
+
 ### 撮影の準備
 - 画面録画：macOS は `Cmd + Shift + 5`。解像度は 1920×1080
 - ブラウザのブックマークバーや通知を隠す。Kiro のフォントを大きめにする
@@ -91,10 +95,8 @@ README.md と docs/devlog.md を元に、Devpost の「About the project」を�
 Elevator pitch（200文字以内）：
 
 ```text
-Your neglected code comes back to haunt you. Tsukumogami turns old TODOs and hacks into Japanese yokai that evolve with age — and lets Kiro exorcise them through MCP.
+Your neglected code comes back to haunt you. Tsukumogami turns old TODOs, hacks, and outdated dependencies into Japanese yokai that evolve with age — and lets your agent exorcise them through MCP.
 ```
-
-（タスク6で依存パッケージの検出まで作れた場合は "old TODOs, hacks, and outdated dependencies" に戻す）
 
 ---
 

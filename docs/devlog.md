@@ -199,3 +199,19 @@
 - `workspace:*` 等の無効 range は registry フェッチ**前**に除外しないと REGISTRY_FAILED warning が出て「silently skip」に違反する → 収集段階で `validRange` フィルタ
 - npm `time` map の `created`/`modified` キーはアダプタで除外（`published` には版のみ）
 - d3 treemap は内部ノード自身の value 分の面積を残す — 累積 `fileCount` をそのまま渡すと死にスペースができる
+
+## 2026-12-03 (4)
+
+### やったこと
+- コミットメッセージから Devin トレーラーを全除去（8件、未push分のみ書き換え）
+- `output: 'export'` 化 → `out/` 静的エクスポート。ローカル静的サーバーで全ルート+hydration検証
+- favicon を鳥居アイコン（app/icon.svg）に差替え、cna 残り素材削除
+- Lolipop Deploy Now へのデプロイ成功（ユーザー実施: core を `apps/web/vendor/` に vendoring + webpack/vitest alias + `trailingSlash`）
+- 提出物: `docs/submission/` に about.md・how-kiro-was-used.md・video-script.md（no-Kiro版=MCP Inspector実演）・social.md・blog-ja.md を作成
+
+### Kiroの使い方
+- クレジット未着。提出文には「前半Kiro CLI（core+hooks+spec review）、後半Devin」を正直に記載
+
+### 困ったこと・判断したこと
+- Deploy Now は monorepo の workspace:* を解決できない → vendor + alias で回避（ユーザーの対応）
+- 動画のKiro MCPデモは不可能 → MCP Inspector で tool 実演に切替
