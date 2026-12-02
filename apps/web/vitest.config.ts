@@ -9,8 +9,11 @@ export default defineConfig({
     globals: true,
   },
   resolve: {
-    alias: {
-      "@": resolve(__dirname, "."),
-    },
+    alias: [
+      // Order matters: the first matching entry wins, so *.svg must come
+      // before the bare "@" prefix alias.
+      { find: /^.*\.svg$/, replacement: resolve(__dirname, "test/svg-stub.tsx") },
+      { find: "@", replacement: resolve(__dirname, ".") },
+    ],
   },
 });

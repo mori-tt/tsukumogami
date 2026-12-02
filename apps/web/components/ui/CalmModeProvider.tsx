@@ -33,13 +33,15 @@ export function CalmModeProvider({ children }: { children: ReactNode }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    const resolved =
-      stored !== null
-        ? stored === "true"
-        : window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setCalm(resolved);
-    setMounted(true);
+    queueMicrotask(() => {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      const resolved =
+        stored !== null
+          ? stored === "true"
+          : window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setCalm(resolved);
+      setMounted(true);
+    });
   }, []);
 
   useEffect(() => {

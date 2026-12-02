@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCalmMode } from "@/components/ui/CalmModeProvider";
+import { useSound } from "@/components/ui/SoundProvider";
 
 /** Torii gate SVG icon */
 function ToriiIcon() {
@@ -37,6 +38,7 @@ function ToriiIcon() {
 
 export function Header() {
   const { calm, toggle } = useCalmMode();
+  const { enabled: soundOn, toggle: toggleSound } = useSound();
 
   return (
     <header className="sticky top-0 z-50 flex items-center justify-between px-4 py-3 border-b border-night-2 bg-night/90 backdrop-blur-sm">
@@ -79,6 +81,30 @@ export function Header() {
             </svg>
           )}
           Calm
+        </button>
+
+        <button
+          type="button"
+          onClick={toggleSound}
+          aria-pressed={soundOn}
+          className="flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-body border border-washi/20 text-washi/70 hover:text-washi hover:border-lantern transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            {soundOn ? (
+              <>
+                <path d="M11 5 6 9H2v6h4l5 4V5z" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </>
+            ) : (
+              <>
+                <path d="M11 5 6 9H2v6h4l5 4V5z" />
+                <line x1="23" y1="9" x2="17" y2="15" />
+                <line x1="17" y1="9" x2="23" y2="15" />
+              </>
+            )}
+          </svg>
+          Sound
         </button>
       </nav>
     </header>

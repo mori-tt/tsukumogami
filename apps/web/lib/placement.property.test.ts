@@ -30,18 +30,6 @@ describe("property 15: sprite placement is deterministic and in bounds", () => {
     fc.constant(230),
   );
 
-  // Room rect that is large enough to fit the sprite with padding.
-  // PAD = 8px; minimum side = size + 2*8 + 1 = size + 17.
-  const arbRect = (minSide: number) =>
-    fc
-      .record({
-        x: fc.integer({ min: 0, max: 2000 }),
-        y: fc.integer({ min: 0, max: 2000 }),
-        w: fc.integer({ min: minSide, max: minSide + 2000 }),
-        h: fc.integer({ min: minSide, max: minSide + 2000 }),
-      })
-      .map((r): Rect => r);
-
   it("is deterministic: same inputs always produce the same output", () => {
     fc.assert(
       fc.property(arbId, arbIndex, arbSize, (id, index, size) => {

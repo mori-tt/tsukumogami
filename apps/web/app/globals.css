@@ -62,6 +62,60 @@ body {
 .animate-yokai-float-slow { animation: yokai-float-slow 2.5s ease-in-out infinite; }
 .animate-yokai-tremble    { animation: yokai-tremble 0.8s ease-in-out infinite; }
 
+/* ── Candle flames ── */
+@keyframes candle-flicker {
+  0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.95; }
+  30%      { transform: scaleY(1.08) scaleX(0.94); opacity: 1; }
+  60%      { transform: scaleY(0.92) scaleX(1.05); opacity: 0.9; }
+}
+.animate-candle-flicker {
+  animation: candle-flicker 1.8s ease-in-out infinite;
+  transform-origin: center bottom;
+  transform-box: fill-box;
+}
+
+/* ── Smoke curl rising from an extinguished candle ── */
+@keyframes smoke-rise {
+  0%   { opacity: 0; transform: translateY(1px); }
+  40%  { opacity: 0.55; }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+.animate-smoke-rise {
+  animation: smoke-rise 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+}
+
+/* ── Purification ascension: sprite rises and fades ── */
+@keyframes yokai-ascend {
+  0%   { transform: translateY(0); opacity: 1; }
+  70%  { opacity: 0.7; }
+  100% { transform: translateY(-120px); opacity: 0; }
+}
+.animate-yokai-ascend {
+  animation: yokai-ascend 2.5s ease-in forwards;
+}
+
+/* ── Paper petals drifting down during ascension ── */
+@keyframes petal-fall {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  15%  { opacity: 1; }
+  100% { transform: translateY(140px) rotate(200deg); opacity: 0; }
+}
+.animate-petal-fall {
+  animation: petal-fall 2.4s ease-in forwards;
+}
+
+/* ── Lantern silhouette sway ── */
+@keyframes lantern-sway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50%      { transform: rotate(2.5deg); }
+}
+.animate-lantern-sway {
+  animation: lantern-sway 5s ease-in-out infinite;
+  transform-origin: top center;
+  transform-box: fill-box;
+}
+
 /* ── Calm mode: stop all animations ── */
 [data-calm="true"] *,
 [data-calm="true"] *::before,
