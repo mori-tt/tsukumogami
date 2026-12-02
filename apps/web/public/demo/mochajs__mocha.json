@@ -1,0 +1,1566 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "tsukumogami",
+    "version": "0.1.0"
+  },
+  "repo": {
+    "name": "mochajs/mocha",
+    "url": "https://github.com/mochajs/mocha",
+    "headSha": "04eb516fe73eb3da0ac2a057dd9349d210c19b5f",
+    "defaultBranch": "main"
+  },
+  "scannedAt": "2026-12-02T17:15:23.999Z",
+  "options": {
+    "includeDependencies": true,
+    "anonymized": true,
+    "thresholds": [
+      30,
+      180,
+      365
+    ]
+  },
+  "summary": {
+    "total": 17,
+    "byStage": {
+      "wisp": 0,
+      "yokai": 1,
+      "oyokai": 2,
+      "tatarigami": 14
+    },
+    "byKind": {
+      "todo": 13,
+      "fixme": 1,
+      "hack": 3,
+      "outdated-dependency": 0,
+      "stale-branch": 0
+    },
+    "hauntIndex": 91,
+    "curseLevel": "cursed"
+  },
+  "rooms": {
+    "path": "",
+    "name": "mochajs/mocha",
+    "fileCount": 696,
+    "yokaiCount": 17,
+    "scoreSum": 1548,
+    "children": [
+      {
+        "path": ".github",
+        "name": ".github",
+        "fileCount": 32,
+        "yokaiCount": 2,
+        "scoreSum": 195,
+        "children": [
+          {
+            "path": ".github/ISSUE_TEMPLATE",
+            "name": "ISSUE_TEMPLATE",
+            "fileCount": 6,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": ".github/release-please",
+            "name": "release-please",
+            "fileCount": 2,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": ".github/workflows",
+            "name": "workflows",
+            "fileCount": 17,
+            "yokaiCount": 2,
+            "scoreSum": 195,
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "bin",
+        "name": "bin",
+        "fileCount": 1,
+        "yokaiCount": 1,
+        "scoreSum": 100,
+        "children": []
+      },
+      {
+        "path": "docs",
+        "name": "docs",
+        "fileCount": 123,
+        "yokaiCount": 1,
+        "scoreSum": 65,
+        "children": [
+          {
+            "path": "docs/_data",
+            "name": "_data",
+            "fileCount": 2,
+            "yokaiCount": 1,
+            "scoreSum": 65,
+            "children": []
+          },
+          {
+            "path": "docs/public",
+            "name": "public",
+            "fileCount": 3,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": [
+              {
+                "path": "docs/public/example",
+                "name": "example",
+                "fileCount": 2,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              }
+            ]
+          },
+          {
+            "path": "docs/src",
+            "name": "src",
+            "fileCount": 109,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": [
+              {
+                "path": "docs/src/components",
+                "name": "components",
+                "fileCount": 14,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              },
+              {
+                "path": "docs/src/content",
+                "name": "content",
+                "fileCount": 92,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": [
+                  {
+                    "path": "docs/src/content/docs",
+                    "name": "docs",
+                    "fileCount": 92,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": [
+                      {
+                        "path": "docs/src/content/docs/blog",
+                        "name": "blog",
+                        "fileCount": 4,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      },
+                      {
+                        "path": "docs/src/content/docs/declaring",
+                        "name": "declaring",
+                        "fileCount": 5,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      },
+                      {
+                        "path": "docs/src/content/docs/explainers",
+                        "name": "explainers",
+                        "fileCount": 22,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      },
+                      {
+                        "path": "docs/src/content/docs/features",
+                        "name": "features",
+                        "fileCount": 11,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      },
+                      {
+                        "path": "docs/src/content/docs/interfaces",
+                        "name": "interfaces",
+                        "fileCount": 7,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      },
+                      {
+                        "path": "docs/src/content/docs/reporters",
+                        "name": "reporters",
+                        "fileCount": 31,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      },
+                      {
+                        "path": "docs/src/content/docs/running",
+                        "name": "running",
+                        "fileCount": 10,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "path": "docs/src/style",
+                "name": "style",
+                "fileCount": 1,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "example",
+        "name": "example",
+        "fileCount": 5,
+        "yokaiCount": 0,
+        "scoreSum": 0,
+        "children": [
+          {
+            "path": "example/config",
+            "name": "config",
+            "fileCount": 5,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "lib",
+        "name": "lib",
+        "fileCount": 66,
+        "yokaiCount": 9,
+        "scoreSum": 788,
+        "children": [
+          {
+            "path": "lib/browser",
+            "name": "browser",
+            "fileCount": 3,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "lib/cli",
+            "name": "cli",
+            "fileCount": 16,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "lib/interfaces",
+            "name": "interfaces",
+            "fileCount": 6,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "lib/nodejs",
+            "name": "nodejs",
+            "fileCount": 8,
+            "yokaiCount": 6,
+            "scoreSum": 526,
+            "children": [
+              {
+                "path": "lib/nodejs/reporters",
+                "name": "reporters",
+                "fileCount": 1,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              }
+            ]
+          },
+          {
+            "path": "lib/reporters",
+            "name": "reporters",
+            "fileCount": 17,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "lib/utils",
+            "name": "utils",
+            "fileCount": 1,
+            "yokaiCount": 1,
+            "scoreSum": 62,
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "repro",
+        "name": "repro",
+        "fileCount": 5,
+        "yokaiCount": 0,
+        "scoreSum": 0,
+        "children": [
+          {
+            "path": "repro/test",
+            "name": "test",
+            "fileCount": 1,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "scripts",
+        "name": "scripts",
+        "fileCount": 4,
+        "yokaiCount": 0,
+        "scoreSum": 0,
+        "children": []
+      },
+      {
+        "path": "test",
+        "name": "test",
+        "fileCount": 430,
+        "yokaiCount": 4,
+        "scoreSum": 400,
+        "children": [
+          {
+            "path": "test/browser",
+            "name": "browser",
+            "fileCount": 4,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "test/browser-specific",
+            "name": "browser-specific",
+            "fileCount": 5,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": [
+              {
+                "path": "test/browser-specific/fixtures",
+                "name": "fixtures",
+                "fileCount": 3,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": [
+                  {
+                    "path": "test/browser-specific/fixtures/webpack",
+                    "name": "webpack",
+                    "fileCount": 2,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "path": "test/compiler",
+            "name": "compiler",
+            "fileCount": 2,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "test/compiler-cjs",
+            "name": "compiler-cjs",
+            "fileCount": 4,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "test/compiler-esm",
+            "name": "compiler-esm",
+            "fileCount": 13,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "test/compiler-fixtures",
+            "name": "compiler-fixtures",
+            "fileCount": 9,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": [
+              {
+                "path": "test/compiler-fixtures/esm-only-loader",
+                "name": "esm-only-loader",
+                "fileCount": 4,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              }
+            ]
+          },
+          {
+            "path": "test/integration",
+            "name": "integration",
+            "fileCount": 304,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": [
+              {
+                "path": "test/integration/fixtures",
+                "name": "fixtures",
+                "fileCount": 236,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": [
+                  {
+                    "path": "test/integration/fixtures/config",
+                    "name": "config",
+                    "fileCount": 7,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": [
+                      {
+                        "path": "test/integration/fixtures/config/mocha-config",
+                        "name": "mocha-config",
+                        "fileCount": 2,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "path": "test/integration/fixtures/diffs",
+                    "name": "diffs",
+                    "fileCount": 4,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  },
+                  {
+                    "path": "test/integration/fixtures/esm",
+                    "name": "esm",
+                    "fileCount": 14,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": [
+                      {
+                        "path": "test/integration/fixtures/esm/dir-cjs-require",
+                        "name": "dir-cjs-require",
+                        "fileCount": 1,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      },
+                      {
+                        "path": "test/integration/fixtures/esm/js-folder",
+                        "name": "js-folder",
+                        "fileCount": 3,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      },
+                      {
+                        "path": "test/integration/fixtures/esm/loader-with-module-not-found",
+                        "name": "loader-with-module-not-found",
+                        "fileCount": 3,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      },
+                      {
+                        "path": "test/integration/fixtures/esm/syntax-error",
+                        "name": "syntax-error",
+                        "fileCount": 1,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      },
+                      {
+                        "path": "test/integration/fixtures/esm/test-that-uses-dir-cjs-require.fixture.js",
+                        "name": "test-that-uses-dir-cjs-require.fixture.js",
+                        "fileCount": 1,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      },
+                      {
+                        "path": "test/integration/fixtures/esm/type-module",
+                        "name": "type-module",
+                        "fileCount": 2,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "path": "test/integration/fixtures/glob",
+                    "name": "glob",
+                    "fileCount": 2,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": [
+                      {
+                        "path": "test/integration/fixtures/glob/nested",
+                        "name": "nested",
+                        "fileCount": 1,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "path": "test/integration/fixtures/hooks",
+                    "name": "hooks",
+                    "fileCount": 23,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  },
+                  {
+                    "path": "test/integration/fixtures/multiple-runs",
+                    "name": "multiple-runs",
+                    "fileCount": 9,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  },
+                  {
+                    "path": "test/integration/fixtures/options",
+                    "name": "options",
+                    "fileCount": 73,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": [
+                      {
+                        "path": "test/integration/fixtures/options/allow-uncaught",
+                        "name": "allow-uncaught",
+                        "fileCount": 2,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      },
+                      {
+                        "path": "test/integration/fixtures/options/dry-run",
+                        "name": "dry-run",
+                        "fileCount": 2,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      },
+                      {
+                        "path": "test/integration/fixtures/options/extension",
+                        "name": "extension",
+                        "fileCount": 2,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      },
+                      {
+                        "path": "test/integration/fixtures/options/forbid-only",
+                        "name": "forbid-only",
+                        "fileCount": 6,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      },
+                      {
+                        "path": "test/integration/fixtures/options/forbid-pending",
+                        "name": "forbid-pending",
+                        "fileCount": 8,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      },
+                      {
+                        "path": "test/integration/fixtures/options/ignore",
+                        "name": "ignore",
+                        "fileCount": 4,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": [
+                          {
+                            "path": "test/integration/fixtures/options/ignore/nested",
+                            "name": "nested",
+                            "fileCount": 2,
+                            "yokaiCount": 0,
+                            "scoreSum": 0,
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "path": "test/integration/fixtures/options/jobs",
+                        "name": "jobs",
+                        "fileCount": 1,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      },
+                      {
+                        "path": "test/integration/fixtures/options/node-flags",
+                        "name": "node-flags",
+                        "fileCount": 3,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": [
+                          {
+                            "path": "test/integration/fixtures/options/node-flags/tsx-config",
+                            "name": "tsx-config",
+                            "fileCount": 1,
+                            "yokaiCount": 0,
+                            "scoreSum": 0,
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "path": "test/integration/fixtures/options/only",
+                        "name": "only",
+                        "fileCount": 3,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      },
+                      {
+                        "path": "test/integration/fixtures/options/parallel",
+                        "name": "parallel",
+                        "fileCount": 11,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      },
+                      {
+                        "path": "test/integration/fixtures/options/watch",
+                        "name": "watch",
+                        "fileCount": 7,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "path": "test/integration/fixtures/parallel",
+                    "name": "parallel",
+                    "fileCount": 11,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  },
+                  {
+                    "path": "test/integration/fixtures/pending",
+                    "name": "pending",
+                    "fileCount": 17,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  },
+                  {
+                    "path": "test/integration/fixtures/plugins",
+                    "name": "plugins",
+                    "fileCount": 17,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": [
+                      {
+                        "path": "test/integration/fixtures/plugins/global-fixtures",
+                        "name": "global-fixtures",
+                        "fileCount": 6,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": []
+                      },
+                      {
+                        "path": "test/integration/fixtures/plugins/root-hooks",
+                        "name": "root-hooks",
+                        "fileCount": 11,
+                        "yokaiCount": 0,
+                        "scoreSum": 0,
+                        "children": [
+                          {
+                            "path": "test/integration/fixtures/plugins/root-hooks/esm",
+                            "name": "esm",
+                            "fileCount": 2,
+                            "yokaiCount": 0,
+                            "scoreSum": 0,
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "path": "test/integration/fixtures/regression",
+                    "name": "regression",
+                    "fileCount": 4,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  },
+                  {
+                    "path": "test/integration/fixtures/retries",
+                    "name": "retries",
+                    "fileCount": 4,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  },
+                  {
+                    "path": "test/integration/fixtures/runner",
+                    "name": "runner",
+                    "fileCount": 5,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  },
+                  {
+                    "path": "test/integration/fixtures/suite",
+                    "name": "suite",
+                    "fileCount": 4,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  },
+                  {
+                    "path": "test/integration/fixtures/uncaught",
+                    "name": "uncaught",
+                    "fileCount": 10,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "path": "test/integration/options",
+                "name": "options",
+                "fileCount": 29,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              },
+              {
+                "path": "test/integration/plugins",
+                "name": "plugins",
+                "fileCount": 2,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              }
+            ]
+          },
+          {
+            "path": "test/interfaces",
+            "name": "interfaces",
+            "fileCount": 4,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "test/jsapi",
+            "name": "jsapi",
+            "fileCount": 1,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "test/node-unit",
+            "name": "node-unit",
+            "fileCount": 30,
+            "yokaiCount": 1,
+            "scoreSum": 100,
+            "children": [
+              {
+                "path": "test/node-unit/cli",
+                "name": "cli",
+                "fileCount": 11,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": [
+                  {
+                    "path": "test/node-unit/cli/fixtures",
+                    "name": "fixtures",
+                    "fileCount": 2,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "path": "test/node-unit/fixtures",
+                "name": "fixtures",
+                "fileCount": 9,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": [
+                  {
+                    "path": "test/node-unit/fixtures/commonjs",
+                    "name": "commonjs",
+                    "fileCount": 2,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "path": "test/node-unit/reporters",
+                "name": "reporters",
+                "fileCount": 1,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              }
+            ]
+          },
+          {
+            "path": "test/only",
+            "name": "only",
+            "fileCount": 4,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": [
+              {
+                "path": "test/only/global",
+                "name": "global",
+                "fileCount": 3,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              }
+            ]
+          },
+          {
+            "path": "test/reporters",
+            "name": "reporters",
+            "fileCount": 16,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "test/require",
+            "name": "require",
+            "fileCount": 5,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "test/smoke",
+            "name": "smoke",
+            "fileCount": 1,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "test/unit",
+            "name": "unit",
+            "fileCount": 25,
+            "yokaiCount": 3,
+            "scoreSum": 300,
+            "children": [
+              {
+                "path": "test/unit/interfaces",
+                "name": "interfaces",
+                "fileCount": 1,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              },
+              {
+                "path": "test/unit/reporters",
+                "name": "reporters",
+                "fileCount": 1,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "yokai": [
+    {
+      "id": "534123e85a28",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 4186,
+      "score": 100,
+      "room": "lib",
+      "file": "lib/utils.cjs",
+      "line": 481,
+      "text": "Replace with `process.browser`",
+      "origin": {
+        "commitSha": "3f78f10ca40dba63be10454c8e17dc9586416e10",
+        "authoredAt": "2015-06-16T18:55:48.000Z"
+      },
+      "context": {
+        "startLine": 478,
+        "lines": [
+          " * @returns {Function}",
+          " */",
+          "exports.stackTraceFilter = function () {",
+          "  // TODO: Replace with `process.browser`",
+          "  var is = typeof document === \"undefined\" ? { node: true } : { browser: true };",
+          "  var slash = path.sep;",
+          "  var cwd;"
+        ]
+      }
+    },
+    {
+      "id": "c625bbb09673",
+      "kind": "hack",
+      "species": "nue",
+      "stage": "tatarigami",
+      "ageDays": 2905,
+      "score": 100,
+      "room": "test/unit",
+      "file": "test/unit/runnable.spec.cjs",
+      "line": 358,
+      "text": "too many diff assertions and very flimsy assertion that this",
+      "origin": {
+        "commitSha": "dac4e9270720bb1ef30aa1cc2de207046f4b1376",
+        "authoredAt": "2018-12-18T22:54:20.000Z"
+      },
+      "context": {
+        "startLine": 355,
+        "lines": [
+          "              setTimeout(done);",
+          "            });",
+          "",
+          "            // XXX too many diff assertions and very flimsy assertion that this",
+          "            // event was only emitted once.  think of a better way.",
+          "            runnable.on(\"error\", errorSpy).on(\"error\", function (err) {",
+          "              process.nextTick(function () {"
+        ]
+      }
+    },
+    {
+      "id": "c625bcb09673",
+      "kind": "hack",
+      "species": "nue",
+      "stage": "tatarigami",
+      "ageDays": 2905,
+      "score": 100,
+      "room": "test/unit",
+      "file": "test/unit/runnable.spec.cjs",
+      "line": 326,
+      "text": "too many diff assertions and very flimsy assertion that this",
+      "origin": {
+        "commitSha": "dac4e9270720bb1ef30aa1cc2de207046f4b1376",
+        "authoredAt": "2018-12-18T22:54:20.000Z"
+      },
+      "context": {
+        "startLine": 323,
+        "lines": [
+          "              setTimeout(done);",
+          "            });",
+          "",
+          "            // XXX too many diff assertions and very flimsy assertion that this",
+          "            // event was only emitted once.  think of a better way.",
+          "            runnable.on(\"error\", errorSpy).on(\"error\", function (err) {",
+          "              process.nextTick(function () {"
+        ]
+      }
+    },
+    {
+      "id": "a1bc652744fc",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 2527,
+      "score": 100,
+      "room": "lib",
+      "file": "lib/runner.js",
+      "line": 629,
+      "text": "define and implement use case",
+      "origin": {
+        "commitSha": "24c22bef53e4539dd17b0d3b2123953bb8a3a883",
+        "authoredAt": "2020-01-01T08:36:31.000Z"
+      },
+      "context": {
+        "startLine": 626,
+        "lines": [
+          "      // conditional skip",
+          "      if (hook.pending) {",
+          "        if (name === HOOK_TYPE_AFTER_EACH) {",
+          "          // TODO define and implement use case",
+          "          if (self.test) {",
+          "            self.test.pending = true;",
+          "          }"
+        ]
+      }
+    },
+    {
+      "id": "92e2e2e63d21",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 2392,
+      "score": 100,
+      "room": "test/unit",
+      "file": "test/unit/mocha.spec.cjs",
+      "line": 703,
+      "text": "figure out how to stub the stats collector",
+      "origin": {
+        "commitSha": "1a4646dd2f7b35010c2488edcb2d5f4cfb2f14a8",
+        "authoredAt": "2020-05-14T21:49:44.000Z"
+      },
+      "context": {
+        "startLine": 700,
+        "lines": [
+          "        });",
+          "      });",
+          "",
+          "      // TODO: figure out how to stub the stats collector",
+          "      it(\"should initialize the stats collector\");",
+          "",
+          "      describe('when a reporter instance has a \"done\" method', function () {"
+        ]
+      }
+    },
+    {
+      "id": "4387260d617e",
+      "kind": "hack",
+      "species": "nue",
+      "stage": "tatarigami",
+      "ageDays": 2379,
+      "score": 100,
+      "room": "bin",
+      "file": "bin/mocha.js",
+      "line": 143,
+      "text": "a previous comment said this would abort the runner, but I can't see that it does",
+      "origin": {
+        "commitSha": "2078c3203f55ee0e1783dc2fc9e20ac51dcb6896",
+        "authoredAt": "2020-05-27T18:20:06.000Z"
+      },
+      "context": {
+        "startLine": 140,
+        "lines": [
+          "",
+          "  // terminate children.",
+          "  process.on(\"SIGINT\", () => {",
+          "    // XXX: a previous comment said this would abort the runner, but I can't see that it does",
+          "    // anything with the default runner.",
+          "    debug(\"main process caught SIGINT\");",
+          "    proc.kill(\"SIGINT\");"
+        ]
+      }
+    },
+    {
+      "id": "4a8964342402",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 2379,
+      "score": 100,
+      "room": "lib/nodejs",
+      "file": "lib/nodejs/parallel-buffered-runner.js",
+      "line": 327,
+      "text": "`Runner` should be using a state machine instead.",
+      "origin": {
+        "commitSha": "2078c3203f55ee0e1783dc2fc9e20ac51dcb6896",
+        "authoredAt": "2020-05-27T18:20:06.000Z"
+      },
+      "context": {
+        "startLine": 324,
+        "lines": [
+          "        ).unref();",
+          "",
+          "        // this is set for uncaught exception handling in `Runner#uncaught`",
+          "        // TODO: `Runner` should be using a state machine instead.",
+          "        this.started = true;",
+          "        this._state = RUNNING;",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "4f5d34ea2d10",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 2379,
+      "score": 100,
+      "room": "lib/nodejs",
+      "file": "lib/nodejs/buffered-worker-pool.js",
+      "line": 71,
+      "text": "decide whether we should warn",
+      "origin": {
+        "commitSha": "2078c3203f55ee0e1783dc2fc9e20ac51dcb6896",
+        "authoredAt": "2020-05-27T18:20:06.000Z"
+      },
+      "context": {
+        "startLine": 68,
+        "lines": [
+          "        \"not enough CPU cores available to run multiple jobs; avoid --parallel on this machine\",",
+          "      );",
+          "    } else if (maxWorkers >= workerpool.cpus) {",
+          "      // TODO: decide whether we should warn",
+          "      debug(",
+          "        \"%d concurrent job(s) requested, but only %d core(s) available\",",
+          "        maxWorkers,"
+        ]
+      }
+    },
+    {
+      "id": "4f5d35ea2d10",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 2379,
+      "score": 100,
+      "room": "lib/nodejs",
+      "file": "lib/nodejs/buffered-worker-pool.js",
+      "line": 66,
+      "text": "decide whether we should warn",
+      "origin": {
+        "commitSha": "2078c3203f55ee0e1783dc2fc9e20ac51dcb6896",
+        "authoredAt": "2020-05-27T18:20:06.000Z"
+      },
+      "context": {
+        "startLine": 63,
+        "lines": [
+          "",
+          "    /* istanbul ignore next */",
+          "    if (workerpool.cpus < 2) {",
+          "      // TODO: decide whether we should warn",
+          "      debug(",
+          "        \"not enough CPU cores available to run multiple jobs; avoid --parallel on this machine\",",
+          "      );"
+        ]
+      }
+    },
+    {
+      "id": "d3cec0357fdf",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 2379,
+      "score": 100,
+      "room": "lib/nodejs",
+      "file": "lib/nodejs/parallel-buffered-runner.js",
+      "line": 184,
+      "text": "determine if this is the desired behavior, or if we",
+      "origin": {
+        "commitSha": "2078c3203f55ee0e1783dc2fc9e20ac51dcb6896",
+        "authoredAt": "2020-05-27T18:20:06.000Z"
+      },
+      "context": {
+        "startLine": 181,
+        "lines": [
+          "        if (this._state === BAILED) {",
+          "          // short-circuit after a graceful bail. if this happens,",
+          "          // some other worker has bailed.",
+          "          // TODO: determine if this is the desired behavior, or if we",
+          "          // should report the events of this run anyway.",
+          "          return;",
+          "        }"
+        ]
+      }
+    },
+    {
+      "id": "31a12fb6634d",
+      "kind": "fixme",
+      "species": "kasa-obake",
+      "stage": "tatarigami",
+      "ageDays": 2275,
+      "score": 100,
+      "room": "test/node-unit",
+      "file": "test/node-unit/mocha.spec.cjs",
+      "line": 146,
+      "text": "the dynamic require() call breaks the mock of",
+      "origin": {
+        "commitSha": "12db9dbc9dd3b0ec31c182d0e41a6ec615735401",
+        "authoredAt": "2020-09-08T19:58:01.000Z"
+      },
+      "context": {
+        "startLine": 143,
+        "lines": [
+          "              });",
+          "",
+          "              it(\"should enable parallel mode\", function () {",
+          "                // FIXME: the dynamic require() call breaks the mock of",
+          "                // `ParallelBufferedRunner` and returns the real class.",
+          "                // don't know how to make this work or if it's even possible",
+          "                expect(mocha.parallelMode(true), \"to satisfy\", {"
+        ]
+      }
+    },
+    {
+      "id": "773005a82d85",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 1683,
+      "score": 100,
+      "room": "lib/nodejs",
+      "file": "lib/nodejs/esm-utils.cjs",
+      "line": 17,
+      "text": "remove once Node.js fixes the problem.",
+      "origin": {
+        "commitSha": "f6695f0df57f7ba8fae58341de0abeb7bdfd0d31",
+        "authoredAt": "2022-04-24T07:32:15.000Z"
+      },
+      "context": {
+        "startLine": 14,
+        "lines": [
+          "      // the location of the syntax error in the error thrown.",
+          "      // This is problematic because the user can't see what file has the problem,",
+          "      // so we add the file location to the error.",
+          "      // TODO: remove once Node.js fixes the problem.",
+          "      if (",
+          "        err instanceof SyntaxError &&",
+          "        err.message &&"
+        ]
+      }
+    },
+    {
+      "id": "f3d931191584",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 853,
+      "score": 98,
+      "room": ".github/workflows",
+      "file": ".github/workflows/mocha.yml",
+      "line": 33,
+      "text": "Restore \"mocha-github-actions-reporter\" style reporting without relying on third party module",
+      "origin": {
+        "commitSha": "a8f8c8b0f741094a61ca900353aff01b14f67c6a",
+        "authoredAt": "2024-08-01T14:25:11.000Z"
+      },
+      "context": {
+        "startLine": 30,
+        "lines": [
+          "      npm-script: test-smoke",
+          "",
+          "  test-node-lts:",
+          "    # TODO: Restore \"mocha-github-actions-reporter\" style reporting without relying on third party module",
+          "    # https://github.com/mochajs/mocha/issues/5183",
+          "    uses: ./.github/workflows/npm-script.yml",
+          "    needs: smoke"
+        ]
+      }
+    },
+    {
+      "id": "f3d930191584",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 849,
+      "score": 97,
+      "room": ".github/workflows",
+      "file": ".github/workflows/mocha.yml",
+      "line": 55,
+      "text": "Restore \"mocha-github-actions-reporter\" style reporting without relying on third party module",
+      "origin": {
+        "commitSha": "c44653a3a04b8418ec24a942fa7513a4673f3667",
+        "authoredAt": "2024-08-05T12:38:32.000Z"
+      },
+      "context": {
+        "startLine": 52,
+        "lines": [
+          "    name: Test ${{ matrix.test-part }} in all environments",
+          "    permissions:",
+          "      contents: read",
+          "    # TODO: Restore \"mocha-github-actions-reporter\" style reporting without relying on third party module",
+          "    # https://github.com/mochajs/mocha/issues/5183",
+          "    uses: ./.github/workflows/npm-script.yml",
+          "    needs: test-node-lts"
+        ]
+      }
+    },
+    {
+      "id": "ff605e16584f",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "oyokai",
+      "ageDays": 259,
+      "score": 65,
+      "room": "docs/_data",
+      "file": "docs/_data/supporters.cjs",
+      "line": 297,
+      "text": "we'll sunset the classic docs and only have docs.",
+      "origin": {
+        "commitSha": "39c15a8918e6ec8ebb11d4a2b2b3606b69da4745",
+        "authoredAt": "2026-03-18T03:59:39.000Z"
+      },
+      "context": {
+        "startLine": 294,
+        "lines": [
+          "  }",
+          "  debug(\"supporter image pull completed\");",
+          "",
+          "  // TODO: we'll sunset the classic docs and only have docs.",
+          "  // At that point we'll have supporters.js only used for writing files.",
+          "  if (process.argv.includes(\"--write-supporters-json\")) {",
+          "    await mkdir(\"src/content/data\", { recursive: true });"
+        ]
+      }
+    },
+    {
+      "id": "90a608659d53",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "oyokai",
+      "ageDays": 231,
+      "score": 62,
+      "room": "lib/utils",
+      "file": "lib/utils/regexp.js",
+      "line": 10,
+      "text": "[engine:node@>=24]: Replace with built in RegExp.escape()",
+      "origin": {
+        "commitSha": "25e65385d849e33f33704785dd6058469bf25cca",
+        "authoredAt": "2026-04-15T04:52:32.000Z"
+      },
+      "context": {
+        "startLine": 7,
+        "lines": [
+          " * @returns {string} The escaped string safe for use in regular expressions",
+          " */",
+          "export function escapeRegExp(value) {",
+          "  // TODO [engine:node@>=24]: Replace with built in RegExp.escape()",
+          "  return value",
+          "    .replaceAll(/[|\\\\{}()[\\]^$+*?.]/g, \"\\\\$&\")",
+          "    .replaceAll(\"-\", \"\\\\x2d\");"
+        ]
+      }
+    },
+    {
+      "id": "a8a35d3a0e44",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "yokai",
+      "ageDays": 45,
+      "score": 26,
+      "room": "lib/nodejs",
+      "file": "lib/nodejs/worker-core.js",
+      "line": 150,
+      "text": "figure out exactly what the sad path looks like here.",
+      "origin": {
+        "commitSha": "163289d0b29a109cb813a0e95f8e40cf5f2abf81",
+        "authoredAt": "2026-10-18T03:45:17.000Z"
+      },
+      "context": {
+        "startLine": 147,
+        "lines": [
+          "          );",
+          "          resolve(serialized);",
+          "        } catch (err) {",
+          "          // TODO: figure out exactly what the sad path looks like here.",
+          "          // rejection should only happen if an error is \"unrecoverable\"",
+          "          debug(\"run(): serialization failed; rejecting: %O\", err);",
+          "          reject(err);"
+        ]
+      }
+    }
+  ],
+  "truncated": false,
+  "diff": {
+    "previousScannedAt": "2026-08-31T14:57:44.000Z",
+    "previousHauntIndex": 94,
+    "purified": [
+      {
+        "id": "d1bcf6506cad",
+        "kind": "todo",
+        "species": "chochin-obake",
+        "stage": "tatarigami",
+        "ageDays": 2434,
+        "score": 100,
+        "room": "lib",
+        "file": "lib/runner.cjs",
+        "line": 627,
+        "text": "define and implement use case",
+        "origin": {
+          "commitSha": "24c22bef53e4539dd17b0d3b2123953bb8a3a883",
+          "authoredAt": "2020-01-01T08:36:31.000Z"
+        },
+        "context": {
+          "startLine": 624,
+          "lines": [
+            "      // conditional skip",
+            "      if (hook.pending) {",
+            "        if (name === HOOK_TYPE_AFTER_EACH) {",
+            "          // TODO define and implement use case",
+            "          if (self.test) {",
+            "            self.test.pending = true;",
+            "          }"
+          ]
+        }
+      },
+      {
+        "id": "126344de926e",
+        "kind": "todo",
+        "species": "chochin-obake",
+        "stage": "tatarigami",
+        "ageDays": 2286,
+        "score": 100,
+        "room": "lib/nodejs",
+        "file": "lib/nodejs/worker.cjs",
+        "line": 141,
+        "text": "figure out exactly what the sad path looks like here.",
+        "origin": {
+          "commitSha": "2078c3203f55ee0e1783dc2fc9e20ac51dcb6896",
+          "authoredAt": "2020-05-27T18:20:06.000Z"
+        },
+        "context": {
+          "startLine": 138,
+          "lines": [
+            "        );",
+            "        resolve(serialized);",
+            "      } catch (err) {",
+            "        // TODO: figure out exactly what the sad path looks like here.",
+            "        // rejection should only happen if an error is \"unrecoverable\"",
+            "        debug(\"run(): serialization failed; rejecting: %O\", err);",
+            "        reject(err);"
+          ]
+        }
+      },
+      {
+        "id": "24995fa028fd",
+        "kind": "todo",
+        "species": "chochin-obake",
+        "stage": "tatarigami",
+        "ageDays": 2286,
+        "score": 100,
+        "room": "lib/nodejs",
+        "file": "lib/nodejs/buffered-worker-pool.cjs",
+        "line": 65,
+        "text": "decide whether we should warn",
+        "origin": {
+          "commitSha": "2078c3203f55ee0e1783dc2fc9e20ac51dcb6896",
+          "authoredAt": "2020-05-27T18:20:06.000Z"
+        },
+        "context": {
+          "startLine": 62,
+          "lines": [
+            "",
+            "    /* istanbul ignore next */",
+            "    if (workerpool.cpus < 2) {",
+            "      // TODO: decide whether we should warn",
+            "      debug(",
+            "        \"not enough CPU cores available to run multiple jobs; avoid --parallel on this machine\",",
+            "      );"
+          ]
+        }
+      },
+      {
+        "id": "249960a028fd",
+        "kind": "todo",
+        "species": "chochin-obake",
+        "stage": "tatarigami",
+        "ageDays": 2286,
+        "score": 100,
+        "room": "lib/nodejs",
+        "file": "lib/nodejs/buffered-worker-pool.cjs",
+        "line": 70,
+        "text": "decide whether we should warn",
+        "origin": {
+          "commitSha": "2078c3203f55ee0e1783dc2fc9e20ac51dcb6896",
+          "authoredAt": "2020-05-27T18:20:06.000Z"
+        },
+        "context": {
+          "startLine": 67,
+          "lines": [
+            "        \"not enough CPU cores available to run multiple jobs; avoid --parallel on this machine\",",
+            "      );",
+            "    } else if (maxWorkers >= workerpool.cpus) {",
+            "      // TODO: decide whether we should warn",
+            "      debug(",
+            "        \"%d concurrent job(s) requested, but only %d core(s) available\",",
+            "        maxWorkers,"
+          ]
+        }
+      },
+      {
+        "id": "8003ceb3a166",
+        "kind": "todo",
+        "species": "chochin-obake",
+        "stage": "tatarigami",
+        "ageDays": 2286,
+        "score": 100,
+        "room": "lib/nodejs",
+        "file": "lib/nodejs/parallel-buffered-runner.cjs",
+        "line": 181,
+        "text": "determine if this is the desired behavior, or if we",
+        "origin": {
+          "commitSha": "2078c3203f55ee0e1783dc2fc9e20ac51dcb6896",
+          "authoredAt": "2020-05-27T18:20:06.000Z"
+        },
+        "context": {
+          "startLine": 178,
+          "lines": [
+            "        if (this._state === BAILED) {",
+            "          // short-circuit after a graceful bail. if this happens,",
+            "          // some other worker has bailed.",
+            "          // TODO: determine if this is the desired behavior, or if we",
+            "          // should report the events of this run anyway.",
+            "          return;",
+            "        }"
+          ]
+        }
+      },
+      {
+        "id": "9c4c736e85b0",
+        "kind": "todo",
+        "species": "chochin-obake",
+        "stage": "tatarigami",
+        "ageDays": 2286,
+        "score": 100,
+        "room": "lib/nodejs",
+        "file": "lib/nodejs/parallel-buffered-runner.cjs",
+        "line": 317,
+        "text": "`Runner` should be using a state machine instead.",
+        "origin": {
+          "commitSha": "2078c3203f55ee0e1783dc2fc9e20ac51dcb6896",
+          "authoredAt": "2020-05-27T18:20:06.000Z"
+        },
+        "context": {
+          "startLine": 314,
+          "lines": [
+            "        ).unref();",
+            "",
+            "        // this is set for uncaught exception handling in `Runner#uncaught`",
+            "        // TODO: `Runner` should be using a state machine instead.",
+            "        this.started = true;",
+            "        this._state = RUNNING;",
+            ""
+          ]
+        }
+      }
+    ],
+    "summonedIds": [
+      "a1bc652744fc",
+      "4a8964342402",
+      "4f5d34ea2d10",
+      "4f5d35ea2d10",
+      "d3cec0357fdf",
+      "a8a35d3a0e44"
+    ],
+    "persistedCount": 11
+  },
+  "warnings": []
+}

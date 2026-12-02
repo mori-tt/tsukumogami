@@ -1,6 +1,6 @@
 // @tsukumogami/cli entry point
 
-import { program } from "commander";
+import { program, Option } from "commander";
 import { runScan } from "./commands/scan.js";
 import { runMcp } from "./commands/mcp.js";
 
@@ -18,6 +18,12 @@ program
   .option("--anonymize", "omit author names from the report")
   .option("--format <text|json>", "output format", "text")
   .option("--fail-on <stage>", "exit 3 if any yokai at or above this stage (wisp|yokai|oyokai|tatarigami)")
+  .addOption(
+    new Option(
+      "--now <iso>",
+      "override the reference time for age computation (demo data generation only)",
+    ).hideHelp(),
+  )
   .action(async (path: string | undefined, opts: Record<string, unknown>) => {
     try {
       await runScan({
@@ -28,6 +34,7 @@ program
         anonymize: (opts["anonymize"] as boolean) ?? false,
         format: (opts["format"] as "text" | "json") ?? "text",
         failOn: opts["failOn"] as string | undefined,
+        now: opts["now"] as string | undefined,
       });
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);

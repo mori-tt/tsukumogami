@@ -1,0 +1,26 @@
+[
+  {
+    "owner": "mochajs",
+    "repo": "mocha",
+    "curseLevel": "cursed",
+    "hauntIndex": 91,
+    "total": 17,
+    "scannedAt": "2026-12-02T17:15:23.999Z"
+  },
+  {
+    "owner": "jshint",
+    "repo": "jshint",
+    "curseLevel": "cursed",
+    "hauntIndex": 100,
+    "total": 24,
+    "scannedAt": "2026-12-02T17:15:27.713Z"
+  },
+  {
+    "owner": "jquery",
+    "repo": "jquery",
+    "curseLevel": "cursed",
+    "hauntIndex": 100,
+    "total": 9,
+    "scannedAt": "2026-12-02T17:15:32.979Z"
+  }
+]

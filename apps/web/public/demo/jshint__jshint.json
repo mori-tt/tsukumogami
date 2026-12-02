@@ -1,0 +1,914 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "tsukumogami",
+    "version": "0.1.0"
+  },
+  "repo": {
+    "name": "jshint/jshint",
+    "url": "https://github.com/jshint/jshint",
+    "headSha": "0a5644f8f529e252e7dd0c0d54334ae435b13de0",
+    "defaultBranch": "main"
+  },
+  "scannedAt": "2026-12-02T17:15:27.713Z",
+  "options": {
+    "includeDependencies": true,
+    "anonymized": true,
+    "thresholds": [
+      30,
+      180,
+      365
+    ]
+  },
+  "summary": {
+    "total": 24,
+    "byStage": {
+      "wisp": 0,
+      "yokai": 0,
+      "oyokai": 0,
+      "tatarigami": 24
+    },
+    "byKind": {
+      "todo": 21,
+      "fixme": 2,
+      "hack": 1,
+      "outdated-dependency": 0,
+      "stale-branch": 0
+    },
+    "hauntIndex": 100,
+    "curseLevel": "cursed"
+  },
+  "rooms": {
+    "path": "",
+    "name": "jshint/jshint",
+    "fileCount": 210,
+    "yokaiCount": 24,
+    "scoreSum": 2400,
+    "children": [
+      {
+        "path": ".circleci",
+        "name": ".circleci",
+        "fileCount": 1,
+        "yokaiCount": 0,
+        "scoreSum": 0,
+        "children": []
+      },
+      {
+        "path": "bin",
+        "name": "bin",
+        "fileCount": 2,
+        "yokaiCount": 0,
+        "scoreSum": 0,
+        "children": []
+      },
+      {
+        "path": "data",
+        "name": "data",
+        "fileCount": 4,
+        "yokaiCount": 0,
+        "scoreSum": 0,
+        "children": []
+      },
+      {
+        "path": "docs",
+        "name": "docs",
+        "fileCount": 6,
+        "yokaiCount": 0,
+        "scoreSum": 0,
+        "children": []
+      },
+      {
+        "path": "examples",
+        "name": "examples",
+        "fileCount": 4,
+        "yokaiCount": 0,
+        "scoreSum": 0,
+        "children": []
+      },
+      {
+        "path": "res",
+        "name": "res",
+        "fileCount": 1,
+        "yokaiCount": 0,
+        "scoreSum": 0,
+        "children": []
+      },
+      {
+        "path": "scripts",
+        "name": "scripts",
+        "fileCount": 3,
+        "yokaiCount": 0,
+        "scoreSum": 0,
+        "children": []
+      },
+      {
+        "path": "src",
+        "name": "src",
+        "fileCount": 20,
+        "yokaiCount": 11,
+        "scoreSum": 1100,
+        "children": [
+          {
+            "path": "src/platforms",
+            "name": "platforms",
+            "fileCount": 1,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "src/reporters",
+            "name": "reporters",
+            "fileCount": 5,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "tests",
+        "name": "tests",
+        "fileCount": 157,
+        "yokaiCount": 13,
+        "scoreSum": 1300,
+        "children": [
+          {
+            "path": "tests/helpers",
+            "name": "helpers",
+            "fileCount": 6,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": [
+              {
+                "path": "tests/helpers/browser",
+                "name": "browser",
+                "fileCount": 4,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              }
+            ]
+          },
+          {
+            "path": "tests/regression",
+            "name": "regression",
+            "fileCount": 8,
+            "yokaiCount": 3,
+            "scoreSum": 300,
+            "children": [
+              {
+                "path": "tests/regression/libs",
+                "name": "libs",
+                "fileCount": 6,
+                "yokaiCount": 3,
+                "scoreSum": 300,
+                "children": []
+              }
+            ]
+          },
+          {
+            "path": "tests/test262",
+            "name": "test262",
+            "fileCount": 5,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "tests/unit",
+            "name": "unit",
+            "fileCount": 135,
+            "yokaiCount": 10,
+            "scoreSum": 1000,
+            "children": [
+              {
+                "path": "tests/unit/fixtures",
+                "name": "fixtures",
+                "fileCount": 127,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "yokai": [
+    {
+      "id": "3d3e84ce95b9",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 5506,
+      "score": 100,
+      "room": "tests/regression/libs",
+      "file": "tests/regression/libs/jquery-1.7.js",
+      "line": 4490,
+      "text": "Move to normal caching system",
+      "origin": {
+        "commitSha": "b60fef8fb6628c3abd4c896e3e2f5570e38c6363",
+        "authoredAt": "2011-11-05T06:05:00.000Z"
+      },
+      "context": {
+        "startLine": 4487,
+        "lines": [
+          "\t\t\t\tSizzle.error( match[0] );",
+          "\t\t\t}",
+          "",
+          "\t\t\t// TODO: Move to normal caching system",
+          "\t\t\tmatch[0] = done++;",
+          "",
+          "\t\t\treturn match;"
+        ]
+      }
+    },
+    {
+      "id": "99c543322bc4",
+      "kind": "hack",
+      "species": "nue",
+      "stage": "tatarigami",
+      "ageDays": 5506,
+      "score": 100,
+      "room": "tests/regression/libs",
+      "file": "tests/regression/libs/jquery-1.7.js",
+      "line": 8409,
+      "text": "'this' does not always have a nodeName when running the",
+      "origin": {
+        "commitSha": "b60fef8fb6628c3abd4c896e3e2f5570e38c6363",
+        "authoredAt": "2011-11-05T06:05:00.000Z"
+      },
+      "context": {
+        "startLine": 8406,
+        "lines": [
+          "\t\tprop = jQuery.extend( {}, prop );",
+          "",
+          "\t\tfunction doAnimation() {",
+          "\t\t\t// XXX 'this' does not always have a nodeName when running the",
+          "\t\t\t// test suite",
+          "",
+          "\t\t\tif ( optall.queue === false ) {"
+        ]
+      }
+    },
+    {
+      "id": "e12421e8ee1e",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 5506,
+      "score": 100,
+      "room": "tests/regression/libs",
+      "file": "tests/regression/libs/jquery-1.7.js",
+      "line": 3159,
+      "text": "Stop taunting the data cache; remove global events and always attach to document",
+      "origin": {
+        "commitSha": "b60fef8fb6628c3abd4c896e3e2f5570e38c6363",
+        "authoredAt": "2011-11-05T06:05:00.000Z"
+      },
+      "context": {
+        "startLine": 3156,
+        "lines": [
+          "\t\t// Handle a global trigger",
+          "\t\tif ( !elem ) {",
+          "",
+          "\t\t\t// TODO: Stop taunting the data cache; remove global events and always attach to document",
+          "\t\t\tcache = jQuery.cache;",
+          "\t\t\tfor ( i in cache ) {",
+          "\t\t\t\tif ( cache[ i ].events && cache[ i ].events[ type ] ) {"
+        ]
+      }
+    },
+    {
+      "id": "1cb08396dd94",
+      "kind": "fixme",
+      "species": "kasa-obake",
+      "stage": "tatarigami",
+      "ageDays": 4693,
+      "score": 100,
+      "room": "tests/unit",
+      "file": "tests/unit/parser.js",
+      "line": 669,
+      "text": "Firefox doesn't handle [a-\\\\s] well.",
+      "origin": {
+        "commitSha": "3906c6087fbb85a6262d13aa6ac8934863ded11a",
+        "authoredAt": "2014-01-26T02:06:46.000Z"
+      },
+      "context": {
+        "startLine": 666,
+        "lines": [
+          "    \"var f = /[^]/;\",",
+          "    \"var g = /[a^[]/;\",",
+          "",
+          "    // FIXME: Firefox doesn't handle [a-\\\\s] well.",
+          "    // See https://bugzilla.mozilla.org/show_bug.cgi?id=813249",
+          "    \"\", // \"var h = /[a-\\\\s-\\\\w-\\\\d\\\\x10-\\\\x20--]/;\",",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "f11a97ffb560",
+      "kind": "fixme",
+      "species": "kasa-obake",
+      "stage": "tatarigami",
+      "ageDays": 4693,
+      "score": 100,
+      "room": "src",
+      "file": "src/messages.js",
+      "line": 49,
+      "text": "Rephrase",
+      "origin": {
+        "commitSha": "3906c6087fbb85a6262d13aa6ac8934863ded11a",
+        "authoredAt": "2014-01-26T02:06:46.000Z"
+      },
+      "context": {
+        "startLine": 46,
+        "lines": [
+          "",
+          "  // Everything else",
+          "  E030: \"Expected an identifier and instead saw '{a}'.\",",
+          "  E031: \"Bad assignment.\", // FIXME: Rephrase",
+          "  E032: \"Expected a small integer or 'false' and instead saw '{a}'.\",",
+          "  E033: \"Expected an operator and instead saw '{a}'.\",",
+          "  E034: \"get/set are ES5 features.\","
+        ]
+      }
+    },
+    {
+      "id": "88592b963b4d",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 4368,
+      "score": 100,
+      "room": "src",
+      "file": "src/messages.js",
+      "line": 137,
+      "text": "remove W044",
+      "tag": "caitp",
+      "origin": {
+        "commitSha": "9037abc387f25a9b6dcbcc1efc147490b5d3b547",
+        "authoredAt": "2014-12-16T20:54:15.000Z"
+      },
+      "context": {
+        "startLine": 134,
+        "lines": [
+          "  W041: null,",
+          "  W042: \"Avoid EOL escaping.\",",
+          "  W043: \"Bad escaping of EOL. Use option multistr if needed.\",",
+          "  W044: \"Bad or unnecessary escaping.\", /* TODO(caitp): remove W044 */",
+          "  W045: \"Value described by numeric literal cannot be accurately \" +",
+          "    \"represented with a number value: '{a}'.\",",
+          "  W046: \"Don't use extra leading zeros '{a}'.\","
+        ]
+      }
+    },
+    {
+      "id": "d5ce54137d9e",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 4251,
+      "score": 100,
+      "room": "src",
+      "file": "src/jshint.js",
+      "line": 259,
+      "text": "Extend this restriction to *all* ES6-specific options.",
+      "origin": {
+        "commitSha": "290280c29d47baad06d8958ef4a90807f4a67e40",
+        "authoredAt": "2015-04-13T04:02:13.000Z"
+      },
+      "context": {
+        "startLine": 256,
+        "lines": [
+          "",
+          "    if (state.option.module) {",
+          "      /**",
+          "       * TODO: Extend this restriction to *all* ES6-specific options.",
+          "       */",
+          "      if (!state.inES6()) {",
+          "        warning(\"W134\", state.tokens.next, \"module\", 6);"
+        ]
+      }
+    },
+    {
+      "id": "a2de4d0bb125",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 4170,
+      "score": 100,
+      "room": "src",
+      "file": "src/jshint.js",
+      "line": 226,
+      "text": "Remove in JSHint 3",
+      "origin": {
+        "commitSha": "cf5a699b0f6fbe2be61f4972ea0a2bbef51a0bd2",
+        "authoredAt": "2015-07-02T21:07:03.000Z"
+      },
+      "context": {
+        "startLine": 223,
+        "lines": [
+          "    processenforceall();",
+          "",
+          "    /**",
+          "     * TODO: Remove in JSHint 3",
+          "     */",
+          "    badESOpt = state.inferEsVersion();",
+          "    if (badESOpt) {"
+        ]
+      }
+    },
+    {
+      "id": "eade40648be0",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 4170,
+      "score": 100,
+      "room": "tests/unit",
+      "file": "tests/unit/options.js",
+      "line": 4419,
+      "text": "Remove in JSHint 3",
+      "origin": {
+        "commitSha": "cf5a699b0f6fbe2be61f4972ea0a2bbef51a0bd2",
+        "authoredAt": "2015-07-02T21:07:03.000Z"
+      },
+      "context": {
+        "startLine": 4416,
+        "lines": [
+          "  TestRun(test, \"compatible option specified in-line\")",
+          "    .test([\"\", \"// jshint esversion: 6\", \"class A {}\"], { esversion: 3 });",
+          "",
+          "  var code2 = [ // TODO: Remove in JSHint 3",
+          "    \"/* jshint esversion: 3, esnext: true */\"",
+          "  ].concat(es6code);",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "3268b27ddb1a",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 4154,
+      "score": 100,
+      "room": "src",
+      "file": "src/jshint.js",
+      "line": 701,
+      "text": "Extend this restriction to *all* \"environmental\" options.",
+      "origin": {
+        "commitSha": "56c19a5917f2585d2f5ae8b8c7ce0cee7ece7ee3",
+        "authoredAt": "2015-07-18T19:58:07.000Z"
+      },
+      "context": {
+        "startLine": 698,
+        "lines": [
+          "",
+          "        if (key === \"module\") {",
+          "          /**",
+          "           * TODO: Extend this restriction to *all* \"environmental\" options.",
+          "           */",
+          "          if (!hasParsedCode(state.funct)) {",
+          "            error(\"E055\", directiveToken, \"module\");"
+        ]
+      }
+    },
+    {
+      "id": "68c417a600d2",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 4154,
+      "score": 100,
+      "room": "tests/unit",
+      "file": "tests/unit/core.js",
+      "line": 2338,
+      "text": "Enable this expected warning in the next major release",
+      "origin": {
+        "commitSha": "477d3add0a1ec973f3d1d2d427f1cea183153123",
+        "authoredAt": "2015-07-18T17:52:48.000Z"
+      },
+      "context": {
+        "startLine": 2335,
+        "lines": [
+          "    \"};\"",
+          "  ];",
+          "",
+          "  // TODO: Enable this expected warning in the next major release",
+          "  TestRun(test, \"Duplicate keys (data and accessor)\")",
+          "    //.addError(3, 23232323, \"Duplicate key '__proto__'.\")",
+          "    .test(src, { proto: true });"
+        ]
+      }
+    },
+    {
+      "id": "68c419a600d2",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 4154,
+      "score": 100,
+      "room": "tests/unit",
+      "file": "tests/unit/core.js",
+      "line": 2281,
+      "text": "Enable this expected warning in the next major release",
+      "origin": {
+        "commitSha": "477d3add0a1ec973f3d1d2d427f1cea183153123",
+        "authoredAt": "2015-07-18T17:52:48.000Z"
+      },
+      "context": {
+        "startLine": 2278,
+        "lines": [
+          "    \"}());\"",
+          "  ];",
+          "",
+          "  // TODO: Enable this expected warning in the next major release",
+          "  TestRun(test, \"Duplicate `var`s\")",
+          "    //.addError(3, 23232323, \"'__proto__' is already defined.\")",
+          "    .test(src, { proto: true });"
+        ]
+      }
+    },
+    {
+      "id": "68c41aa600d2",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 4154,
+      "score": 100,
+      "room": "tests/unit",
+      "file": "tests/unit/core.js",
+      "line": 2315,
+      "text": "Enable this expected warning in the next major release",
+      "origin": {
+        "commitSha": "477d3add0a1ec973f3d1d2d427f1cea183153123",
+        "authoredAt": "2015-07-18T17:52:48.000Z"
+      },
+      "context": {
+        "startLine": 2312,
+        "lines": [
+          "    \"};\"",
+          "  ];",
+          "",
+          "  // TODO: Enable this expected warning in the next major release",
+          "  TestRun(test, \"Duplicate keys (data)\")",
+          "    //.addError(3, 23232323, \"Duplicate key '__proto__'.\")",
+          "    .test(src, { proto: true });"
+        ]
+      }
+    },
+    {
+      "id": "eade3b648be0",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 4006,
+      "score": 100,
+      "room": "tests/unit",
+      "file": "tests/unit/options.js",
+      "line": 4423,
+      "text": "Remove in JSHint 3",
+      "origin": {
+        "commitSha": "eb54a4c48898e1e3f1e3b0a8dfa188aa586afc5f",
+        "authoredAt": "2015-12-13T19:08:36.000Z"
+      },
+      "context": {
+        "startLine": 4420,
+        "lines": [
+          "    \"/* jshint esversion: 3, esnext: true */\"",
+          "  ].concat(es6code);",
+          "",
+          "  TestRun(test, \"incompatible options specified in-line\") // TODO: Remove in JSHint 3",
+          "    .addError(1, 1, \"Incompatible values for the 'esversion' and 'esnext' linting options. (20% scanned).\")",
+          "    .test(code2);",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "eade3e648be0",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 4006,
+      "score": 100,
+      "room": "tests/unit",
+      "file": "tests/unit/options.js",
+      "line": 4392,
+      "text": "Remove in JSHint 3",
+      "origin": {
+        "commitSha": "eb54a4c48898e1e3f1e3b0a8dfa188aa586afc5f",
+        "authoredAt": "2015-12-13T19:08:36.000Z"
+      },
+      "context": {
+        "startLine": 4389,
+        "lines": [
+          "    .addError(0, 0, \"Incompatible values for the 'esversion' and 'es3' linting options. (0% scanned).\")",
+          "    .test(es6code, { esversion: 6, es3: true });",
+          "",
+          "  TestRun(test, \"incompatibility with `es5`\") // TODO: Remove in JSHint 3",
+          "    .addError(0, 0, \"Incompatible values for the 'esversion' and 'es5' linting options. (0% scanned).\")",
+          "    .test(es6code, { esversion: 6, es5: true });",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "eade3f648be0",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 4006,
+      "score": 100,
+      "room": "tests/unit",
+      "file": "tests/unit/options.js",
+      "line": 4388,
+      "text": "Remove in JSHint 3",
+      "origin": {
+        "commitSha": "eb54a4c48898e1e3f1e3b0a8dfa188aa586afc5f",
+        "authoredAt": "2015-12-13T19:08:36.000Z"
+      },
+      "context": {
+        "startLine": 4385,
+        "lines": [
+          "    .test(arrayComprehension, { esnext: true });",
+          "",
+          "",
+          "  TestRun(test, \"incompatibility with `es3`\") // TODO: Remove in JSHint 3",
+          "    .addError(0, 0, \"Incompatible values for the 'esversion' and 'es3' linting options. (0% scanned).\")",
+          "    .test(es6code, { esversion: 6, es3: true });",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "eade41648be0",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 4006,
+      "score": 100,
+      "room": "tests/unit",
+      "file": "tests/unit/options.js",
+      "line": 4396,
+      "text": "Remove in JSHint 3",
+      "origin": {
+        "commitSha": "eb54a4c48898e1e3f1e3b0a8dfa188aa586afc5f",
+        "authoredAt": "2015-12-13T19:08:36.000Z"
+      },
+      "context": {
+        "startLine": 4393,
+        "lines": [
+          "    .addError(0, 0, \"Incompatible values for the 'esversion' and 'es5' linting options. (0% scanned).\")",
+          "    .test(es6code, { esversion: 6, es5: true });",
+          "",
+          "  TestRun(test, \"incompatibility with `esnext`\") // TODO: Remove in JSHint 3",
+          "    .addError(0, 0, \"Incompatible values for the 'esversion' and 'esnext' linting options. (0% scanned).\")",
+          "    .test(es6code, { esversion: 3, esnext: true });",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "9afeb007576c",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 3987,
+      "score": 100,
+      "room": "tests/unit",
+      "file": "tests/unit/options.js",
+      "line": 2079,
+      "text": "Interpret `strict: true` as `strict: global` in the Browserify,",
+      "origin": {
+        "commitSha": "3fa9ecef7ef1f2f9a40f4d6517b844feb068bc23",
+        "authoredAt": "2016-01-01T21:49:00.000Z"
+      },
+      "context": {
+        "startLine": 2076,
+        "lines": [
+          " * environments, so the sub-optimal behavior must be preserved for backwards",
+          " * compatability.",
+          " *",
+          " * TODO: Interpret `strict: true` as `strict: global` in the Browserify,",
+          " * Node.js, and PhantomJS environments, and remove this test in JSHint 3",
+          " */",
+          "exports.strictEnvs = function (test) {"
+        ]
+      }
+    },
+    {
+      "id": "81372a38e76e",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 3722,
+      "score": 100,
+      "room": "src",
+      "file": "src/lex.js",
+      "line": 1080,
+      "text": "Re-factor as an \"error\" (not a \"warning\").",
+      "origin": {
+        "commitSha": "a2b388136452c9a17ee2e9f75d2d6fc9af227149",
+        "authoredAt": "2016-09-22T19:09:28.000Z"
+      },
+      "context": {
+        "startLine": 1077,
+        "lines": [
+          "      var code = parseInt(sequence, 16);",
+          "      if (!isHex(sequence)) {",
+          "        // This condition unequivocally describes a syntax error.",
+          "        // TODO: Re-factor as an \"error\" (not a \"warning\").",
+          "        this.trigger(\"warning\", {",
+          "          code: \"W052\",",
+          "          line: this.line,"
+        ]
+      }
+    },
+    {
+      "id": "ec96f44a7e11",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 3440,
+      "score": 100,
+      "room": "src",
+      "file": "src/lex.js",
+      "line": 1278,
+      "text": "Emit error E029 and remove W112.",
+      "origin": {
+        "commitSha": "1d0486845426191ce2e4a91834c579acb033defa",
+        "authoredAt": "2017-07-01T18:03:11.000Z"
+      },
+      "context": {
+        "startLine": 1275,
+        "lines": [
+          "",
+          "        if (!allowNewLine) {",
+          "          // This condition unequivocally describes a syntax error.",
+          "          // TODO: Emit error E029 and remove W112.",
+          "          this.trigger(\"warning\", {",
+          "            code: \"W112\",",
+          "            line: this.line,"
+        ]
+      }
+    },
+    {
+      "id": "edc6f150b19d",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 3369,
+      "score": 100,
+      "room": "src",
+      "file": "src/jshint.js",
+      "line": 5729,
+      "text": "enable this warning in JSHint 3",
+      "origin": {
+        "commitSha": "ea6f361939bea5583d4f8c03044e352134938b9e",
+        "authoredAt": "2017-09-10T20:11:42.000Z"
+      },
+      "context": {
+        "startLine": 5726,
+        "lines": [
+          "    // Support for ES2015 modules was released without warning for `import`",
+          "    // declarations that lack bindings. Issuing a warning would therefor",
+          "    // constitute a breaking change.",
+          "    // TODO: enable this warning in JSHint 3",
+          "    // if (hasBindings) {",
+          "    //   warning(\"W142\", this, \"import\", moduleSpecifier);",
+          "    // }"
+        ]
+      }
+    },
+    {
+      "id": "a2de4c0bb125",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 3317,
+      "score": 100,
+      "room": "src",
+      "file": "src/jshint.js",
+      "line": 3397,
+      "text": "Remove in JSHint 3",
+      "origin": {
+        "commitSha": "a11d6310c5448304d56be081dc02b4c2a1ff7377",
+        "authoredAt": "2017-11-02T13:59:05.000Z"
+      },
+      "context": {
+        "startLine": 3394,
+        "lines": [
+          "          // incorrectly interpreted as reserved keywords, so Member",
+          "          // Expressions such as `object[\"eval\"]` did not trigger warning W069.",
+          "          //",
+          "          // TODO: Remove in JSHint 3",
+          "          canUseDot = e.value !== \"eval\" && e.value !== \"arguments\";",
+          "        }",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "d5ce55137d9e",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 2865,
+      "score": 100,
+      "room": "src",
+      "file": "src/jshint.js",
+      "line": 268,
+      "text": "Extend this restriction to *all* ES6-specific options.",
+      "origin": {
+        "commitSha": "962dced398f3629961bf17fd80faa0256a7b292a",
+        "authoredAt": "2019-01-28T00:10:09.000Z"
+      },
+      "context": {
+        "startLine": 265,
+        "lines": [
+          "",
+          "    if (state.option.regexpu) {",
+          "      /**",
+          "       * TODO: Extend this restriction to *all* ES6-specific options.",
+          "       */",
+          "      if (!state.inES6()) {",
+          "        warning(\"W134\", state.tokens.next, \"regexpu\", 6);"
+        ]
+      }
+    },
+    {
+      "id": "c0f6a3c5cdc3",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 2396,
+      "score": 100,
+      "room": "src",
+      "file": "src/lex.js",
+      "line": 998,
+      "text": "Extend this check to other numeric literals",
+      "origin": {
+        "commitSha": "370e15971660c29957699e7b167f72bf910f554f",
+        "authoredAt": "2020-05-11T04:08:54.000Z"
+      },
+      "context": {
+        "startLine": 995,
+        "lines": [
+          "      }",
+          "    }",
+          "",
+          "    // TODO: Extend this check to other numeric literals",
+          "    this.triggerAsync(\"warning\", {",
+          "      code: \"W045\",",
+          "      line: this.line,"
+        ]
+      }
+    }
+  ],
+  "truncated": false,
+  "diff": {
+    "previousScannedAt": "2020-01-13T19:35:50.000Z",
+    "previousHauntIndex": 100,
+    "purified": [
+      {
+        "id": "81372938e76e",
+        "kind": "todo",
+        "species": "chochin-obake",
+        "stage": "tatarigami",
+        "ageDays": 1208,
+        "score": 100,
+        "room": "src",
+        "file": "src/lex.js",
+        "line": 2146,
+        "text": "Re-factor as an \"error\" (not a \"warning\").",
+        "origin": {
+          "commitSha": "a2b388136452c9a17ee2e9f75d2d6fc9af227149",
+          "authoredAt": "2016-09-22T19:09:28.000Z"
+        },
+        "context": {
+          "startLine": 2143,
+          "lines": [
+            "      case Token.NumericLiteral:",
+            "        if (token.isMalformed) {",
+            "          // This condition unequivocally describes a syntax error.",
+            "          // TODO: Re-factor as an \"error\" (not a \"warning\").",
+            "          this.trigger(\"warning\", {",
+            "            code: \"W045\",",
+            "            line: this.line,"
+          ]
+        }
+      }
+    ],
+    "summonedIds": [
+      "c0f6a3c5cdc3"
+    ],
+    "persistedCount": 23
+  },
+  "warnings": []
+}

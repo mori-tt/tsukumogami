@@ -120,10 +120,10 @@ Tasks are numbered by component; **the execution order follows the schedule belo
 
 - [ ] 12. Checkpoint — build the CLI, register it as a workspace MCP server in Kiro (see `docs/kiro-playbook.md`), and ask Kiro "Which yokai haunt this repo?". Exorcise one yokai and confirm the purification block appears on the refreshed scan. Fix anything that feels awkward in the tool output before continuing. Record this conversation for the video.
 
-- [ ] 13. Demo data
-  - [ ] 13.1 Create `scripts/demo-repos.json` (2–3 public, permissively licensed repos with an older `previousRef`) and `scripts/generate-demo-data.ts` (clone to a temp dir, scan at `previousRef`, scan at HEAD with `--previous`, `--anonymize`, write `apps/web/public/demo/{owner}__{repo}.json` and `index.json`). Choose refs so that every demo diff contains at least one purified yokai and at least one tatarigami remains
+- [x] 13. Demo data
+  - [x] 13.1 Create `scripts/demo-repos.json` (2–3 public, permissively licensed repos with an older `previousRef`) and `scripts/generate-demo-data.ts` (clone to a temp dir, scan at `previousRef`, scan at HEAD with `--previous`, `--anonymize`, write `apps/web/public/demo/{owner}__{repo}.json` and `index.json`). Choose refs so that every demo diff contains at least one purified yokai and at least one tatarigami remains
     - _Requirements: 6.3, 6.5, 7.5, 11.1, 11.2_
-  - [ ] 13.2 Generate the data and validate every file against the schema
+  - [x] 13.2 Generate the data and validate every file against the schema
     - _Requirements: 7.2_
 
 - [x] 14. Web: foundation

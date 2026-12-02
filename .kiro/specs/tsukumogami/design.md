@@ -229,6 +229,7 @@ tsukumogami scan [path]
   --anonymize           omit author names
   --format <text|json>  default text
   --fail-on <stage>     exit 3 if any yokai at/above stage (for CI)
+  --now <iso>           hidden: override reference time (demo data generation only)
 
 tsukumogami mcp         start the MCP server on stdio
 ```

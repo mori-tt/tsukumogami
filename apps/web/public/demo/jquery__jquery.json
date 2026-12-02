@@ -1,0 +1,932 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "tsukumogami",
+    "version": "0.1.0"
+  },
+  "repo": {
+    "name": "jquery/jquery",
+    "url": "https://github.com/jquery/jquery",
+    "headSha": "3a0ae6f4539985d5140a408d2d188b0ea7b2b22d",
+    "defaultBranch": "main"
+  },
+  "scannedAt": "2026-12-02T17:15:32.979Z",
+  "options": {
+    "includeDependencies": true,
+    "anonymized": true,
+    "thresholds": [
+      30,
+      180,
+      365
+    ]
+  },
+  "summary": {
+    "total": 9,
+    "byStage": {
+      "wisp": 0,
+      "yokai": 0,
+      "oyokai": 0,
+      "tatarigami": 9
+    },
+    "byKind": {
+      "todo": 6,
+      "fixme": 3,
+      "hack": 0,
+      "outdated-dependency": 0,
+      "stale-branch": 0
+    },
+    "hauntIndex": 100,
+    "curseLevel": "cursed"
+  },
+  "rooms": {
+    "path": "",
+    "name": "jquery/jquery",
+    "fileCount": 324,
+    "yokaiCount": 9,
+    "scoreSum": 900,
+    "children": [
+      {
+        "path": ".github",
+        "name": ".github",
+        "fileCount": 12,
+        "yokaiCount": 0,
+        "scoreSum": 0,
+        "children": [
+          {
+            "path": ".github/workflows",
+            "name": "workflows",
+            "fileCount": 9,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": ".husky",
+        "name": ".husky",
+        "fileCount": 2,
+        "yokaiCount": 0,
+        "scoreSum": 0,
+        "children": []
+      },
+      {
+        "path": "dist-module",
+        "name": "dist-module",
+        "fileCount": 3,
+        "yokaiCount": 0,
+        "scoreSum": 0,
+        "children": [
+          {
+            "path": "dist-module/wrappers",
+            "name": "wrappers",
+            "fileCount": 2,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "src",
+        "name": "src",
+        "fileCount": 138,
+        "yokaiCount": 1,
+        "scoreSum": 100,
+        "children": [
+          {
+            "path": "src/ajax",
+            "name": "ajax",
+            "fileCount": 8,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": [
+              {
+                "path": "src/ajax/var",
+                "name": "var",
+                "fileCount": 3,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              }
+            ]
+          },
+          {
+            "path": "src/attributes",
+            "name": "attributes",
+            "fileCount": 4,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "src/core",
+            "name": "core",
+            "fileCount": 16,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": [
+              {
+                "path": "src/core/var",
+                "name": "var",
+                "fileCount": 1,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              }
+            ]
+          },
+          {
+            "path": "src/css",
+            "name": "css",
+            "fileCount": 13,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": [
+              {
+                "path": "src/css/var",
+                "name": "var",
+                "fileCount": 5,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              }
+            ]
+          },
+          {
+            "path": "src/data",
+            "name": "data",
+            "fileCount": 4,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": [
+              {
+                "path": "src/data/var",
+                "name": "var",
+                "fileCount": 3,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              }
+            ]
+          },
+          {
+            "path": "src/deferred",
+            "name": "deferred",
+            "fileCount": 1,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "src/deprecated",
+            "name": "deprecated",
+            "fileCount": 2,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "src/effects",
+            "name": "effects",
+            "fileCount": 2,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "src/event",
+            "name": "event",
+            "fileCount": 1,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "src/exports",
+            "name": "exports",
+            "fileCount": 2,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "src/manipulation",
+            "name": "manipulation",
+            "fileCount": 8,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": [
+              {
+                "path": "src/manipulation/var",
+                "name": "var",
+                "fileCount": 2,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              }
+            ]
+          },
+          {
+            "path": "src/queue",
+            "name": "queue",
+            "fileCount": 1,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "src/selector",
+            "name": "selector",
+            "fileCount": 21,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": [
+              {
+                "path": "src/selector/var",
+                "name": "var",
+                "fileCount": 10,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              }
+            ]
+          },
+          {
+            "path": "src/traversing",
+            "name": "traversing",
+            "fileCount": 4,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": [
+              {
+                "path": "src/traversing/var",
+                "name": "var",
+                "fileCount": 3,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              }
+            ]
+          },
+          {
+            "path": "src/var",
+            "name": "var",
+            "fileCount": 27,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          }
+        ]
+      },
+      {
+        "path": "test",
+        "name": "test",
+        "fileCount": 152,
+        "yokaiCount": 7,
+        "scoreSum": 700,
+        "children": [
+          {
+            "path": "test/bundler_smoke_tests",
+            "name": "bundler_smoke_tests",
+            "fileCount": 11,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": [
+              {
+                "path": "test/bundler_smoke_tests/lib",
+                "name": "lib",
+                "fileCount": 3,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              },
+              {
+                "path": "test/bundler_smoke_tests/src-esm-commonjs",
+                "name": "src-esm-commonjs",
+                "fileCount": 2,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              },
+              {
+                "path": "test/bundler_smoke_tests/src-pure-esm",
+                "name": "src-pure-esm",
+                "fileCount": 1,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              }
+            ]
+          },
+          {
+            "path": "test/data",
+            "name": "data",
+            "fileCount": 83,
+            "yokaiCount": 1,
+            "scoreSum": 100,
+            "children": [
+              {
+                "path": "test/data/ajax",
+                "name": "ajax",
+                "fileCount": 3,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              },
+              {
+                "path": "test/data/core",
+                "name": "core",
+                "fileCount": 7,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              },
+              {
+                "path": "test/data/css",
+                "name": "css",
+                "fileCount": 4,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              },
+              {
+                "path": "test/data/data",
+                "name": "data",
+                "fileCount": 1,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              },
+              {
+                "path": "test/data/dimensions",
+                "name": "dimensions",
+                "fileCount": 1,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              },
+              {
+                "path": "test/data/event",
+                "name": "event",
+                "fileCount": 7,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              },
+              {
+                "path": "test/data/manipulation",
+                "name": "manipulation",
+                "fileCount": 3,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              },
+              {
+                "path": "test/data/offset",
+                "name": "offset",
+                "fileCount": 8,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              },
+              {
+                "path": "test/data/selector",
+                "name": "selector",
+                "fileCount": 3,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              },
+              {
+                "path": "test/data/support",
+                "name": "support",
+                "fileCount": 6,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              }
+            ]
+          },
+          {
+            "path": "test/integration",
+            "name": "integration",
+            "fileCount": 5,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": [
+              {
+                "path": "test/integration/data",
+                "name": "data",
+                "fileCount": 3,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": []
+              }
+            ]
+          },
+          {
+            "path": "test/node_smoke_tests",
+            "name": "node_smoke_tests",
+            "fileCount": 20,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": [
+              {
+                "path": "test/node_smoke_tests/commonjs",
+                "name": "commonjs",
+                "fileCount": 8,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": [
+                  {
+                    "path": "test/node_smoke_tests/commonjs/factory",
+                    "name": "factory",
+                    "fileCount": 3,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  },
+                  {
+                    "path": "test/node_smoke_tests/commonjs/lib",
+                    "name": "lib",
+                    "fileCount": 4,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  },
+                  {
+                    "path": "test/node_smoke_tests/commonjs/regular",
+                    "name": "regular",
+                    "fileCount": 1,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "path": "test/node_smoke_tests/dual",
+                "name": "dual",
+                "fileCount": 4,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": [
+                  {
+                    "path": "test/node_smoke_tests/dual/factory",
+                    "name": "factory",
+                    "fileCount": 1,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  },
+                  {
+                    "path": "test/node_smoke_tests/dual/lib",
+                    "name": "lib",
+                    "fileCount": 2,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  },
+                  {
+                    "path": "test/node_smoke_tests/dual/regular",
+                    "name": "regular",
+                    "fileCount": 1,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "path": "test/node_smoke_tests/module",
+                "name": "module",
+                "fileCount": 8,
+                "yokaiCount": 0,
+                "scoreSum": 0,
+                "children": [
+                  {
+                    "path": "test/node_smoke_tests/module/factory",
+                    "name": "factory",
+                    "fileCount": 3,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  },
+                  {
+                    "path": "test/node_smoke_tests/module/lib",
+                    "name": "lib",
+                    "fileCount": 4,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  },
+                  {
+                    "path": "test/node_smoke_tests/module/regular",
+                    "name": "regular",
+                    "fileCount": 1,
+                    "yokaiCount": 0,
+                    "scoreSum": 0,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "path": "test/promises_aplus_adapters",
+            "name": "promises_aplus_adapters",
+            "fileCount": 2,
+            "yokaiCount": 0,
+            "scoreSum": 0,
+            "children": []
+          },
+          {
+            "path": "test/unit",
+            "name": "unit",
+            "fileCount": 24,
+            "yokaiCount": 6,
+            "scoreSum": 600,
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "yokai": [
+    {
+      "id": "793785a1c92b",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 5276,
+      "score": 100,
+      "room": "test/unit",
+      "file": "test/unit/effects.js",
+      "line": 1051,
+      "text": "uncrowd this",
+      "origin": {
+        "commitSha": "7ff3da186cf9bb5ea23f5a0b9543302ef0f861f7",
+        "authoredAt": "2012-06-21T19:30:24.000Z"
+      },
+      "context": {
+        "startLine": 1048,
+        "lines": [
+          "",
+          "\t\t\tnum = 0;",
+          "",
+          "\t\t\t// TODO: uncrowd this",
+          "\t\t\tif ( t_h === \"show\" ) {",
+          "\t\t\t\tnum++;",
+          "\t\t\t}"
+        ]
+      }
+    },
+    {
+      "id": "968332239544",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 4985,
+      "score": 100,
+      "room": "src",
+      "file": "src/data.js",
+      "line": 81,
+      "text": "Now that all calls to _data and _removeData have been replaced",
+      "origin": {
+        "commitSha": "570ec3dec7ceaef1f24693499867dfaf7c083c5c",
+        "authoredAt": "2013-04-08T19:39:20.000Z"
+      },
+      "context": {
+        "startLine": 78,
+        "lines": [
+          "\t\tdataUser.remove( elem, name );",
+          "\t},",
+          "",
+          "\t// TODO: Now that all calls to _data and _removeData have been replaced",
+          "\t// with direct calls to dataPriv methods, these can be deprecated.",
+          "\t_data: function( elem, name, data ) {",
+          "\t\treturn dataPriv.access( elem, name, data );"
+        ]
+      }
+    },
+    {
+      "id": "993467aa8814",
+      "kind": "fixme",
+      "species": "kasa-obake",
+      "stage": "tatarigami",
+      "ageDays": 4969,
+      "score": 100,
+      "room": "test/unit",
+      "file": "test/unit/effects.js",
+      "line": 602,
+      "text": "why is this double only when run with other tests",
+      "origin": {
+        "commitSha": "b407bddea2ae65200df0802bef7cf06c16b5e524",
+        "authoredAt": "2013-04-25T13:11:53.000Z"
+      },
+      "context": {
+        "startLine": 599,
+        "lines": [
+          "\t\t\tassert.equal( this.style.fontSize, \"20px\", \"The font-size property was animated.\" );",
+          "\t\t} );",
+          "",
+          "\t// FIXME why is this double only when run with other tests",
+          "\tthis.clock.tick( fxInterval * 40 );",
+          "",
+          "} );"
+        ]
+      }
+    },
+    {
+      "id": "a4501a2dfa3e",
+      "kind": "fixme",
+      "species": "kasa-obake",
+      "stage": "tatarigami",
+      "ageDays": 4228,
+      "score": 100,
+      "room": "test/unit",
+      "file": "test/unit/effects.js",
+      "line": 1283,
+      "text": "untangle the set timeouts",
+      "origin": {
+        "commitSha": "6d7ef56ed3004a18f5139928455cdbdc169e1232",
+        "authoredAt": "2015-05-05T18:22:40.000Z"
+      },
+      "context": {
+        "startLine": 1280,
+        "lines": [
+          "\t} );",
+          "\tclock.tick( longDuration );",
+          "",
+          "\t// FIXME untangle the set timeouts",
+          "} );",
+          "",
+          "QUnit.test( \"animate with per-property easing\", function( assert ) {"
+        ]
+      }
+    },
+    {
+      "id": "e41a445276b5",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 3611,
+      "score": 100,
+      "room": "test/unit",
+      "file": "test/unit/event.js",
+      "line": 3568,
+      "text": "replace with an adaptation of",
+      "origin": {
+        "commitSha": "669f720edc4f557dfef986db747c09ebfaa16ef5",
+        "authoredAt": "2017-01-11T22:19:30.000Z"
+      },
+      "context": {
+        "startLine": 3565,
+        "lines": [
+          "\t}, \"prior handler returning `{ value }`\" );",
+          "} );",
+          "",
+          "// TODO replace with an adaptation of",
+          "// https://github.com/jquery/jquery/pull/1367/files#diff-a215316abbaabdf71857809e8673ea28R2464",
+          "( function() {",
+          "\tsupportjQuery.each("
+        ]
+      }
+    },
+    {
+      "id": "cf60b3e5a3e6",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 3509,
+      "score": 100,
+      "room": "test/unit",
+      "file": "test/unit/offset.js",
+      "line": 672,
+      "text": "Verify .offset(...)",
+      "origin": {
+        "commitSha": "1d2df772b4d6e5dbf91df6e75f4a1809f7879ab0",
+        "authoredAt": "2017-04-24T16:15:39.000Z"
+      },
+      "context": {
+        "startLine": 669,
+        "lines": [
+          "\t\t\t\t\tassert.deepEqual( supportjQuery.extend( {}, $el.position() ), pos,",
+          "\t\t\t\t\t\t\"jQuery('#\" + id + \"').position() round-trips\" );",
+          "",
+          "\t\t\t\t\t// TODO Verify .offset(...)",
+          "\t\t\t\t\t// assert.deepEqual( $el.offset( offset ).offset(), offset )",
+          "\t\t\t\t\t// assert.deepEqual( $el.offset( adjustedOffset ).offset(), adjustedOffset )",
+          "\t\t\t\t\t// assert.deepEqual( $new.offset( offset ).offset(), offset )"
+        ]
+      }
+    },
+    {
+      "id": "2655265b4a08",
+      "kind": "fixme",
+      "species": "kasa-obake",
+      "stage": "tatarigami",
+      "ageDays": 1737,
+      "score": 100,
+      "room": "test/unit",
+      "file": "test/unit/effects.js",
+      "line": 2190,
+      "text": "figure out why 470",
+      "origin": {
+        "commitSha": "6c2c7362fb18d3df7c2a7b13715c2763645acfcb",
+        "authoredAt": "2022-03-01T13:11:50.000Z"
+      },
+      "context": {
+        "startLine": 2187,
+        "lines": [
+          "\t\t\talways: secondToggle",
+          "\t\t} );",
+          "",
+          "\t\t// FIXME figure out why 470",
+          "\t\tthis.clock.tick( 470 + fxInterval * 2 );",
+          "\t} );",
+          "} );"
+        ]
+      }
+    },
+    {
+      "id": "1afeddff889a",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 1171,
+      "score": 100,
+      "room": "",
+      "file": "eslint.config.js",
+      "line": 42,
+      "text": "Enable this rule when eslint-plugin-import supports",
+      "origin": {
+        "commitSha": "2bdecf8b7bd10864e5337a4e24e39476c78cf23a",
+        "authoredAt": "2023-09-18T16:39:00.000Z"
+      },
+      "context": {
+        "startLine": 39,
+        "lines": [
+          "\t\t\t\"import/extensions\": [ \"error\", \"always\" ],",
+          "\t\t\t\"import/no-cycle\": \"error\",",
+          "",
+          "\t\t\t// TODO: Enable this rule when eslint-plugin-import supports",
+          "\t\t\t// it when using flat config.",
+          "\t\t\t// See https://github.com/import-js/eslint-plugin-import/issues/2556",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "849c99f75c6d",
+      "kind": "todo",
+      "species": "chochin-obake",
+      "stage": "tatarigami",
+      "ageDays": 1010,
+      "score": 100,
+      "room": "test/data",
+      "file": "test/data/jquery-3.7.1.js",
+      "line": 4200,
+      "text": "Now that all calls to _data and _removeData have been replaced",
+      "origin": {
+        "commitSha": "dfc693ea25fe85e5f29da23752b0c7c8d285fbf0",
+        "authoredAt": "2024-02-26T14:42:10.000Z"
+      },
+      "context": {
+        "startLine": 4197,
+        "lines": [
+          "\t\tdataUser.remove( elem, name );",
+          "\t},",
+          "",
+          "\t// TODO: Now that all calls to _data and _removeData have been replaced",
+          "\t// with direct calls to dataPriv methods, these can be deprecated.",
+          "\t_data: function( elem, name, data ) {",
+          "\t\treturn dataPriv.access( elem, name, data );"
+        ]
+      }
+    }
+  ],
+  "truncated": false,
+  "diff": {
+    "previousScannedAt": "2026-01-18T00:27:20.000Z",
+    "previousHauntIndex": 68,
+    "purified": [
+      {
+        "id": "42c074d9931f",
+        "kind": "todo",
+        "species": "chochin-obake",
+        "stage": "wisp",
+        "ageDays": 0,
+        "score": 0,
+        "room": "dist-module",
+        "file": "dist-module/jquery.slim.module.js",
+        "line": 3132,
+        "text": "Now that all calls to _data and _removeData have been replaced",
+        "origin": {
+          "commitSha": "4f2fae08f23b54ce09322e62e73cce6161b8d3cb",
+          "authoredAt": "2026-01-18T00:27:20.000Z"
+        },
+        "context": {
+          "startLine": 3129,
+          "lines": [
+            "\t\tdataUser.remove( elem, name );",
+            "\t},",
+            "",
+            "\t// TODO: Now that all calls to _data and _removeData have been replaced",
+            "\t// with direct calls to dataPriv methods, these can be deprecated.",
+            "\t_data: function( elem, name, data ) {",
+            "\t\treturn dataPriv.access( elem, name, data );"
+          ]
+        }
+      },
+      {
+        "id": "a89fb16b13a7",
+        "kind": "todo",
+        "species": "chochin-obake",
+        "stage": "wisp",
+        "ageDays": 0,
+        "score": 0,
+        "room": "dist-module",
+        "file": "dist-module/jquery.factory.slim.module.js",
+        "line": 3137,
+        "text": "Now that all calls to _data and _removeData have been replaced",
+        "origin": {
+          "commitSha": "4f2fae08f23b54ce09322e62e73cce6161b8d3cb",
+          "authoredAt": "2026-01-18T00:27:20.000Z"
+        },
+        "context": {
+          "startLine": 3134,
+          "lines": [
+            "\t\tdataUser.remove( elem, name );",
+            "\t},",
+            "",
+            "\t// TODO: Now that all calls to _data and _removeData have been replaced",
+            "\t// with direct calls to dataPriv methods, these can be deprecated.",
+            "\t_data: function( elem, name, data ) {",
+            "\t\treturn dataPriv.access( elem, name, data );"
+          ]
+        }
+      },
+      {
+        "id": "aad5c7022bfd",
+        "kind": "todo",
+        "species": "chochin-obake",
+        "stage": "wisp",
+        "ageDays": 0,
+        "score": 0,
+        "room": "dist-module",
+        "file": "dist-module/jquery.module.js",
+        "line": 3840,
+        "text": "Now that all calls to _data and _removeData have been replaced",
+        "origin": {
+          "commitSha": "4f2fae08f23b54ce09322e62e73cce6161b8d3cb",
+          "authoredAt": "2026-01-18T00:27:20.000Z"
+        },
+        "context": {
+          "startLine": 3837,
+          "lines": [
+            "\t\tdataUser.remove( elem, name );",
+            "\t},",
+            "",
+            "\t// TODO: Now that all calls to _data and _removeData have been replaced",
+            "\t// with direct calls to dataPriv methods, these can be deprecated.",
+            "\t_data: function( elem, name, data ) {",
+            "\t\treturn dataPriv.access( elem, name, data );"
+          ]
+        }
+      },
+      {
+        "id": "e30512ae30a8",
+        "kind": "todo",
+        "species": "chochin-obake",
+        "stage": "wisp",
+        "ageDays": 0,
+        "score": 0,
+        "room": "dist-module",
+        "file": "dist-module/jquery.factory.module.js",
+        "line": 3845,
+        "text": "Now that all calls to _data and _removeData have been replaced",
+        "origin": {
+          "commitSha": "4f2fae08f23b54ce09322e62e73cce6161b8d3cb",
+          "authoredAt": "2026-01-18T00:27:20.000Z"
+        },
+        "context": {
+          "startLine": 3842,
+          "lines": [
+            "\t\tdataUser.remove( elem, name );",
+            "\t},",
+            "",
+            "\t// TODO: Now that all calls to _data and _removeData have been replaced",
+            "\t// with direct calls to dataPriv methods, these can be deprecated.",
+            "\t_data: function( elem, name, data ) {",
+            "\t\treturn dataPriv.access( elem, name, data );"
+          ]
+        }
+      }
+    ],
+    "summonedIds": [],
+    "persistedCount": 9
+  },
+  "warnings": []
+}

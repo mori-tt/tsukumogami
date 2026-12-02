@@ -24,6 +24,7 @@ export interface ScanCommandOptions {
   format: "text" | "json";
   failOn?: string;
   path?: string;
+  now?: string;
 }
 
 /** Reads the CLI package version from its package.json. */
@@ -88,7 +89,17 @@ export async function runScan(opts: ScanCommandOptions): Promise<void> {
     // Config file is optional
   }
 
-  const now = new Date();
+  // --now overrides the reference clock (used by demo data generation so a
+  // scan at an old ref reports ages as of that ref's date).
+  let now = new Date();
+  if (opts.now !== undefined) {
+    const parsed = new Date(opts.now);
+    if (Number.isNaN(parsed.getTime())) {
+      console.error(`Invalid --now value: "${opts.now}". Use an ISO 8601 date.`);
+      process.exit(2);
+    }
+    now = parsed;
+  }
   const version = await getVersion();
 
   const report = await scanRepository(source, null, {
