@@ -1,5 +1,7 @@
 # Video script — Tsukumogami (no-Kiro variant)
 
+> **Status: RECORDED.** The video was generated automatically by `tools/video/` (TTS narration + Playwright capture + ffmpeg). Output: `tools/video/out/tsukumogami-demo.mp4` (2:06, 1080p30). The actual narration text lives in `tools/video/narration.mjs`; this document keeps the human-readable shot list.
+
 Target: **2:45–2:55** (hard limit 3:00). Narration in English. No BGM
 (licensed music is prohibited). Record at 1920×1080, hide bookmark bar
 and notifications, bump editor font size.
