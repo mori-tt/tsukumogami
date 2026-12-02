@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "export",
   transpilePackages: ["@tsukumogami/core"],
   webpack(config) {
     // 1. Resolve .js → .ts for source-only packages (e.g. @tsukumogami/core).
