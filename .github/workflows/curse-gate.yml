@@ -1,0 +1,32 @@
+# Curse gate — fail the build when curse-god-level debt exists.
+# Builds the tsukumogami CLI and scans this repository; exits 3 when any
+# yokai has reached the tatarigami stage (age ≥ 365 days by default).
+name: curse-gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # git blame needs full history
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build the CLI
+        run: pnpm --filter tsukumogami-cli build
+
+      - name: Scan for tatarigami
+        run: node packages/cli/dist/index.js scan . --no-deps --fail-on tatarigami

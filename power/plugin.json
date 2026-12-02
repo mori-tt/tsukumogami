@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tsukumogami",
+  "version": "1.0.0",
+  "description": "Turn neglected technical debt into yokai. Scan a repository for aging TODO/FIXME/HACK markers, inspect the spirits that haunt it, and exorcise them with a guided ritual.",
+  "author": {
+    "name": "T Mori"
+  },
+  "keywords": [
+    "tech debt",
+    "todo",
+    "fixme",
+    "hack",
+    "yokai",
+    "exorcise",
+    "haunted",
+    "tsukumogami",
+    "code health",
+    "static analysis"
+  ]
+}

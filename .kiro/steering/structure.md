@@ -38,7 +38,7 @@ inclusion: always
 │   │       ├── ports.ts           # RepoSource, PackageRegistry
 │   │       ├── errors.ts          # TsukumogamiError
 │   │       └── index.ts
-│   └── cli/                       # @tsukumogami/cli — bin: tsukumogami
+│   └── cli/                       # tsukumogami-cli — bin: tsukumogami
 │       └── src/
 │           ├── index.ts           # commander entry
 │           ├── commands/          # scan.ts, mcp.ts
@@ -61,6 +61,6 @@ inclusion: always
 ## Conventions
 
 - Tests sit next to the code: `foo.ts` → `foo.test.ts`; property tests in `foo.property.test.ts`.
-- Package names: `@tsukumogami/core`, `@tsukumogami/cli`, `@tsukumogami/web`.
+- Package names: `@tsukumogami/core`, `tsukumogami-cli`, `@tsukumogami/web` (the CLI ships unscoped on npm).
 - The web app imports core through the workspace package (`@tsukumogami/core`), never via relative paths across packages.
 - Repo-relative paths inside reports are POSIX style (`src/server/index.ts`); the root room path is `""`.

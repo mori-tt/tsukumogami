@@ -1,4 +1,4 @@
-// @tsukumogami/cli entry point
+// tsukumogami-cli entry point
 
 import { program, Option } from "commander";
 import { runScan } from "./commands/scan.js";

@@ -94,15 +94,14 @@ const STEPS = [
   },
 ];
 
-const CLI_SNIPPET = `git clone ${REPO_URL}.git
-cd tsukumogami && pnpm install && pnpm --filter @tsukumogami/cli build
-node packages/cli/dist/index.js scan /path/to/your/repo`;
+const CLI_SNIPPET = `npx -y tsukumogami-cli scan /path/to/your/repo
+# → writes haunting.json — drop it on this page to enter the mansion`;
 
 const MCP_SNIPPET = `{
   "mcpServers": {
     "tsukumogami": {
-      "command": "node",
-      "args": ["/absolute/path/to/tsukumogami/packages/cli/dist/index.js", "mcp"],
+      "command": "npx",
+      "args": ["-y", "tsukumogami-cli", "mcp"],
       "autoApprove": [
         "tsukumogami_scan",
         "tsukumogami_list",
@@ -226,7 +225,7 @@ export default async function Home() {
           Summon them in your terminal
         </h2>
         <div className="mt-6">
-          <CodeBlock code={CLI_SNIPPET} label="Clone, build, and scan" />
+          <CodeBlock code={CLI_SNIPPET} label="Scan a repository" />
         </div>
       </section>
 
@@ -236,8 +235,8 @@ export default async function Home() {
           Let Kiro do the exorcism
         </h2>
         <p className="mt-3 text-center font-body text-sm text-washi/70">
-          Add this to <code className="font-mono text-lantern">.kiro/settings/mcp.json</code>{" "}
-          (use an absolute path), then ask Kiro:{" "}
+          Add this to <code className="font-mono text-lantern">.kiro/settings/mcp.json</code>
+          , then ask Kiro:{" "}
           <em className="text-spirit">“Which yokai haunt this repo?”</em>
         </p>
         <div className="mt-4">

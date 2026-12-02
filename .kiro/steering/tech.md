@@ -33,7 +33,7 @@ inclusion: always
 - `pnpm test` — all unit + property tests
 - `pnpm typecheck`
 - `pnpm lint`
-- `pnpm --filter @tsukumogami/cli start scan <path>` — run the CLI from source
+- `pnpm --filter tsukumogami-cli start scan <path>` — run the CLI from source
 - `pnpm demo:generate` — regenerate demo reports for the web app
 
 ## Architecture rules

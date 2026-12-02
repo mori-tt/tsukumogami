@@ -176,7 +176,7 @@ Tasks are numbered by component; **the execution order follows the schedule belo
     - _Requirements: 11.2_
   - [ ] 18.2 Accessibility pass: keyboard-only walkthrough, screen reader labels, contrast check, calm mode on/off, 375 px width
     - _Requirements: 14.1, 14.2, 14.3_
-  - [ ] 18.3 Add `.github/workflows/curse-gate.yml` (build the CLI, `scan . --no-deps --fail-on tatarigami`) and document it in the README
+  - [x] 18.3 Add `.github/workflows/curse-gate.yml` (build the CLI, `scan . --no-deps --fail-on tatarigami`) and document it in the README
     - _Requirements: 18.3_
 
 - [ ] 19. Checkpoint — full demo story from `product.md` works end-to-end on the deployed site and in Kiro. Update `README.md` (what it is, quick start, CLI, MCP setup, Kiro power, CI, limitations, license).
@@ -184,12 +184,12 @@ Tasks are numbered by component; **the execution order follows the schedule belo
 ## P0-late (only after task 18; see the cut ladder; run 25 before 24)
 
 - [ ] 24. Kiro power
-  - [ ] 24.1 Create `power/` in the Agent Plugins format: `plugin.json`, `mcp.json` (starts the MCP server through `npx`), and `skills/exorcise/SKILL.md` with the exorcism ritual
+  - [x] 24.1 Create `power/` in the Agent Plugins format: `plugin.json`, `mcp.json` (starts the MCP server through `npx`), and `skills/exorcise/SKILL.md` with the exorcism ritual
     - _Requirements: 18.2_
   - [ ] 24.2 Import the power from the folder in Kiro, trigger it with a keyword ("exorcise the tech debt"), and record the result in the devlog
     - _Requirements: 18.2_
 
-- [ ] 25. Publish the CLI to npm (the developer runs `npm publish`; the agent only prepares `package.json`, `files`, and a dry run with `npm pack --dry-run`), then switch the README, landing snippets, and power `mcp.json` to `npx`
+- [x] 25. Publish the CLI to npm (the developer runs `npm publish`; the agent only prepares `package.json`, `files`, and a dry run with `npm pack --dry-run`), then switch the README, landing snippets, and power `mcp.json` to `npx`
   - _Requirements: 18.1_
 
 If time remains after 24 and 25, run task 6 (dependencies) from the P0 list above.

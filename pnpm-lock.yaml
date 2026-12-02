@@ -102,19 +102,16 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: 1.32.2
         version: 1.32.2(supports-color@7.2.0)(zod@4.6.7)
-      '@tsukumogami/core':
-        specifier: workspace:*
-        version: link:../core
       commander:
         specifier: ^12.1.0
         version: 12.1.0
       p-limit:
         specifier: ^6.2.0
         version: 6.2.0
-      zod:
-        specifier: ^4.6.7
-        version: 4.6.7
     devDependencies:
+      '@tsukumogami/core':
+        specifier: workspace:*
+        version: link:../core
       '@types/node':
         specifier: ^22.20.7
         version: 22.20.7
@@ -130,6 +127,9 @@ importers:
       vitest:
         specifier: ^2.1.8
         version: 2.1.9(@types/node@22.20.7)(jsdom@26.1.0(supports-color@7.2.0))(lightningcss@1.32.0)(supports-color@7.2.0)
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
 
   packages/core:
     dependencies:

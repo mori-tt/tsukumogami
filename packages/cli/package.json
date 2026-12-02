@@ -1,12 +1,39 @@
 {
-  "name": "@tsukumogami/cli",
+  "name": "tsukumogami-cli",
   "version": "0.1.0",
+  "description": "Turn neglected technical debt into yokai — scan a git repository for aging TODO/FIXME/HACK markers and visualize them as a haunted mansion.",
+  "keywords": [
+    "tech-debt",
+    "todo",
+    "fixme",
+    "static-analysis",
+    "yokai",
+    "mcp",
+    "kiro"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mori-tt/tsukumogami.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/mori-tt/tsukumogami",
   "type": "module",
   "bin": {
     "tsukumogami": "./dist/index.js"
   },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsup",
+    "prepublishOnly": "pnpm build",
     "start": "tsx src/index.ts",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -14,16 +41,16 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
-    "@tsukumogami/core": "workspace:*",
     "commander": "^12.1.0",
-    "p-limit": "^6.2.0",
-    "zod": "^4.6.7"
+    "p-limit": "^6.2.0"
   },
   "devDependencies": {
+    "@tsukumogami/core": "workspace:*",
     "@types/node": "^22.20.7",
     "fast-check": "^3.23.2",
     "tsup": "^8.3.5",
     "tsx": "^4.19.2",
-    "vitest": "^2.1.8"
+    "vitest": "^2.1.8",
+    "zod": "^4.6.7"
   }
 }
