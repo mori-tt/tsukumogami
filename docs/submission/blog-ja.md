@@ -89,6 +89,6 @@ requirements が書かれていれば、実装者が変わってもアーキテ�
 
 ## リンク
 
-- デモ: {URL}
+- デモ: https://tsukumogami.lolipop-now.app
 - GitHub: https://github.com/mori-tt/tsukumogami
 - 動画: {YouTube URL}

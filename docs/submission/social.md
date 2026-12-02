@@ -2,12 +2,12 @@
 
 Requirement: post must **start** with `#KiroweenHackathon26`, mention
 your favorite thing about Kiro, and how it changed the way you build.
-Replace `{URL}` with the deployed site and `{GH}` with the repo.
+Replace `https://tsukumogami.lolipop-now.app` with the deployed site and `https://github.com/mori-tt/tsukumogami` with the repo.
 
 ## X (≤280 chars)
 
 ```text
-#KiroweenHackathon26 My favorite thing about Kiro: specs with correctness properties. I wrote 16 invariants before any code and property tests caught real bugs (treemap dead space, semver edge cases) that examples missed. I now design invariants first, then let the agent build against them. 👻 {URL}
+#KiroweenHackathon26 My favorite thing about Kiro: specs with correctness properties. I wrote 16 invariants before any code and property tests caught real bugs (treemap dead space, semver edge cases) that examples missed. I now design invariants first, then let the agent build against them. 👻 https://tsukumogami.lolipop-now.app
 ```
 
 ## LinkedIn (long)
@@ -23,6 +23,6 @@ How it changed my approach: I used to write code first and tests later. Now I wr
 
 The unexpected lesson: when Kiro's credits ran out mid-build, the spec was strong enough to drive a different agent without drift. A good spec outlives the tool that wrote it.
 
-Demo: {URL}
-Code: {GH}
+Demo: https://tsukumogami.lolipop-now.app
+Code: https://github.com/mori-tt/tsukumogami
 ```

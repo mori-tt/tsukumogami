@@ -13,6 +13,10 @@ Built for [Kiroween 2026](https://kiro.dev/kiroween/) — the "Costume Contest"
 frankenstein category: a code-health tool wearing a haunted-house costume where
 every spooky detail is real data.
 
+**Live demo → <https://tsukumogami.lolipop-now.app>**
+
+![The haunted mansion map of mochajs/mocha — 14 tatarigami and a haunt index of 91](docs/screenshots/mansion-mocha.png)
+
 ## What it is
 
 - **Scanner** — a CLI that reads your git history (`git blame`) to age every
@@ -30,8 +34,8 @@ every spooky detail is real data.
 **See a haunted house first** — the deployed site ships pre-scanned reports
 for real open-source repositories (mocha, jshint, jquery):
 
-<https://github.com/mori-tt/tsukumogami> → deployment URL in the About panel,
-or run `pnpm dev` in this repo and open <http://localhost:3000>.
+<https://tsukumogami.lolipop-now.app> — or run `pnpm dev` in this repo and open
+<http://localhost:3000>.
 
 **Haunt your own repository:**
 
