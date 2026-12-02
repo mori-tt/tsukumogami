@@ -1,12 +1,9 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "standalone",
-  // Keep the standalone layout flat (server.js at its top) even when a
-  // lockfile exists at the monorepo root — lolipop deploy now serves this dir.
-  outputFileTracingRoot: dirname(fileURLToPath(import.meta.url)),
+  output: "export",
+  // Emit route/index.html so extensionless URLs resolve on any static host.
+  trailingSlash: true,
   transpilePackages: ["@tsukumogami/core"],
   webpack(config) {
     // 1. Resolve .js → .ts for source-only packages (e.g. @tsukumogami/core).
