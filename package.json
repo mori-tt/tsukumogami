@@ -11,7 +11,8 @@
     "test": "pnpm --filter @tsukumogami/core test && pnpm --filter tsukumogami-cli test",
     "typecheck": "pnpm --filter @tsukumogami/core typecheck && pnpm --filter tsukumogami-cli typecheck",
     "lint": "eslint packages",
-    "demo:generate": "pnpm --filter tsukumogami-cli build && tsx scripts/generate-demo-data.ts"
+    "demo:generate": "pnpm --filter tsukumogami-cli build && tsx scripts/generate-demo-data.ts",
+    "vendor:core": "cd packages/core && npm pack --pack-destination ../../apps/web/vendor"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.18.1",
